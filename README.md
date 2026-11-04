@@ -13,10 +13,10 @@ Note that you might need to install [fonts](https://www.google.com/get/noto/#san
 
 # Install
 * Run `git submodule init && git submodule update` to obtain all the submodules.
-* Install `pytorch`. Any version `>= 1.3` should work.
-* `pip install -r requirements.txt` for other libraries.
-* Go to the three folders (`editdistance`, `arglib`, and `dev_misc`) and run `pip install .` in each folder to install the dependency.
-* Run `pip install .` in the root folder.
+* On macOS, `brew install libomp`. `editdistance` links against `/opt/homebrew/opt/libomp`.
+* `pip install -r requirements.txt`. This includes PyTorch `>= 1.3` and `cachetools`. Do not install TensorFlow; it deadlocks with PyTorch on macOS, and training uses `torch.utils.tensorboard`.
+* `ARCHFLAGS="-arch arm64" pip install ./editdistance`
+* `pip install ./arglib ./dev_misc .`
 
 # Run
 The recommended way to run this program is to write down a configuration class first. See `nd/config/decipher_config.py` for an example, and 

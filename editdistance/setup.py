@@ -24,11 +24,14 @@ except:
 from Cython.Build import cythonize
 # ext_modules = cythonize('editdistance/bycython.pyx')
 
+omp = "/opt/homebrew/opt/libomp"
+
 ext_modules = [Extension('editdistance.bycython',
                          ['editdistance/_editdistance.cpp', 'editdistance/bycython.pyx'],
-                         include_dirs=['./editdistance', numpy.get_include()],
-                         extra_compile_args=['-fopenmp'],
-                         extra_link_args=['-L/usr/lib/x86_64-linux-gnu/', '-fopenmp'])]
+                         include_dirs=['./editdistance', numpy.get_include(), f'{omp}/include'],
+                         library_dirs=[f'{omp}/lib'],
+                         extra_compile_args=['-Xpreprocessor', '-fopenmp'],
+                         extra_link_args=['-lomp'])]
 
 setup(name="editdistance",
       version='0.5.2',

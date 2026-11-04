@@ -53,7 +53,9 @@ class VocabDataset(WordlistDataset):
 
 
 def _get_item(key, batch):
-    return np.asarray([record[key] for record in batch])
+    # Ragged rows (character sequences) are not a rectangular array. NumPy 2
+    # refuses to build one unless the dtype is object.
+    return np.asarray([record[key] for record in batch], dtype=object)
 
 
 def collate_fn(batch):

@@ -1,5 +1,6 @@
 import os
 import random
+import sys
 from pprint import pformat
 
 import numpy as np
@@ -13,6 +14,8 @@ from nd.train.manager import Manager
 
 def parse_args():
     """Define args here."""
+    # arglib accepts `-cfg` / `--config`. The README uses `--cfg`.
+    sys.argv = ['-cfg' if arg == '--cfg' else arg for arg in sys.argv]
 
     parser.add_argument('--num_rounds', '-nr', default=3, dtype=int, help='how many rounds of EM')
     parser.add_argument('--num_epochs_per_M_step', '-nm', default=5, dtype=int, help='how many epochs for each M step')
