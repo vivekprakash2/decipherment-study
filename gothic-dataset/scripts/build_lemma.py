@@ -5,7 +5,7 @@
 Inputs (in raw/, see scripts/fetch_raw.sh): the Proto-Germanic, Old Norse extracts from kaikki.org, and UD Gothic-PROIEL.
 
 How the pairs are found: every Proto-Germanic entry lists its descendants as a nested tree. A Gothic word and an Old Norse
-word in the same tree are cognates. Choices (decided 2026-10-23, see docs in the Notion build log):
+word in the same tree are cognates. Choices (decided 2026-10-23, see README.md):
   * Gothic words must be lemmas of UD Gothic-PROIEL, written in its plain letters (thorn, hwair, no macrons).
   * Old Norse words keep Wiktionary's normalized spelling, lowercased; runic and multi-word forms are dropped.
   * Descendants tagged borrowed, learned borrowing or calque are dropped.

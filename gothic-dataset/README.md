@@ -2,8 +2,6 @@
 
 Builds a Gothic–Old Norse cognate dataset in NeuroDecipher `.cog` format (tab-separated, one language per column, `_` for no word, `|` between several words in one cell) for the CS 7650 Group 23 decipherment study. The authors of Luo et al. 2021 never released their Gothic data, so this rebuilds the same kind of data from public sources. It is not Luo's data and cannot reproduce his numbers.
 
-The decision log and numbers live on the Notion page "Gothic dataset build log".
-
 ## Run it
 
 ```bash
