@@ -1,0 +1,64 @@
+# gothic-dataset
+
+Builds a Gothic–Old Norse cognate dataset in NeuroDecipher `.cog` format (tab-separated, one language per column, `_` for no word, `|` between several words in one cell) for the CS 7650 Group 23 decipherment study. The authors of Luo et al. 2021 never released their Gothic data, so this rebuilds the same kind of data from public sources. It is not Luo's data and cannot reproduce his numbers.
+
+The decision log and numbers live on the Notion page "Gothic dataset build log".
+
+## Run it
+
+```bash
+bash scripts/fetch_raw.sh                       # downloads about 300 MB into raw/ and verifies raw.sha256 (raw/ is gitignored)
+python3 scripts/build_lemma.py --pairs 250 --seed 0     # lemma-level files
+python3 scripts/build_stem.py --seed 0                   # stem-level files, from the same words
+python3 scripts/evaluate_stemmers.py                     # checks the stemmers against attested inflected forms
+python3 scripts/audit_cog.py out/got-non.lemma.noisy.cog --provenance out/got-non.lemma.provenance.tsv
+python3 -m pytest -q tests                      # needs pytest
+```
+
+Standard library only (except pytest for the tests). Parameters: `--pairs` (pairs in the noisy file), `--seed`, `--min-len`, and the paired fractions used for the noise (default: those of the small Ugaritic file, so a bigger file can be regenerated later by changing `--pairs`).
+
+## Using the files (team repo)
+
+The four `.cog` files in `out/` are the datasets; `out/SHA256SUMS` has their checksums (`cd out && shasum -a 256 -c SHA256SUMS`). The `.cog` files are small, so they are committed here, while `raw/` (about 290 MB of downloads) is not and is recreated by `scripts/fetch_raw.sh`. The root `.gitignore` of this repo ignores `data/*`, which is why the files live under `gothic-dataset/out/` and not under `data/`.
+
+Which file the sweeps use is still open. The current recommendation is `got-non.lemma.pairs_only.cog` (866 pairs, no unpaired words). With more than about 450 cognates, the NeuroDecipher adapter needs `--inc auto`. Fill in the last column of `out/got-non.lemma.spotcheck.tsv` (y/n) for the pairs assigned to you.
+
+## What it builds (`out/`)
+
+| File | Contents |
+|---|---|
+| `got-non.lemma.noisy.cog` | 250 pairs plus unpaired words, about the same size as the small Ugaritic file |
+| `got-non.lemma.pairs_only.cog` | Every available pair, no noise (the noiseless setting) |
+| `got-non.lemma.provenance.tsv` | Per word: paired or noise, proper-noun flag, part of speech, Proto-Germanic ancestors, corpus count |
+| `got-non.lemma.spotcheck.tsv` | 50 random pairs to check by hand, with a column to mark correct (y/n) |
+| `got-non.lemma.manifest.json` | Parameters, counts and input checksums |
+| `gothic_not_in_ud.tsv` | Paired Gothic words that Wiktionary lists but the corpus lacks |
+| `got-non.stem.noisy.cog`, `got-non.stem.pairs_only.cog` | The same words replaced by their stems (words with the same stem merge into one row) |
+| `got-non.stem.provenance.tsv`, `got-non.stem.manifest.json` | For each stem, the lemmas it came from; counts and the stemmer rules |
+| `stemmer_eval.md` | How well the stemmers match attested inflected forms |
+| `AUDIT_*.md` | Output of `audit_cog.py` |
+
+Use it with the harness as `--lost got --known non`.
+
+## Rules (decided 2026-10-23)
+
+- Cognates: a Gothic word and an Old Norse word in the same Proto-Germanic descendants tree on Wiktionary.
+- Gothic words must be lemmas of UD Gothic-PROIEL, in its plain letters (thorn, hwair, no macrons). Old Norse keeps Wiktionary's spelling, lowercased.
+- Dropped: runic and multi-word forms, descendants tagged borrowed, learned borrowing or calque, words shorter than 3 letters.
+- Every listed Old Norse form counts as a cognate. Only exact duplicates are removed. Proper nouns are kept and flagged.
+- Noise words are taken only from words with no known cognate in Wiktionary's trees, and Old Norse noise comes only from dictionary entries (not inflected forms or alternative spellings).
+
+## Stem-level version
+
+`scripts/stemmers.py` has simple suffix-stripping rules for Gothic and Old Norse (never leaving fewer than 3 letters), and
+`scripts/build_stem.py` applies them to every word of the lemma-level files. Words with the same stem merge, and a noise
+word whose stem equals a paired word's stem is dropped. `scripts/evaluate_stemmers.py` checks the rules against the longest
+prefix shared by a lemma and its attested forms (Gothic corpus tokens, Old Norse inflected-form entries): the rule stem
+matches for about 77% of Gothic and 80% of Old Norse nouns and adjectives, against 18% and 26% with no stemming. That check
+covers nouns and adjectives only (strong verbs change their vowels, so the verb endings are untested), and it counts a
+vowel as part of the stem whenever every case form keeps it. Treat the stems as a rough approximation, not as linguistics.
+Luo's stemmer code was read as a reference only (it has no license), and no code is copied.
+
+## Sources and licenses
+
+Wiktionary data via kaikki.org (Wiktextract; cite Ylonen, LREC 2022; content CC BY-SA). kaikki marks the per-language files deprecated, so `raw.sha256` records what was used. UD Gothic-PROIEL is CC BY-NC-SA 3.0, pinned to commit 0505b6a. Luo's `xib` code was read as a reference only and has no license, so none of it is copied.

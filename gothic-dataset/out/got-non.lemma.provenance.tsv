@@ -1,0 +1,4718 @@
+lang	word	role	is_name	pos	pg_ancestors	corpus_tokens
+got	abba	noise	False	VERB		1
+got	abiaþar	noise	True	PROPN		1
+got	abrs	paired	False	ADJ	abraz	1
+got	adam	noise	True	PROPN		4
+got	afaikan	noise	False	VERB		13
+got	afargaggan	noise	False	VERB		7
+got	afarlaistjan	noise	False	VERB		6
+got	afarsabbate	noise	False	NOUN		1
+got	afdaubnan	noise	False	VERB		1
+got	afdobnan	noise	False	VERB		1
+got	afhamon	noise	False	VERB		1
+got	afhugjan	noise	False	VERB		1
+got	aflet	noise	False	NOUN		1
+got	afmaitan	noise	False	VERB		8
+got	afmarzjan	noise	False	VERB		2
+got	afslahan	noise	False	VERB		4
+got	aftaro	noise	False	ADV		3
+got	aftaurnan	noise	False	VERB		1
+got	aftuma	noise	False	ADJ		2
+got	afwagjan	noise	False	VERB		1
+got	aggilus	noise	False	NOUN		38
+got	aglaiti	noise	False	NOUN		2
+got	agluba	noise	False	ADV		2
+got	aglus	noise	False	ADJ		1
+got	ahma	noise	False	NOUN		143
+got	ahtau	paired	False	NUM	ahtōu	2
+got	ahtautehund	noise	False	NUM		2
+got	ahtuda	paired	False	ADJ	ahtudô	1
+got	aibr	paired	False	NOUN	tibrą,tībrą	1
+got	aihts	paired	False	NOUN	aihtiz	2
+got	ainok	noise	True	PROPN		1
+got	aiodia	noise	True	PROPN		1
+got	aipistaule	noise	False	NOUN		10
+got	air	paired	False	ADV	airi	2
+got	airinon	paired	False	VERB	airinōną	2
+got	airzei	noise	False	NOUN		1
+got	airziþa	noise	False	NOUN		2
+got	aiwaggeli	noise	False	NOUN		7
+got	aiwaggeljo	noise	False	NOUN		38
+got	aiwneikai	noise	True	PROPN		1
+got	aiwxaristia	noise	False	NOUN		1
+got	aiz	paired	False	NOUN	aiz	1
+got	akaikus	noise	True	PROPN		1
+got	akaja	noise	True	PROPN		2
+got	akajus	noise	True	PROPN		2
+got	akei	noise	False	CCONJ		87
+got	akranalaus	noise	False	ADJ		1
+got	akrs	paired	False	NOUN	akraz	6
+got	alakjo	noise	False	ADV		5
+got	aldomin	noise	False	NOUN		1
+got	alewabagms	noise	False	NOUN		6
+got	alewja	noise	False	ADJ		2
+got	alfaius	noise	True	PROPN		3
+got	aljakuns	noise	False	ADJ		3
+got	aljaleikoþs	noise	False	VERB		1
+got	aljan	paired	False	NOUN	aljaną	16
+got	aljar	noise	False	ADV		2
+got	aljaþro	noise	False	ADV		4
+got	aljis	paired	False	ADJ	aljaz	3
+got	allawerei	paired	False	NOUN	wēraz	1
+got	allis	noise	False	ADV		27
+got	alls	paired	False	DET	allaz	556
+got	allwaldands	noise	False	NOUN		1
+got	ameinadab	noise	True	PROPN		1
+got	anaaukan	noise	False	VERB		4
+got	anagaggan	noise	False	VERB		1
+got	anahamon	noise	False	VERB		1
+got	anainsakan	noise	False	VERB		1
+got	anaks	noise	False	ADV		3
+got	anakumbjan	noise	False	VERB		22
+got	analatjan	noise	False	VERB		2
+got	anananþjan	paired	False	VERB	nanþijaną	3
+got	ananiujan	noise	False	VERB		2
+got	anaqiujan	noise	False	VERB		1
+got	anaslawan	noise	False	VERB		1
+got	anawairþs	noise	False	ADJ		9
+got	andabauhts	noise	False	NOUN		1
+got	andaneiþa	noise	False	ADJ		3
+got	andanumts	noise	False	NOUN		4
+got	andastaua	noise	False	NOUN		2
+got	andaugjo	noise	False	ADV		3
+got	andeis	paired	False	NOUN	andijaz	13
+got	andhaitan	noise	False	VERB		14
+got	andhuleins	noise	False	NOUN		8
+got	andhuljan	noise	False	VERB		12
+got	andizuh	noise	False	CCONJ		1
+got	andniman	noise	False	VERB		81
+got	andraias	noise	True	PROPN		7
+got	andsakan	noise	False	VERB		1
+got	andsitan	noise	False	VERB		2
+got	andspeiwan	noise	False	VERB		1
+got	andstaurran	noise	False	VERB		1
+got	andwasjan	noise	False	VERB		1
+got	anna	noise	True	PROPN		1
+got	annas	noise	True	PROPN		3
+got	anno	noise	False	NOUN		2
+got	ansts	paired	False	NOUN	anstiz	61
+got	antiaukia	noise	True	PROPN		2
+got	anþar	paired	False	ADJ	anþeraz	143
+got	appaullo	noise	True	PROPN		3
+got	ara	paired	False	NOUN	arô	1
+got	armaio	noise	False	NOUN		9
+got	arman	noise	False	VERB		10
+got	arms	paired	False	NOUN	armaz	5
+got	arniba	paired	False	ADV	arnijaz,arniz	1
+got	asans	paired	False	NOUN	azaniz	8
+got	aser	noise	True	PROPN		1
+got	ataugjan	noise	False	VERB		22
+got	atgiban	noise	False	VERB		70
+got	athaitan	noise	False	VERB		14
+got	atlagjan	noise	False	VERB		8
+got	atniman	noise	False	VERB		1
+got	atrinnan	noise	False	VERB		1
+got	atta	paired	False	NOUN	attô	221
+got	atwisan	noise	False	VERB		3
+got	atþinsan	noise	False	VERB		2
+got	audagei	noise	False	NOUN		1
+got	auhns	paired	False	NOUN	uhnaz	1
+got	auhuma	noise	False	ADJ		31
+got	auk	paired	False	ADV	auk	264
+got	auknan	noise	False	VERB		1
+got	aunisimus	noise	True	PROPN		1
+got	aurkjus	noise	False	NOUN		2
+got	aurtigards	paired	False	NOUN	urtiz	2
+got	azwme	noise	False	NOUN		1
+got	aþa	noise	False	NOUN		1
+got	bai	paired	False	ADJ	bai	7
+got	bairabagms	noise	False	NOUN		1
+got	bairan	paired	False	VERB	beraną	44
+got	bairgan	paired	False	VERB	berganą	2
+got	bairhtjan	paired	False	VERB	birhtijaną	1
+got	balweins	noise	False	NOUN		2
+got	balþaba	paired	False	ADV	balþaz	2
+got	bandwa	noise	False	NOUN		1
+got	banja	paired	False	NOUN	banjō	3
+got	barizeins	noise	False	ADJ		2
+got	barniskei	noise	False	NOUN		1
+got	barniski	noise	False	NOUN		1
+got	baurgs	paired	False	NOUN	burgz	56
+got	biarbaidjan	noise	False	VERB		1
+got	biaukan	noise	False	VERB		3
+got	bidomjan	noise	False	VERB		1
+got	bifaihon	noise	False	VERB		4
+got	bigraban	noise	False	VERB		1
+got	bikukjan	noise	False	VERB		1
+got	bilaikan	noise	False	VERB		6
+got	bimait	noise	False	NOUN		17
+got	biniuhsjan	paired	False	VERB	niuhsijaną	1
+got	biraubon	noise	False	VERB		2
+got	bireikei	noise	False	NOUN		8
+got	birinnan	noise	False	VERB		2
+got	birodeins	noise	False	NOUN		2
+got	birodjan	noise	False	VERB		7
+got	bisaiƕan	noise	False	VERB		5
+got	bismeitan	paired	False	VERB	smītaną	1
+got	biswairban	noise	False	VERB		4
+got	bitiuhan	noise	False	VERB		3
+got	biugan	paired	False	VERB	beuganą	2
+got	biwaibjan	paired	False	VERB	waibijaną	3
+got	biþe	noise	False	SCONJ		67
+got	biþwahan	noise	False	VERB		1
+got	bleiþs	paired	False	ADJ	blīþiz	2
+got	blinds	paired	False	ADJ	blindaz	32
+got	bota	paired	False	NOUN	bōtō	3
+got	braidei	noise	False	NOUN		1
+got	broþrahans	noise	False	NOUN		1
+got	broþrulubo	noise	False	NOUN		2
+got	brukjan	noise	False	VERB		7
+got	brunna	paired	False	NOUN	brunnô	1
+got	brusts	noise	False	NOUN		4
+got	bruþfaþs	noise	False	NOUN		10
+got	bwssaun	noise	False	NOUN		1
+got	daigs	paired	False	NOUN	daigaz	5
+got	daila	paired	False	NOUN	dailǭ	4
+got	dalmatia	noise	True	PROPN		1
+got	daubei	noise	False	NOUN		1
+got	daufs	paired	False	ADJ	daubaz	1
+got	daurawards	paired	False	NOUN	durawardaz	1
+got	dauþjan	paired	False	VERB	daudijaną	1
+got	dauþubleis	noise	False	ADJ		1
+got	digrei	paired	False	NOUN	digraz	1
+got	dishaban	noise	False	VERB		4
+got	dishniupan	noise	False	VERB		1
+got	dishnupnan	noise	False	VERB		1
+got	dishuljan	noise	False	VERB		1
+got	distahjan	noise	False	VERB		5
+got	diswilwan	noise	False	VERB		1
+got	diswinþjan	noise	False	VERB		1
+got	dius	paired	False	NOUN	deuzą	2
+got	drakma	noise	False	NOUN		3
+got	drauhtiwitoþ	noise	False	NOUN		1
+got	dreiban	paired	False	VERB	drībaną	1
+got	driuso	noise	False	NOUN		3
+got	drobnan	noise	False	VERB		1
+got	duatgaggan	noise	False	VERB		12
+got	dugan	paired	False	VERB	duganą	2
+got	dulgahaitja	noise	False	NOUN		1
+got	dulgis	noise	False	NOUN		1
+got	dumbs	noise	False	ADJ		2
+got	dwalmon	noise	False	VERB		2
+got	faihugawaurki	noise	False	NOUN		1
+got	fairgreipan	noise	False	VERB		4
+got	fairina	paired	False	NOUN	firinō	7
+got	fairinon	paired	False	VERB	firinōną	3
+got	fairraþro	noise	False	ADV		9
+got	fairwaurkjan	noise	False	VERB		1
+got	fairweitjan	noise	False	VERB		6
+got	fana	paired	False	NOUN	fanô	3
+got	fauho	paired	False	NOUN	fuhǭ	2
+got	faurafilli	paired	False	NOUN	fellą	6
+got	fauragaggi	noise	False	NOUN		3
+got	fauragaggja	paired	False	NOUN	furaigangijô	7
+got	fauragamanwjan	noise	False	VERB		3
+got	fauragasandjan	noise	False	VERB		1
+got	fauragasatjan	noise	False	VERB		1
+got	faurameljan	noise	False	VERB		1
+got	faurarahnjan	noise	False	VERB		1
+got	faurastandan	noise	False	VERB		3
+got	faurawenjan	noise	False	VERB		1
+got	faurawisan	noise	False	VERB		1
+got	faurbauhts	noise	False	NOUN		2
+got	faurbigaggan	noise	False	VERB		2
+got	faurbisniwan	noise	False	VERB		1
+got	faurdammjan	paired	False	VERB	dammijaną	1
+got	faurhah	noise	False	NOUN		2
+got	faurhtjan	noise	False	VERB		5
+got	faurhts	noise	False	ADJ		2
+got	faurlageins	noise	False	NOUN		2
+got	faurstasseis	noise	False	NOUN		1
+got	faurþizei	noise	False	SCONJ		9
+got	faþa	noise	False	NOUN		3
+got	fetjan	paired	False	VERB	fētijaną	1
+got	fidurfalþs	paired	False	ADJ	feþurfalþaz	1
+got	fidwor	paired	False	NUM	fedwōr	9
+got	fijan	paired	False	VERB	fijāną	23
+got	fijaþwa	noise	False	NOUN		3
+got	filaus	noise	False	ADV		1
+got	filetus	noise	True	PROPN		1
+got	filudeisei	noise	False	NOUN		2
+got	filufaihs	noise	False	ADJ		1
+got	fimftaihun	paired	False	NUM	fimftehun	1
+got	flautjan	noise	False	VERB		1
+got	flauts	noise	False	ADJ		1
+got	flodus	paired	False	NOUN	flōduz	1
+got	flokan	paired	False	VERB	flōkaną	1
+got	fotubandi	noise	False	NOUN		1
+got	fraatjan	paired	False	VERB	atjaną	1
+got	fraletan	noise	False	VERB		29
+got	fralets	noise	False	NOUN		1
+got	fralewjan	noise	False	VERB		1
+got	fralusnan	paired	False	VERB	fraluznaną	2
+got	framgahts	paired	False	NOUN	ganhtiz	1
+got	fraqiman	paired	False	VERB	frakwemaną	6
+got	fraqistjan	noise	False	VERB		22
+got	fraqiþan	paired	False	VERB	frakweþaną	5
+got	frastisibja	noise	False	NOUN		1
+got	frauja	paired	False	NOUN	frawjô	345
+got	frawairpan	noise	False	VERB		2
+got	frawrikan	noise	False	VERB		1
+got	frawrohjan	noise	False	VERB		1
+got	freidjan	paired	False	VERB	frīdijaną	6
+got	frijei	noise	False	NOUN		1
+got	frijons	noise	False	NOUN		2
+got	frumabaur	noise	False	NOUN		3
+got	fullatojis	noise	False	ADJ		2
+got	fullawita	noise	False	ADJ		3
+got	funisks	noise	False	ADJ		1
+got	fwgailus	noise	True	PROPN		1
+got	gaaiwiskon	noise	False	VERB		9
+got	gabaidjan	noise	False	VERB		1
+got	gabaur	paired	False	NOUN	gaburjōną	6
+got	gabaurgja	noise	False	NOUN		1
+got	gabeidan	noise	False	VERB		1
+got	gabeistjan	noise	False	VERB		1
+got	gabigjan	noise	False	VERB		1
+got	gabigs	paired	False	ADJ	gabīgaz	17
+got	gablauþjan	noise	False	VERB		1
+got	gableiþeins	noise	False	NOUN		1
+got	gabriel	noise	True	PROPN		2
+got	gabrikan	noise	False	VERB		8
+got	gabundi	paired	False	NOUN	bundą	1
+got	gadaubjan	paired	False	VERB	daubijaną	2
+got	gaddarenus	noise	True	PROPN		3
+got	gadigan	noise	False	VERB		1
+got	gadiupjan	noise	False	VERB		1
+got	gadrauhts	paired	False	NOUN	druhtiz	5
+got	gadrausjan	paired	False	VERB	drauzijaną	3
+got	gadrigkan	noise	False	VERB		1
+got	gafaurs	noise	False	ADJ		2
+got	gafehaba	noise	False	ADV		1
+got	gafullaweisjan	noise	False	VERB		1
+got	gagawairþjan	noise	False	VERB		1
+got	gagrefts	noise	False	NOUN		2
+got	gagudaba	noise	False	ADV		1
+got	gaguþs	noise	False	ADJ		1
+got	gahaftjan	noise	False	VERB		1
+got	gahaftnan	noise	False	VERB		1
+got	gahardjan	paired	False	VERB	hardijaną	1
+got	gahilpan	noise	False	VERB		1
+got	gahlaiba	noise	False	NOUN		2
+got	gahraineins	noise	False	NOUN		2
+got	gaidreigon	noise	False	VERB		1
+got	gajiukan	noise	False	VERB		4
+got	gajuka	noise	False	NOUN		1
+got	gakausjan	noise	False	VERB		1
+got	gakiusan	noise	False	VERB		8
+got	gakunds	noise	False	NOUN		1
+got	gakunþs	noise	False	NOUN		1
+got	gakusts	noise	False	NOUN		1
+got	galateis	noise	False	NOUN		5
+got	galatia	noise	True	PROPN		2
+got	galaufs	noise	False	ADJ		3
+got	galaugnjan	noise	False	VERB		3
+got	galeiki	noise	False	NOUN		2
+got	galeiks	paired	False	ADJ	galīkaz	15
+got	galewjan	noise	False	VERB		15
+got	galga	paired	False	NOUN	galgô	18
+got	galiugaxristus	noise	False	NOUN		1
+got	gamainei	noise	False	NOUN		1
+got	gamarzeins	noise	False	NOUN		3
+got	gamaurgjan	noise	False	VERB		4
+got	gameljan	noise	False	VERB		71
+got	gamitan	noise	False	VERB		1
+got	gamunds	noise	False	NOUN		4
+got	ganatjan	noise	False	VERB		1
+got	ganists	noise	False	NOUN		8
+got	ganiþjis	noise	False	NOUN		3
+got	gaqiþan	noise	False	VERB		1
+got	gaqumþs	noise	False	NOUN		8
+got	garaidjan	paired	False	VERB	garaidijaną	2
+got	garaþjan	noise	False	VERB		1
+got	garedaba	paired	False	ADV	rēdaz	1
+got	gariudei	noise	False	NOUN		1
+got	gariudi	noise	False	NOUN		1
+got	gariuþs	paired	False	ADJ	reudaz	3
+got	gasateins	noise	False	NOUN		1
+got	gaskaideins	noise	False	NOUN		1
+got	gaskaidnan	noise	False	VERB		1
+got	gaskeirjan	paired	False	VERB	skīrijaną	4
+got	gaskohs	noise	False	ADJ		2
+got	gasmeitan	paired	False	VERB	smītaną	1
+got	gasokjan	noise	False	VERB		3
+got	gaspeiwan	noise	False	VERB		1
+got	gastaldan	noise	False	VERB		2
+got	gastandan	noise	False	VERB		21
+got	gastraujan	noise	False	VERB		1
+got	gatwo	paired	False	NOUN	gatwǭ	1
+got	gauja	noise	False	NOUN		3
+got	gawaknan	paired	False	VERB	waknaną	1
+got	gawaldan	noise	False	VERB		1
+got	gawasjan	noise	False	VERB		15
+got	gawaurdi	paired	False	NOUN	gawurdiją	1
+got	gawaurki	noise	False	NOUN		5
+got	gawenjan	noise	False	VERB		1
+got	gawinnan	noise	False	VERB		1
+got	gawiss	noise	False	NOUN		2
+got	gaþiuþjan	noise	False	VERB		3
+got	gaþlaihan	noise	False	VERB		10
+got	gaþlaihts	noise	False	NOUN		11
+got	gaþrask	noise	False	NOUN		1
+got	gaþwastjan	noise	False	VERB		4
+got	gaƕeilan	noise	False	VERB		2
+got	giban	paired	False	VERB	gebaną	128
+got	gilstr	noise	False	NOUN		1
+got	giutan	paired	False	VERB	geutaną	6
+got	glaggwuba	noise	False	ADV		1
+got	godakunds	noise	False	ADJ		1
+got	gramsta	noise	False	NOUN		3
+got	gredags	paired	False	ADJ	grēdagaz	11
+got	gredus	paired	False	NOUN	grēduz	1
+got	grunduwaddjus	paired	False	NOUN	grunduz	4
+got	gudafaurhts	noise	False	ADJ		1
+got	gudalaus	paired	False	ADJ	gudalausaz	1
+got	gulþ	paired	False	NOUN	gelwaz,gulþą	1
+got	hafjan	paired	False	VERB	habjaną	1
+got	haftjan	paired	False	VERB	haftijaną	3
+got	haihs	paired	False	ADJ	haihaz	1
+got	hails	paired	False	ADJ	hailaz	16
+got	haimoþli	noise	False	NOUN		2
+got	haims	paired	False	NOUN	haimaz	14
+got	hairdeis	paired	False	NOUN	hirdijaz	12
+got	halbs	paired	False	ADJ	halbaz	3
+got	halisaiw	noise	False	ADV		1
+got	hamfs	noise	False	ADJ		1
+got	handugs	paired	False	ADJ	handugaz	2
+got	hansa	noise	False	NOUN		4
+got	hardus	paired	False	ADJ	harduz	2
+got	hatan	paired	False	VERB	hatāną	2
+got	hauhhairtei	noise	False	NOUN		1
+got	hauhis	noise	False	ADV		1
+got	hauhiþa	paired	False	NOUN	hauhiþō	7
+got	hauhs	paired	False	ADJ	hauhaz	9
+got	hauniþa	noise	False	NOUN		1
+got	haurds	paired	False	NOUN	hurdiz	4
+got	helei	noise	False	VERB		3
+got	herodia	noise	True	PROPN		4
+got	himinakunds	noise	False	ADJ		6
+got	hindar	paired	False	ADP	hinder	14
+got	hiufan	paired	False	VERB	heufaną	1
+got	horinassus	noise	False	NOUN		6
+got	hrops	paired	False	NOUN	hrōpaz	1
+got	hugs	paired	False	NOUN	hugiz	1
+got	huljan	paired	False	VERB	huljaną	2
+got	hunslastaþs	noise	False	NOUN		4
+got	hunsljan	noise	False	VERB		1
+got	hunþs	noise	False	NOUN		1
+got	huzd	noise	False	NOUN		7
+got	hwmainaius	noise	True	PROPN		2
+got	iaeirus	noise	True	PROPN		2
+got	iakobus	noise	True	PROPN		22
+got	iasson	noise	True	PROPN		1
+got	ibdaljin	noise	False	NOUN		1
+got	idreigon	noise	False	VERB		9
+got	idweitjan	noise	False	VERB		7
+got	iesus	noise	True	PROPN		469
+got	inahei	noise	False	NOUN		2
+got	inaljanon	noise	False	VERB		1
+got	ingaleikon	noise	False	VERB		1
+got	inkunja	noise	False	NOUN		1
+got	inliuhtjan	noise	False	VERB		1
+got	inn	paired	False	ADV	inn	9
+got	innatgaggan	noise	False	VERB		8
+got	innaþro	noise	False	ADV		3
+got	inngaggan	noise	False	VERB		17
+got	inngaleiþan	noise	False	VERB		7
+got	insaian	noise	False	VERB		1
+got	insandjan	noise	False	VERB		83
+got	inwisan	noise	False	VERB		1
+got	iosef	noise	True	PROPN		15
+got	iskariotes	noise	True	PROPN		7
+got	itan	paired	False	VERB	etaną	4
+got	iudaiwiskon	noise	False	VERB		1
+got	izei	noise	False	PRON		57
+got	jaindre	noise	False	ADV		1
+got	jaindwairþs	noise	False	ADJ		1
+got	jau	noise	False	ADV		3
+got	jaþþe	noise	False	CCONJ		42
+got	jiuka	noise	False	NOUN		2
+got	juggs	paired	False	ADJ	jungaz	13
+got	justus	noise	True	PROPN		1
+got	juzei	noise	False	PRON		7
+got	juþan	noise	False	ADV		14
+got	kaeinan	noise	True	PROPN		2
+got	karpus	noise	True	PROPN		1
+got	katile	noise	False	NOUN		1
+got	kaurei	noise	False	NOUN		1
+got	kauriþa	noise	False	NOUN		1
+got	kelikn	noise	False	NOUN		3
+got	kiusan	paired	False	VERB	keusaną	2
+got	kniu	paired	False	NOUN	knewą	5
+got	kosam	noise	True	PROPN		1
+got	krispus	noise	True	PROPN		1
+got	kumei	noise	False	NOUN		1
+got	kustus	paired	False	NOUN	kustuz	3
+got	laggamodei	noise	False	NOUN		2
+got	laggs	paired	False	ADJ	langaz	6
+got	lais	noise	False	VERB		1
+got	laiseins	noise	False	NOUN		29
+got	laiwweis	noise	True	PROPN		5
+got	lamaik	noise	True	PROPN		1
+got	latjan	paired	False	VERB	latjaną	1
+got	laudeikaia	noise	True	PROPN		3
+got	laufs	paired	False	NOUN	laubą	3
+got	lausawaurdi	noise	False	NOUN		1
+got	laushandja	noise	False	ADJ		1
+got	lausqiþrei	noise	False	NOUN		2
+got	lazarus	noise	True	PROPN		13
+got	laþaleiko	paired	False	ADV	laþō	1
+got	laþon	paired	False	VERB	laþōną	18
+got	leihts	paired	False	ADJ	linhtaz	2
+got	leikains	noise	False	NOUN		1
+got	lein	paired	False	NOUN	līną	4
+got	leiƕan	paired	False	VERB	līhwaną	4
+got	lekeis	noise	False	NOUN		7
+got	lewjan	noise	False	VERB		3
+got	listeigs	paired	False	ADJ	listīgaz	2
+got	liuga	noise	False	NOUN		2
+got	lubjaleisei	paired	False	NOUN	lubją	1
+got	lukas	noise	True	PROPN		3
+got	lun	noise	False	NOUN		1
+got	luton	noise	False	VERB		1
+got	magan	paired	False	VERB	maganą	120
+got	magaþei	noise	False	NOUN		1
+got	magdalene	noise	True	PROPN		7
+got	magus	paired	False	NOUN	maguz	4
+got	mahaþ	noise	True	PROPN		1
+got	mahteigs	paired	False	ADJ	mahtīgaz	19
+got	maiza	paired	False	ADJ	maizô	11
+got	maiþms	paired	False	NOUN	maiþmaz	1
+got	malkus	noise	True	PROPN		1
+got	malma	paired	False	NOUN	malmaz	2
+got	managnan	noise	False	VERB		4
+got	manags	paired	False	ADJ	managaz	171
+got	mannisks	paired	False	ADJ	manniskaz	2
+got	manwuba	noise	False	ADV		1
+got	maran	noise	False	VERB		1
+got	marei	paired	False	NOUN	mari	37
+got	marisaiws	noise	False	NOUN		3
+got	matjan	paired	False	VERB	matjaną	90
+got	mattaþanis	noise	True	PROPN		2
+got	maurnan	paired	False	VERB	murnaną	4
+got	mawi	paired	False	NOUN	mawī	11
+got	maþlein	noise	False	NOUN		1
+got	menoþs	paired	False	NOUN	mēnōþs	6
+got	meriþa	paired	False	NOUN	mēriþō	4
+got	miduma	paired	False	NOUN	medumō	4
+got	midumonds	noise	False	NOUN		1
+got	mimz	noise	False	NOUN		1
+got	minnists	paired	False	ADJ	minnistaz	7
+got	missataujan	noise	False	VERB		1
+got	miþgadauþnan	noise	False	VERB		1
+got	miþgawisan	noise	False	VERB		1
+got	miþkaurjan	noise	False	VERB		1
+got	miþlitjan	noise	False	VERB		1
+got	miþrodjan	noise	False	VERB		1
+got	miþwisan	noise	False	VERB		1
+got	miþþanei	noise	False	SCONJ		22
+got	miþþiudanon	noise	False	VERB		2
+got	motastaþs	noise	False	NOUN		1
+got	munan	paired	False	VERB	munaną	20
+got	mundrei	noise	False	NOUN		1
+got	muns	paired	False	NOUN	muniz	7
+got	naggai	noise	True	PROPN		1
+got	namnjan	paired	False	VERB	namnijaną	11
+got	nardus	noise	False	NOUN		1
+got	nauh	noise	False	ADV		21
+got	nauhþan	noise	False	ADV		4
+got	naum	noise	True	PROPN		1
+got	naus	paired	False	NOUN	nawiz	4
+got	nazaraiþ	noise	True	PROPN		6
+got	nazorenus	noise	False	NOUN		3
+got	neiþ	paired	False	NOUN	nīþą	6
+got	nerins	noise	True	PROPN		1
+got	neƕundja	noise	False	NOUN		10
+got	nidwa	paired	False	NOUN	nidwō	2
+got	niujasatiþs	noise	False	VERB		1
+got	niþjis	paired	False	NOUN	niþjaz	3
+got	niþjo	noise	False	NOUN		1
+got	notin	noise	False	NOUN		1
+got	nuh	noise	False	ADV		3
+got	nunu	noise	False	ADV		4
+got	nuta	noise	False	NOUN		2
+got	obeid	noise	True	PROPN		1
+got	parakletus	noise	False	NOUN		4
+got	paurpura	noise	False	NOUN		3
+got	pawlus	noise	True	PROPN		21
+got	pistikeins	noise	False	ADJ		1
+got	qainon	paired	False	VERB	kwainōną	4
+got	qairrus	paired	False	ADJ	kwerruz	1
+got	qartus	noise	True	PROPN		1
+got	qino	paired	False	NOUN	kwenǭ	38
+got	qius	paired	False	ADJ	kwikwaz	7
+got	rabbaunei	noise	False	NOUN		1
+got	ragin	paired	False	NOUN	raginą	5
+got	raginon	noise	False	VERB		2
+got	raidjan	paired	False	VERB	raidijaną	1
+got	raihtis	noise	False	ADV		34
+got	raupjan	noise	False	VERB		2
+got	reiki	paired	False	NOUN	rīkiją	8
+got	reiran	noise	False	VERB		2
+got	reiro	noise	False	NOUN		3
+got	resa	noise	True	PROPN		1
+got	rign	paired	False	NOUN	regną	2
+got	ruma	paired	True	PROPN	Rūmō	2
+got	rums	paired	False	ADJ	rūmaz	1
+got	runa	paired	False	NOUN	rūnō	15
+got	saddukaieis	noise	False	NOUN		2
+got	saggqjan	noise	False	VERB		1
+got	saihs	paired	False	NUM	sehs	3
+got	sainjan	noise	False	VERB		1
+got	sair	paired	False	NOUN	sairą	2
+got	saliþwos	noise	False	NOUN		4
+got	saljan	paired	False	VERB	saljaną	15
+got	samakuns	paired	False	ADJ	samakunjaz	1
+got	samasaiwals	noise	False	ADJ		1
+got	sandjan	paired	False	VERB	sandijaną	32
+got	saudauma	noise	True	PROPN		6
+got	sauhts	paired	False	NOUN	suhtiz	11
+got	seidoneis	noise	True	PROPN		5
+got	seins	paired	False	DET	sīnaz	278
+got	seiþus	paired	False	ADJ	sīþuz	2
+got	siggwan	paired	False	VERB	singwaną	4
+got	sigis	paired	False	NOUN	segaz	3
+got	sigqan	noise	False	VERB		2
+got	silbanus	noise	True	PROPN		2
+got	silbawiljis	noise	False	ADJ		1
+got	sildaleikjan	noise	False	VERB		29
+got	silubr	paired	False	NOUN	silubrą	2
+got	sineigs	noise	False	ADJ		16
+got	sinteins	noise	False	ADJ		1
+got	sion	noise	True	PROPN		3
+got	siponjan	noise	False	VERB		1
+got	siujan	paired	False	VERB	siwjaną	1
+got	siukei	paired	False	NOUN	siukį̄	7
+got	siuks	paired	False	ADJ	seukaz	21
+got	skanda	noise	False	NOUN		1
+got	skatts	paired	False	NOUN	skattaz	14
+got	skeimam	noise	False	NOUN		1
+got	skeinan	paired	False	VERB	skīnaną	3
+got	skip	paired	False	NOUN	skipą	34
+got	skura	noise	False	NOUN		2
+got	skwþus	noise	False	NOUN		1
+got	slahan	paired	False	VERB	slahaną	10
+got	slahs	paired	False	NOUN	slagiz	7
+got	smalista	noise	False	ADJ		1
+got	smwrn	noise	False	NOUN		1
+got	snaga	noise	False	NOUN		5
+got	snaiws	paired	False	NOUN	snaiwaz	1
+got	sneiþan	paired	False	VERB	snīþaną	9
+got	sokjan	paired	False	VERB	sōkijaną	69
+got	sokns	paired	False	NOUN	sōkniz	3
+got	spediza	noise	False	ADJ		1
+got	spedumists	noise	False	ADJ		1
+got	speiwan	paired	False	VERB	spīwaną	5
+got	stabeis	noise	False	NOUN		1
+got	stainahs	noise	False	ADJ		2
+got	staineins	noise	False	ADJ		1
+got	stains	paired	False	NOUN	stainaz	34
+got	stiur	paired	False	NOUN	steuraz	3
+got	stiurjan	paired	False	VERB	stiurijaną	2
+got	sums	paired	False	PRON	sumaz	136
+got	sunja	paired	False	NOUN	sunjō	85
+got	sunjeins	noise	False	ADJ		13
+got	sunjis	noise	False	ADJ		3
+got	swaleiks	paired	False	ADJ	swalīkaz	41
+got	sware	noise	False	ADV		14
+got	swers	paired	False	ADJ	swēraz	3
+got	swiknaba	noise	False	ADV		1
+got	swiltan	paired	False	VERB	sweltaną	1
+got	swistar	paired	False	NOUN	swestēr	14
+got	swogatjan	paired	False	VERB	swōgiz	2
+got	swultawairþja	noise	False	NOUN		1
+got	tahjan	paired	False	VERB	tahjaną	6
+got	taihswa	noise	False	ADJ		20
+got	taihun	paired	False	NUM	tehun	11
+got	taihuntaihundfalþs	noise	False	ADJ		2
+got	tainjo	paired	False	NOUN	tainijǭ	3
+got	taitrarkes	noise	False	NOUN		2
+got	taleiþa	noise	False	NOUN		1
+got	taujan	paired	False	VERB	tawjaną	197
+got	teibairius	noise	True	PROPN		1
+got	teimauþaius	noise	True	PROPN		10
+got	teitus	noise	True	PROPN		13
+got	timreins	noise	False	NOUN		7
+got	trakauneitidaus	noise	True	PROPN		1
+got	triweins	noise	False	ADJ		1
+got	twai	paired	False	NUM	twai	52
+got	twalibwintrus	paired	False	ADJ	twalifwintruz	1
+got	tweihnai	paired	False	ADJ	twīhnaz	1
+got	twra	noise	True	PROPN		8
+got	ubizwa	paired	False	NOUN	ubiswō	1
+got	ufarfullei	paired	False	NOUN	uberfullį̄	1
+got	ufargudja	noise	False	NOUN		1
+got	ufarhafjan	noise	False	VERB		1
+got	ufarhafnan	paired	False	VERB	hafnaną	1
+got	ufarhamon	noise	False	VERB		1
+got	ufarhugjan	noise	False	VERB		1
+got	ufarleiþan	noise	False	VERB		1
+got	ufaro	noise	False	ADP		5
+got	ufarwisan	noise	False	VERB		2
+got	ufdaupjan	noise	False	VERB		5
+got	ufhlohjan	paired	False	VERB	hlōgijaną	1
+got	ufhropjan	noise	False	VERB		6
+got	ufjo	noise	False	ADV		1
+got	ufkunþi	noise	False	NOUN		7
+got	ufligan	noise	False	VERB		2
+got	ufsaggqjan	noise	False	VERB		1
+got	ufswogjan	noise	False	VERB		1
+got	ufwaira	noise	False	ADJ		1
+got	ufþanjan	paired	False	VERB	þanjaną	2
+got	unagands	noise	False	VERB		2
+got	unairkns	noise	False	ADJ		2
+got	unbarnahs	noise	False	ADJ		3
+got	unbiari	noise	False	NOUN		1
+got	unbimait	noise	False	NOUN		1
+got	undarleija	noise	False	NOUN		1
+got	unfairinodaba	noise	False	ADV		1
+got	unfaurs	noise	False	ADJ		1
+got	ungafairinonds	noise	False	VERB		2
+got	ungafairinoþs	noise	False	VERB		3
+got	ungahobains	noise	False	NOUN		1
+got	ungalaufs	noise	False	ADJ		1
+got	ungasaiƕans	noise	False	VERB		5
+got	ungatassaba	noise	False	ADV		1
+got	ungaƕairbs	noise	False	ADJ		3
+got	unhabands	noise	False	VERB		3
+got	unhindarweis	noise	False	ADJ		2
+got	unhrains	paired	False	ADJ	unhrainiz	21
+got	unhulþa	noise	False	NOUN		11
+got	unhulþo	noise	False	NOUN		38
+got	unkaureins	noise	False	NOUN		1
+got	unliugaiþs	noise	False	VERB		1
+got	unlustus	noise	False	NOUN		1
+got	unmildjai	noise	False	ADJ		1
+got	unqeþs	noise	False	ADJ		1
+got	unrodjands	noise	False	VERB		3
+got	unsweibands	noise	False	VERB		4
+got	unte	noise	False	SCONJ		361
+got	untilamalsks	noise	False	ADJ		1
+got	unusspilloþs	noise	False	VERB		1
+got	unwairþaba	noise	False	ADV		2
+got	unweis	noise	False	ADJ		4
+got	unwiss	paired	False	ADJ	unwissaz	1
+got	unwiti	noise	False	NOUN		3
+got	unþaþliuhan	noise	False	VERB		2
+got	unþwahans	noise	False	VERB		2
+got	unƕapnands	noise	False	VERB		3
+got	urraisjan	noise	False	VERB		25
+got	urredan	noise	False	VERB		1
+got	urrumnan	noise	False	VERB		2
+got	urruns	noise	False	NOUN		4
+got	usagljan	noise	False	VERB		1
+got	usbairan	paired	False	VERB	uzberaną	5
+got	usbliggwan	noise	False	VERB		7
+got	usbugjan	noise	False	VERB		7
+got	usdaudei	noise	False	NOUN		8
+got	usfairina	noise	False	ADJ		2
+got	usfilma	noise	False	ADJ		2
+got	usfilmei	noise	False	NOUN		2
+got	usfraisan	noise	False	VERB		1
+got	usgaisjan	noise	False	VERB		1
+got	ushaitan	noise	False	VERB		1
+got	uslauseins	paired	False	NOUN	lausīniz	2
+got	usniman	noise	False	VERB		18
+got	usqistjan	noise	False	VERB		8
+got	usqiþan	noise	False	VERB		1
+got	ussatjan	noise	False	VERB		7
+got	ussitan	noise	False	VERB		1
+got	usskarjan	noise	False	VERB		1
+got	usstiurei	noise	False	NOUN		1
+got	usstiuriba	noise	False	ADV		1
+got	ustaikneins	noise	False	NOUN		3
+got	uswahsans	noise	False	VERB		2
+got	uswairpan	noise	False	VERB		33
+got	uswalteins	noise	False	NOUN		2
+got	uswandjan	noise	False	VERB		2
+got	usweihs	noise	False	ADJ		3
+got	uswiss	noise	False	ADJ		1
+got	uswissi	noise	False	NOUN		1
+got	uta	paired	False	ADV	ūtai	14
+got	utana	paired	False	ADP	ūtanē	4
+got	utaþro	noise	False	ADP		2
+got	uzanan	noise	False	VERB		2
+got	wadi	paired	False	NOUN	wadją	3
+got	wahstus	paired	False	NOUN	wahstuz	5
+got	waian	noise	False	VERB		3
+got	waifairƕjan	noise	False	VERB		1
+got	wailamereis	paired	False	ADJ	mērijaz	1
+got	wairs	paired	False	ADV	wirsiz	1
+got	wairþ	paired	False	NOUN	werþaz,werþą	1
+got	wairþon	paired	False	VERB	werþōną	1
+got	wairþs	paired	False	ADJ	werþaz	25
+got	wajamerjan	noise	False	VERB		10
+got	wakan	paired	False	VERB	wakaną	4
+got	waldufni	paired	False	NOUN	waldą	50
+got	waljan	paired	False	VERB	waljaną	2
+got	waltjan	paired	False	VERB	waltijaną	1
+got	walus	paired	False	NOUN	waluz	1
+got	walwison	noise	False	VERB		1
+got	wamba	paired	False	NOUN	wambō	7
+got	wanains	paired	False	NOUN	wanāną	1
+got	wans	paired	False	ADJ	wanaz	4
+got	wargiþa	noise	False	NOUN		4
+got	wasjan	paired	False	VERB	wazjaną	7
+got	wasti	noise	False	NOUN		32
+got	waurd	paired	False	NOUN	wurdą	174
+got	waurkjan	paired	False	VERB	wurkijaną	49
+got	wigadeinom	noise	False	NOUN		1
+got	wiko	paired	False	NOUN	wikǭ	1
+got	wilja	paired	False	NOUN	wiljô	29
+got	winja	noise	False	NOUN		1
+got	wipja	noise	False	NOUN		2
+got	wis	noise	False	NOUN		3
+got	wisan	paired	False	VERB	wesaną	1563
+got	witodalaus	noise	False	ADJ		4
+got	witodeigo	noise	False	ADV		1
+got	wiþon	noise	False	VERB		1
+got	wiþrawairþs	noise	False	ADJ		4
+got	wlits	paired	False	NOUN	wlitiz	6
+got	wlizjan	noise	False	VERB		1
+got	wokains	noise	False	NOUN		2
+got	wopjan	paired	False	VERB	wōpijaną	18
+got	wraiqs	noise	False	ADJ		1
+got	wrakjan	paired	False	VERB	wrakjaną	1
+got	wruggo	noise	False	NOUN		1
+got	wulan	noise	False	VERB		2
+got	wullareis	noise	False	NOUN		1
+got	þairhgaleikon	noise	False	VERB		1
+got	þairhsaiƕan	noise	False	VERB		1
+got	þairko	noise	False	NOUN		2
+got	þaissaloneikaie	noise	True	PROPN		2
+got	þanei	noise	False	ADV		3
+got	þank	noise	False	NOUN		1
+got	þar	paired	False	ADV	þar	2
+got	þarbs	paired	False	ADJ	þarbaz	5
+got	þaruh	noise	False	ADV		71
+got	þatain	noise	False	ADV		3
+got	þauhjabai	noise	False	SCONJ		2
+got	þaurstei	paired	False	NOUN	þurstuz	1
+got	þaursus	paired	False	ADJ	þursuz	3
+got	þaþro	noise	False	ADV		7
+got	þaþroh	noise	False	ADV		22
+got	þishun	noise	False	ADV		5
+got	þisƕaruh	noise	False	ADV		2
+got	þisƕazuh	noise	False	PRON		18
+got	þiubjo	noise	False	ADV		2
+got	þiudangardi	noise	False	NOUN		61
+got	þiudans	paired	False	NOUN	þeudanaz	33
+got	þiufs	paired	False	NOUN	þeubaz	8
+got	þiuþeins	noise	False	NOUN		4
+got	þiuþjan	paired	False	VERB	þiudijaz	18
+got	þlahsjan	noise	False	VERB		1
+got	þlaqus	noise	False	ADJ		1
+got	þrafsteins	noise	False	NOUN		1
+got	þrafstjan	noise	False	VERB		8
+got	þragjan	noise	False	VERB		4
+got	þrutsfill	noise	False	NOUN		5
+got	þrutsfills	noise	False	ADJ		5
+got	þuei	noise	False	PRON		3
+got	þulains	noise	False	NOUN		10
+got	þwahan	paired	False	VERB	þwahaną	5
+got	þwairhei	noise	False	NOUN		12
+got	ƕaiteis	paired	False	NOUN	hwaitijaz	1
+got	ƕan	noise	False	ADV		33
+got	ƕaþ	noise	False	ADV		6
+got	ƕaþro	noise	False	ADV		15
+got	ƕeilaƕairbs	noise	False	ADJ		2
+got	ƕelauþs	noise	False	ADJ		1
+got	ƕileiks	paired	False	ADJ	hwilīkaz	15
+got	ƕota	paired	False	NOUN	hwōtō	1
+got	ƕotjan	paired	False	VERB	hwōtijaną	1
+non	abbadissa	noise	False	noun		
+non	abbatissa	noise	False	noun		
+non	abbindi	noise	False	noun		
+non	afa	noise	False	noun		
+non	afar	paired	False	adv	abraz	
+non	afarkostalaust	noise	False	adv		
+non	afarkostr	noise	False	noun		
+non	afarmenni	noise	False	noun		
+non	afbrýði	noise	False	noun		
+non	afburðar	noise	False	adv/noun		
+non	afburðr	noise	False	noun		
+non	affaradagr	noise	False	noun		
+non	affarakveld	noise	False	noun		
+non	afganga	noise	False	noun		
+non	afgangr	noise	False	noun		
+non	afgǫngudagr	noise	False	noun		
+non	afhendr	noise	False	adj		
+non	afl	noise	False	noun		
+non	aflagliga	noise	False	adv		
+non	aflát	noise	False	noun		
+non	afr	noise	False	noun		
+non	aga	noise	False	verb		
+non	agmundr	noise	True	name		
+non	agn	noise	False	noun		
+non	aka	noise	False	verb		
+non	akka	noise	False	noun		
+non	akkeri	noise	False	noun		
+non	akr	paired	False	noun	akraz	
+non	akrdái	noise	False	noun		
+non	alda	noise	False	noun		
+non	aldafǫðr	noise	True	name		
+non	aldin	noise	False	noun		
+non	aldraðr	noise	False	adj		
+non	aldri	noise	False	adv		
+non	aldrigi	noise	False	adv		
+non	aldrǿnn	noise	False	adj		
+non	alfaðir	noise	True	name		
+non	alfr	noise	True	name/noun		
+non	alfǫðr	noise	True	name		
+non	alheiðinn	noise	False	adj		
+non	alinn	noise	False	verb		
+non	alka	noise	False	noun		
+non	allr	paired	False	adj	allaz	
+non	allraheilagramessa	noise	False	noun		
+non	allraheilagramessudagr	noise	False	noun		
+non	alls	noise	False	conj		
+non	allvaldr	noise	False	noun		
+non	allvaldskonungr	noise	False	noun		
+non	almr	noise	False	noun		
+non	alpt	noise	False	noun		
+non	alr	noise	False	noun		
+non	alri	noise	False	noun		
+non	alstr	noise	False	noun		
+non	altari	noise	False	noun		
+non	alvara	paired	False		wēraz	
+non	alværð	paired	False		wēraz	
+non	alvíss	noise	True	name		
+non	alvíssmál	noise	True	name		
+non	alþjófr	noise	True	name		
+non	ama	noise	False	noun/verb		
+non	amboð	noise	False	noun		
+non	amma	noise	False	noun		
+non	anda	noise	False	verb		
+non	andalauss	noise	False	adj		
+non	andi	noise	False	noun		
+non	andlit	noise	False	noun		
+non	andsvar	noise	False	noun		
+non	andsǿlis	noise	False	adv		
+non	andvari	noise	True	name		
+non	andvitni	noise	False	noun		
+non	ang	noise	False	noun		
+non	anga	noise	False	noun/verb		
+non	angan	noise	False	noun		
+non	angist	noise	False	noun		
+non	angr	noise	False	noun		
+non	angra	noise	False	verb		
+non	angran	noise	False	noun		
+non	anna	noise	False	verb		
+non	annarligr	noise	False	adj		
+non	annarr	paired	False	adj	anþeraz	
+non	annars	noise	False	adv		
+non	annarsligr	noise	False	adj		
+non	annarstaðar	noise	False	adv		
+non	annboð	noise	False	noun		
+non	annfriðr	noise	False	noun		
+non	annsamligr	noise	False	adj		
+non	annt	noise	False	adj		
+non	anza	noise	False	verb		
+non	apaldr	noise	False	noun		
+non	api	noise	False	noun		
+non	apli	noise	False	noun		
+non	appella	noise	False	verb		
+non	appellera	noise	False	verb		
+non	aptann	noise	False	noun		
+non	aptari	noise	False	adj		
+non	aptrganga	noise	False	noun		
+non	apynja	noise	False	noun		
+non	arfkaup	noise	False	noun		
+non	arfr	noise	False	noun		
+non	arfsal	noise	False	noun		
+non	arfsalsmaðr	noise	False	noun		
+non	arfskipti	noise	False	noun		
+non	arfskot	noise	False	noun		
+non	arftaka	noise	False	noun		
+non	arftakari	noise	False	noun		
+non	arftaki	noise	False	noun		
+non	arftǫkukarl	noise	False	noun		
+non	arftǫkumaðr	noise	False	noun		
+non	argr	noise	False	adj		
+non	ari	paired	True	name/noun	arô	
+non	arinkjóll	noise	False	noun		
+non	arinn	noise	False	noun		
+non	arma	noise	False	noun		
+non	armingi	noise	False	noun		
+non	armligr	noise	False	adj		
+non	armr	paired	False	adj/noun	armaz	
+non	arnhǫfði	noise	True	name		
+non	arni	noise	True	name		
+non	ars	noise	False	noun		
+non	arta	noise	False	noun		
+non	arðr	noise	False	noun		
+non	askr	noise	True	name/noun		
+non	asna	noise	False	noun		
+non	asnahǫfuð	noise	False	noun		
+non	asnakjalki	noise	False	noun		
+non	asni	noise	False	noun		
+non	ata	noise	False	noun/verb		
+non	atall	noise	False	adj		
+non	atburðalauss	noise	False	adj		
+non	atburðr	noise	False	noun		
+non	atdjúp	noise	False	noun		
+non	atdjúpr	noise	False	adj		
+non	atdugnaðr	noise	False	noun		
+non	ateggjan	noise	False	noun		
+non	atfarardómr	noise	False	noun		
+non	atfararþing	noise	False	noun		
+non	atfǫr	noise	False	noun		
+non	atgeirr	noise	False	noun		
+non	atgengiligr	noise	False	adj		
+non	atgørvi	noise	False	noun		
+non	athugall	noise	False	adj		
+non	athugamaðr	noise	False	noun		
+non	athugasamliga	noise	False	adv		
+non	athugasamligr	noise	False	adj		
+non	athugasamr	noise	False	adj		
+non	athugaverðr	noise	False	adj		
+non	athugi	noise	False	noun		
+non	athyggja	noise	False	noun		
+non	atkeri	noise	False	noun		
+non	atti	paired	True		attô	
+non	augabrá	noise	False	noun		
+non	augastaðr	noise	False	noun		
+non	augasteinn	noise	False	noun		
+non	augnalag	noise	False	noun		
+non	augnamein	noise	False	noun		
+non	auk	paired	False	conj	auk	
+non	aukinn	noise	False	verb		
+non	aukum	noise	False	verb		
+non	aukvisi	noise	False	noun		
+non	aumingi	noise	False	noun		
+non	aumleikr	noise	False	noun		
+non	aumligleikr	noise	False	noun		
+non	auradagr	noise	False	noun		
+non	auralykt	noise	False	noun		
+non	auralán	noise	False	noun		
+non	auralógan	noise	False	noun		
+non	auraskortr	noise	False	noun		
+non	aurataka	noise	False	noun		
+non	aurvangr	noise	True	name		
+non	ausa	noise	False	noun/verb		
+non	ausker	noise	False	noun		
+non	austan	noise	False	adv		
+non	austr	noise	False	noun		
+non	austra	noise	True	name		
+non	austri	noise	True	name		
+non	austrvegr	noise	True	name		
+non	austrǿnn	noise	False	adj		
+non	auðhumbla	noise	True	name		
+non	auðigra	noise	False	adj		
+non	auðmjúkr	noise	False	adj		
+non	auðmýkja	noise	False	verb		
+non	auðveldr	noise	False	adj		
+non	aðal	noise	False	noun		
+non	bagall	noise	False	noun		
+non	baka	noise	False	verb		
+non	bakki	noise	False	noun		
+non	bakstr	noise	False	noun		
+non	bakstrkona	noise	False	noun		
+non	baldr	paired	True	name	balþaz	
+non	ballr	paired	False	adj	balþaz	
+non	ballriði	noise	False	noun		
+non	bana	noise	False	verb		
+non	banahǫgg	noise	False	noun		
+non	banalag	noise	False	noun		
+non	banamaðr	noise	False	noun		
+non	band	noise	False	noun		
+non	bandingi	noise	False	noun		
+non	bang	noise	False	noun		
+non	banga	noise	False	verb		
+non	bani	noise	False	noun		
+non	barar	noise	False	noun		
+non	bardagi	noise	False	noun		
+non	barki	noise	False	noun		
+non	barmi	noise	False	noun		
+non	barna	noise	False	verb		
+non	barnabǫrn	noise	False	noun		
+non	barnaleikr	noise	False	noun		
+non	barnleikr	noise	False	noun		
+non	barnsýki	paired	False		siukį̄	
+non	barr	noise	False	noun		
+non	barð	noise	False	noun		
+non	barða	noise	False	noun		
+non	barði	noise	False	noun		
+non	bassi	noise	False	noun		
+non	baugnafaðr	noise	False	adj		
+non	baugr	noise	False	noun		
+non	baugrygr	noise	False	noun		
+non	baula	noise	False	verb		
+non	baun	noise	False	noun		
+non	bauta	noise	False	verb		
+non	bað	noise	False	noun		
+non	baðkona	noise	False	noun		
+non	beggja	paired	False		bai	
+non	beiddr	noise	False	verb		
+non	bein	noise	False	noun		
+non	beina	noise	False	verb		
+non	beini	noise	False	noun		
+non	beinir	noise	False	noun		
+non	beinn	noise	False	adj		
+non	beiskleikr	noise	False	noun		
+non	beiskr	noise	False	adj		
+non	beit	noise	False	noun		
+non	beita	noise	False	noun/verb		
+non	beittr	noise	False	adj		
+non	beizl	noise	False	noun		
+non	beizla	noise	False	noun/verb		
+non	beizlumaðr	noise	False	noun		
+non	beiðing	noise	False	noun		
+non	beiðsla	noise	False	noun		
+non	beiðslumaðr	noise	False	noun		
+non	bekan	noise	True	name		
+non	bekkr	noise	False	noun		
+non	belgja	noise	False	verb		
+non	belti	noise	False	noun		
+non	ben	paired	False	noun	banjō	
+non	bendi	noise	False	noun		
+non	ber	noise	False	noun		
+non	bera	paired	False	noun/verb	beraną,uzberaną	
+non	berbeinn	noise	False	adj		
+non	berfǿttr	noise	False	adj		
+non	berging	noise	False	noun		
+non	bergja	noise	False	verb		
+non	bergrisi	noise	True	name		
+non	beri	noise	False	noun		
+non	berill	noise	False	noun		
+non	berja	noise	False	verb		
+non	berr	noise	False	adj		
+non	berserkr	noise	False	noun		
+non	bert	noise	False	adv		
+non	berurjóðr	noise	True	name		
+non	betr	noise	False	adv		
+non	beyla	noise	True	name		
+non	beysti	noise	False	noun		
+non	beðja	noise	False	noun		
+non	biflindi	noise	True	name		
+non	bifrǫst	noise	True	name		
+non	bifurr	noise	True	name		
+non	bikarr	noise	False	noun		
+non	bileygr	noise	True	name		
+non	billingr	noise	True	name/noun		
+non	birgir	noise	True	name		
+non	birgja	noise	False	verb		
+non	birgr	noise	False	adj		
+non	birka	noise	False	noun		
+non	birki	noise	False	noun		
+non	birkinn	noise	False	adj		
+non	birkiviðr	noise	False	noun		
+non	birkja	noise	False	noun/verb		
+non	birna	noise	False	noun		
+non	birta	paired	False		birhtijaną	
+non	biskup	noise	False	noun		
+non	biskupligr	noise	False	adj		
+non	biskupsdómr	noise	False	noun		
+non	biskupsdóttir	noise	False	noun		
+non	biskupskosning	noise	False	noun		
+non	biskupskør	noise	False	noun		
+non	bita	noise	False	verb		
+non	biti	noise	False	noun		
+non	bitill	noise	False	noun		
+non	bitlaðr	noise	False	adj		
+non	bitr	noise	False	adj		
+non	bitrleikr	noise	False	noun		
+non	bitull	noise	False	noun		
+non	bjalla	noise	False	noun		
+non	bjannak	noise	False	noun		
+non	bjarga	paired	False	verb	berganą	
+non	bjargaurar	noise	False	noun		
+non	bjarni	noise	True	name		
+non	bjartleikr	noise	False	noun		
+non	bjólan	noise	True	name		
+non	bjólfr	noise	True	name		
+non	bjórr	noise	False	noun		
+non	bjóða	noise	False	verb		
+non	bjóðum	noise	False	verb		
+non	bjúga	paired	False		beuganą	
+non	bjúgleikr	noise	False	noun		
+non	bjǫrgvin	noise	True	name		
+non	bjǫrk	noise	False	noun		
+non	bjǫrn	noise	True	name/noun		
+non	bjǫð	noise	False	noun		
+non	blakkriði	noise	False	noun		
+non	blautleikr	noise	False	noun		
+non	blautr	noise	False	adj		
+non	blauðr	noise	False	adj		
+non	blað	noise	False	noun		
+non	blaðra	noise	False	noun		
+non	bleikja	noise	False	verb		
+non	bleikr	noise	False	adj		
+non	blettr	noise	False	noun		
+non	bleðja	noise	False	verb		
+non	blinda	noise	False	noun/verb		
+non	blindi	noise	False	noun		
+non	blindleikr	noise	False	noun		
+non	blindr	paired	False	adj	blindaz	
+non	bljúgr	noise	False	adj		
+non	blunda	noise	False	verb		
+non	bláinn	noise	True	name		
+non	bláland	noise	True	name		
+non	blána	noise	False	verb		
+non	blár	noise	False	adj		
+non	blástr	noise	False	noun		
+non	blíðleikr	noise	False	noun		
+non	blíðr	paired	False		blīþiz	
+non	blómstr	noise	False	noun		
+non	blót	noise	False	noun		
+non	blótan	noise	False	noun		
+non	blóthús	noise	False	noun		
+non	blótmaðr	noise	False	noun		
+non	blótnaðr	noise	False	noun		
+non	blóði	noise	False	noun		
+non	blóðugr	noise	False	adj		
+non	blý	noise	False	noun		
+non	blǫndum	noise	False	verb		
+non	blǿða	noise	False	verb		
+non	bogi	noise	False	noun		
+non	bolr	noise	False	noun		
+non	bora	noise	False	noun/verb		
+non	borg	paired	False	noun	burgz	
+non	borghildr	noise	True	name		
+non	borr	noise	True	name		
+non	borði	noise	False	noun		
+non	botn	noise	False	noun		
+non	boð	noise	False	noun		
+non	bragarmál	noise	False	noun		
+non	bragi	noise	True	name		
+non	braka	noise	False	verb		
+non	brandr	noise	False	noun		
+non	brant	noise	False	noun		
+non	braut	noise	False	noun		
+non	brautingi	noise	False	noun		
+non	brauð	noise	False	noun		
+non	bregða	noise	False	verb		
+non	breiðleikr	noise	False	noun		
+non	brekka	noise	False	noun		
+non	brestr	noise	False	noun		
+non	breyskleikr	noise	False	noun		
+non	brezkr	noise	False	adj		
+non	brigð	noise	False	noun		
+non	brigða	noise	False	verb		
+non	brigði	noise	False	noun		
+non	brigðr	noise	False	verb		
+non	brim	noise	False	noun		
+non	brimir	noise	True	name		
+non	brimsvín	noise	False	noun		
+non	bringa	noise	False	noun		
+non	brjósk	noise	False	noun		
+non	brjóst	noise	False	noun		
+non	brjóta	noise	False	verb		
+non	brjótr	noise	False	noun		
+non	broddr	noise	False	noun		
+non	brosa	noise	False	noun/verb		
+non	brugga	noise	False	verb		
+non	brugginn	noise	False	verb		
+non	brunnr	paired	False	noun	brunnô	
+non	bruðr	paired	False	noun	brunnô	
+non	bryggja	noise	False	noun		
+non	brynjalfr	noise	False	noun		
+non	brynna	noise	False	verb		
+non	brynnir	noise	False	noun		
+non	brá	noise	False	noun		
+non	bráð	noise	False	noun		
+non	brík	noise	False	noun		
+non	brók	noise	False	noun		
+non	bróðurleikr	noise	False	noun		
+non	brú	noise	False	noun		
+non	brún	noise	False	noun		
+non	brúni	noise	True	name		
+non	brúnn	noise	False	adj/noun		
+non	brúðgumi	noise	False	noun		
+non	brō	noise	False	noun		
+non	bukkr	noise	False	noun		
+non	buri	noise	True	name		
+non	burst	noise	False	noun		
+non	burðr	noise	False	noun		
+non	burðugr	noise	False	adj		
+non	buð	noise	False	noun		
+non	bygg	noise	False	noun		
+non	byggva	noise	False	verb		
+non	byggvir	noise	True	name		
+non	bylgja	noise	False	noun		
+non	bylja	noise	False	verb		
+non	byrgi	noise	False	noun		
+non	byrging	noise	False	noun		
+non	byrgiskona	noise	False	noun		
+non	byrgismaðr	noise	False	noun		
+non	byrgisskapr	noise	False	noun		
+non	byrja	paired	False	verb	gaburjōną	
+non	byrr	noise	False	noun		
+non	bytna	noise	False	verb		
+non	bytta	noise	False	noun		
+non	bági	noise	False	noun		
+non	bál	noise	False	noun		
+non	báleygr	noise	True	name		
+non	bára	noise	False	noun		
+non	bárðr	noise	True	name		
+non	básún	noise	False	noun		
+non	bátr	noise	False	noun		
+non	báðir	paired	False	det	bai	
+non	bærr	noise	False	adj		
+non	bíldr	noise	True	name		
+non	bíðendr	noise	False	noun		
+non	bíðum	noise	False	verb		
+non	bógr	noise	False	noun		
+non	bókstafr	noise	False	noun		
+non	ból	noise	False	noun		
+non	bólginn	noise	False	adj		
+non	bólgna	noise	False	verb		
+non	bólstr	noise	False	noun		
+non	bóndi	noise	False	noun		
+non	bót	paired	False		bōtō	
+non	búandi	noise	False	noun		
+non	búfjáreyrir	noise	False	noun		
+non	búfé	noise	False	noun		
+non	búga	paired	False		beuganą	
+non	búi	noise	False	noun		
+non	búkr	noise	False	noun		
+non	búm	noise	False	verb		
+non	búnaðr	noise	False	noun		
+non	búum	noise	False	verb		
+non	búð	noise	False	noun		
+non	býsn	noise	False	noun		
+non	býti	noise	False	noun		
+non	bǫfurr	noise	True	name		
+non	bǫl	noise	False	noun		
+non	bǫllr	noise	False	noun		
+non	bǫlva	noise	False	verb		
+non	bǫlvan	noise	False	noun		
+non	bǫlverkr	noise	False	noun		
+non	bǫmburr	noise	True	name		
+non	bǫrkr	noise	False	noun		
+non	bǫrr	noise	False	noun		
+non	bǫð	noise	False	noun		
+non	bǫðmóðr	noise	True	name		
+non	bǿn	noise	False	noun		
+non	bǿr	noise	False	noun		
+non	dagan	noise	False	noun		
+non	dagblik	noise	False	noun		
+non	dagný	noise	True	name		
+non	dagverðr	noise	False	noun		
+non	danir	noise	False	noun		
+non	danmǫrk	noise	True	name		
+non	danparstaðr	noise	True	name		
+non	danska	noise	False	noun		
+non	danskr	noise	False	adj		
+non	dansleikr	noise	False	noun		
+non	danza	noise	False	verb		
+non	dapr	noise	False	adj		
+non	darr	noise	False	noun		
+non	daufleikr	noise	False	noun		
+non	daufr	paired	False	adj	daubaz	
+non	dauðleikr	noise	False	noun		
+non	dauðyfli	noise	False	noun		
+non	deig	paired	False	noun	daigaz	
+non	deigr	noise	False	adj		
+non	deila	paired	False	noun/verb	dailǭ	
+non	demma	paired	False		dammijaną	
+non	dengja	noise	False	verb		
+non	detta	noise	False	verb		
+non	deyfa	paired	False	verb	daubijaną	
+non	deyfi	noise	False	noun		
+non	deyfð	noise	False	noun		
+non	deyja	noise	False	verb		
+non	deyjum	noise	False	verb		
+non	deyða	paired	False		daudijaną	
+non	digr	paired	False		digraz	
+non	digrleikr	noise	False	noun		
+non	digull	noise	False	noun		
+non	dikt	noise	False	noun		
+non	diktan	noise	False	noun		
+non	dilkfé	noise	False	noun		
+non	dilkr	noise	False	noun		
+non	dilkær	noise	False	noun		
+non	dimmr	noise	False	adj		
+non	diskr	noise	False	noun		
+non	diūʀ	paired	False	noun	deuzą	
+non	djarfleikr	noise	False	noun		
+non	djarfr	noise	False	adj		
+non	djákn	noise	False	noun		
+non	djákni	noise	False	noun		
+non	djór	paired	False		deuzą	
+non	djúp	noise	False	noun		
+non	djúpari	noise	False	adj		
+non	djúpleikr	noise	False	noun		
+non	djǫfull	noise	False	noun		
+non	dofinn	noise	False	adj		
+non	dolgþrasir	noise	True	name		
+non	draf	noise	False	noun		
+non	draki	noise	False	noun		
+non	drasill	noise	False	noun		
+non	draugr	noise	False	noun		
+non	draumr	noise	False	noun		
+non	draupnir	noise	True	name		
+non	dreki	noise	False	noun		
+non	drekkum	noise	False	verb		
+non	drengr	noise	False	noun		
+non	drepa	noise	False	verb		
+non	dreyma	noise	False	verb		
+non	dreyra	paired	False		drauzijaną	
+non	dreyrugr	noise	False	adj		
+non	drjúgr	noise	False	adj		
+non	drjúpa	noise	False	verb		
+non	dropi	noise	False	noun		
+non	drukna	noise	False	verb		
+non	drykkja	noise	False	noun		
+non	drykkr	noise	False	noun		
+non	drápa	noise	False	noun		
+non	drífa	paired	False		drībaną	
+non	dríta	noise	False	verb		
+non	drómundr	noise	False	noun		
+non	drótt	paired	False	noun	druhtiz	
+non	dróttinn	noise	False	noun		
+non	dróttkvæðr	noise	False	adj		
+non	dróttna	noise	False	verb		
+non	dróttnan	noise	False	noun		
+non	dróttnari	noise	False	noun		
+non	dróttning	noise	False	noun		
+non	drúpa	noise	False	verb		
+non	dufgus	noise	True	name		
+non	dufþakr	noise	True	name		
+non	duga	paired	False	verb	duganą	
+non	dugnaðr	noise	False	noun		
+non	dumbshaf	noise	True	name		
+non	duna	noise	False	noun/verb		
+non	durinn	noise	True	name		
+non	dust	noise	False	noun		
+non	dvalinn	noise	True	name		
+non	dvelja	noise	False	verb		
+non	dvergr	noise	False	noun		
+non	dyggleikr	noise	False	noun		
+non	dyggr	noise	False	adj		
+non	dylja	noise	False	verb		
+non	dyljandi	noise	False	noun		
+non	dyljum	noise	False	verb		
+non	dyngja	noise	False	noun		
+non	dynr	noise	False	noun		
+non	dyravǫrðr	paired	False		durawardaz	
+non	dyrgja	noise	False	noun		
+non	dyrr	noise	False	noun		
+non	dyrvǫrðr	paired	False		durawardaz	
+non	dys	noise	False	noun		
+non	dytta	noise	False	verb		
+non	dyttr	noise	False	noun		
+non	dáinn	noise	True	name		
+non	dáligr	noise	False	adj		
+non	dáð	noise	False	noun		
+non	dælleikr	noise	False	noun		
+non	dælligleikr	noise	False	noun		
+non	díar	noise	False	noun		
+non	dís	noise	False	noun		
+non	dómadagr	noise	False	noun		
+non	dómaldi	noise	True	name		
+non	dómandi	noise	False	noun		
+non	dómarasæti	noise	False	noun		
+non	dómari	noise	False	noun		
+non	dómarr	noise	True	name		
+non	dómsdagr	noise	False	noun		
+non	dómstóll	noise	False	noun		
+non	dóri	noise	True	name		
+non	døkkleikr	noise	False	noun		
+non	døkkr	noise	False	adj		
+non	dúfa	noise	False	noun/verb		
+non	dúfr	noise	True	name		
+non	dúkr	noise	False	noun		
+non	dúnn	noise	False	noun		
+non	dús	noise	False	noun		
+non	dýja	noise	False	verb		
+non	dýpri	noise	False	adj		
+non	dýr	paired	False	noun	deuzą	
+non	dýrleikr	noise	False	noun		
+non	dýrr	noise	False	adj		
+non	dýrð	noise	False	noun		
+non	dœll	noise	False	noun		
+non	dǫgg	noise	False	noun		
+non	dǫggum	noise	False	verb		
+non	dǫggva	noise	False	verb		
+non	dǫkkalfar	noise	True	name		
+non	dǫrruðr	noise	False	noun		
+non	dǿgr	noise	False	noun		
+non	dǿld	noise	False	noun		
+non	dǿmandi	noise	False	noun		
+non	dǿmi	noise	False	noun		
+non	dǿming	noise	False	noun		
+non	dǿmum	noise	False	verb		
+non	ebreska	noise	False	noun		
+non	ebreskr	noise	False	adj		
+non	edda	noise	False	noun		
+non	efanleikr	noise	False	noun		
+non	efja	noise	False	noun		
+non	efli	noise	False	noun		
+non	efna	noise	False	verb		
+non	efnd	noise	False	noun		
+non	efni	noise	False	noun		
+non	efri	noise	False	adj		
+non	efstr	noise	False	adj		
+non	egg	noise	False	noun		
+non	eggja	noise	False	verb		
+non	eggjan	noise	False	noun		
+non	egill	noise	True	name		
+non	egiptaland	noise	True	name		
+non	egðir	noise	False	noun		
+non	eigi	noise	False	adv/noun		
+non	eigin	noise	False	noun		
+non	eiginn	noise	False	adj		
+non	eiginnleikr	noise	False	noun		
+non	eign	noise	False	noun		
+non	eignaðr	noise	False	verb		
+non	eigum	noise	False	verb		
+non	eiguð	noise	False	verb		
+non	eik	noise	False	noun		
+non	eikinn	noise	False	adj		
+non	eikinskjaldi	noise	True	name		
+non	eikja	noise	False	noun		
+non	eileifr	noise	True	name		
+non	eiláfr	noise	True	name		
+non	eilífleikr	noise	False	noun		
+non	eilífr	noise	True	name		
+non	eimr	noise	False	noun		
+non	eimyrja	noise	False	noun		
+non	einarr	noise	True	name		
+non	eineygr	noise	False	adj		
+non	einhendr	noise	False	adj		
+non	einherjar	noise	False	noun		
+non	eining	noise	False	noun		
+non	einir	noise	False	noun		
+non	einleikr	noise	False	noun		
+non	einnhverr	noise	False	pron		
+non	einriði	noise	False	noun		
+non	eins	noise	False	adv		
+non	einvígi	noise	False	noun		
+non	eir	paired	False	noun	aiz	
+non	eirsamr	noise	False	adj		
+non	eiríkr	noise	True	name		
+non	eisa	noise	False	noun/verb		
+non	eista	noise	False	noun		
+non	eitr	noise	False	noun		
+non	eið	noise	False	noun		
+non	ekki	noise	False	adv/pron		
+non	ekkja	noise	False	noun		
+non	elda	noise	False	verb		
+non	eldi	noise	False	noun		
+non	eldr	noise	False	noun		
+non	eldsváði	noise	False	noun		
+non	elfr	noise	False	noun		
+non	elgr	noise	False	noun		
+non	elja	noise	False	noun		
+non	eljan	paired	False	noun	aljaną	
+non	eljun	paired	False	noun	aljaną	
+non	ella	paired	True	adv/conj/name	aljaz	
+non	ellar	paired	False		aljaz	
+non	elli	noise	False	noun		
+non	ellifti	noise	False	adj		
+non	elliga	paired	False		aljaz	
+non	elligar	paired	False		aljaz	
+non	elligi	paired	False		aljaz	
+non	ellipti	noise	False	adj		
+non	elska	noise	False	verb		
+non	elskandi	noise	False	noun		
+non	enda	noise	False	conj		
+non	endaþarmr	noise	False	noun		
+non	endi	paired	False	noun	andijaz	
+non	endir	paired	False	noun	andijaz	
+non	eng	noise	False	noun		
+non	engi	noise	False	det/pron		
+non	engill	noise	False	noun		
+non	englar	noise	False	noun		
+non	englismaðr	noise	False	noun		
+non	enn	paired	False	adv	inn	
+non	enni	noise	False	noun		
+non	ennidúkr	noise	False	noun		
+non	ennitungl	noise	False	noun		
+non	enskr	noise	False	adj		
+non	epli	noise	False	noun		
+non	ept	noise	False	adv		
+non	eptir	noise	False	adv/prep		
+non	eptra	noise	False	adj		
+non	eptri	noise	False	adj		
+non	eptrum	noise	False	adj		
+non	epztr	noise	False	adj		
+non	erendi	noise	False	noun		
+non	erfingi	noise	False	noun		
+non	erfiði	noise	False	noun		
+non	erg	noise	False	noun		
+non	ergi	noise	False	noun		
+non	erjum	noise	False	verb		
+non	erkibiskup	noise	False	noun		
+non	erkibiskupligr	noise	False	adj		
+non	erkidjákn	noise	False	noun		
+non	erkiprestr	noise	False	noun		
+non	erlingr	noise	True	name		
+non	ermr	noise	False	noun		
+non	ern	paired	False		arnijaz,arniz	
+non	ertr	noise	False	noun		
+non	eta	paired	False	noun/verb	etaną	
+non	etall	noise	False	adj		
+non	etari	noise	False	noun		
+non	etja	paired	False	verb	atjaną	
+non	etjum	noise	False	verb		
+non	eyfastr	noise	True	name		
+non	eygr	noise	False	adj		
+non	eyjamaðr	noise	False	noun		
+non	eyjóttr	noise	False	adj		
+non	eyki	noise	False	noun		
+non	eykr	noise	False	noun		
+non	eyland	noise	False	noun		
+non	eylúðr	noise	True	name		
+non	eymundr	noise	True	name		
+non	eyrendi	noise	False	noun		
+non	eyrendreki	noise	False	noun		
+non	eyrir	noise	False	noun		
+non	eyrr	noise	False	noun		
+non	eysteinn	noise	True	name		
+non	eystri	noise	False	adj		
+non	eyvindr	noise	True	name		
+non	eyðimǫrk	noise	False	noun		
+non	eðla	noise	False	noun		
+non	eðli	noise	False	noun		
+non	eðna	noise	True	name		
+non	fagnaðr	noise	False	noun		
+non	fagrleikr	noise	False	noun		
+non	faldr	noise	False	noun		
+non	falki	noise	False	noun		
+non	falkr	noise	False	noun		
+non	falla	noise	False	verb		
+non	fallhaddr	noise	False	adj		
+non	fallinn	noise	False	verb		
+non	falr	noise	False	adj/noun		
+non	falstrskógr	noise	True	name		
+non	fangboði	noise	False	noun		
+non	fangvina	noise	False	noun		
+non	fangvinr	noise	False	noun		
+non	fani	paired	False		fanô	
+non	far	noise	False	noun		
+non	farandi	noise	False	noun		
+non	farnaðr	noise	False	noun		
+non	farri	noise	False	noun		
+non	fastr	noise	False	adj		
+non	fata	noise	False	verb		
+non	fax	noise	False	noun		
+non	faxaðr	noise	False	adj		
+non	faðerni	noise	False	noun		
+non	faðmr	noise	False	noun		
+non	feginleikr	noise	False	noun		
+non	feginn	noise	False	adj		
+non	fegrum	noise	False	verb		
+non	fegrð	noise	False	noun		
+non	feigr	noise	False	adj		
+non	feigð	noise	False	noun		
+non	feigðarorð	noise	False	noun		
+non	feilan	noise	False	noun		
+non	feitleikr	noise	False	noun		
+non	feitr	noise	False	adj		
+non	fell	paired	False		fellą	
+non	fellr	noise	False	verb		
+non	fenginn	noise	False	verb		
+non	fenjóttr	noise	False	adj		
+non	fenrir	noise	True	name		
+non	fenrisúlfr	noise	True	name		
+non	ferfaldr	paired	False		feþurfalþaz	
+non	ferill	noise	False	noun		
+non	ferr	noise	False	verb		
+non	ferskr	noise	False	adj		
+non	ferð	noise	False	noun		
+non	ferðugr	noise	False	adj		
+non	festa	noise	False	noun/verb		
+non	festr	noise	False	noun		
+non	feykja	noise	False	verb		
+non	feðgar	noise	False	noun		
+non	feðgin	noise	False	noun		
+non	filla	paired	False		fellą	
+non	fimleikr	noise	False	noun		
+non	fimmti	noise	False	adj		
+non	fimmtigi	noise	False	num		
+non	fimmtigir	noise	False	num		
+non	fimmtján	paired	False		fimftehun	
+non	fimmtán	paired	False	num	fimftehun	
+non	fimmtían	paired	False		fimftehun	
+non	fimr	noise	False	noun		
+non	fimti	noise	False	adj		
+non	fimtigi	noise	False	num		
+non	fimtigir	noise	False	num		
+non	fimtán	paired	False		fimftehun	
+non	fingrbrjótr	noise	False	noun		
+non	finnland	noise	True	name		
+non	finnr	noise	True	name		
+non	finnskr	noise	False	adj		
+non	firar	noise	False	noun		
+non	firn	paired	False		firinō	
+non	firna	paired	False		firinō,firinōną	
+non	fiski	noise	False	noun		
+non	fit	noise	False	noun		
+non	fita	noise	False	noun		
+non	fiðla	noise	False	noun		
+non	fiðraðr	noise	False	adj		
+non	fiðri	noise	False	noun		
+non	fjalakǫttr	noise	False	noun		
+non	fjalarr	noise	True	name		
+non	fjall	paired	False	noun	fellą	
+non	fjara	noise	False	noun		
+non	fjaðraðr	noise	False	adj		
+non	fjon	noise	False	noun		
+non	fjá	paired	False		fijāną	
+non	fjón	noise	False	noun		
+non	fjórir	paired	False	num	fedwōr	
+non	fjórutigi	noise	False	num		
+non	fjórði	noise	False	adj		
+non	fjós	noise	False	noun		
+non	fjúka	noise	False	verb		
+non	fjǫgurir	paired	False		fedwōr	
+non	fjǫld	noise	False	noun		
+non	fjǫldi	noise	False	noun		
+non	fjǫlga	noise	False	verb		
+non	fjǫlgan	noise	False	noun		
+non	fjǫlgr	noise	False	adj		
+non	fjǫlhǫfðaðr	noise	False	adj		
+non	fjǫllóttr	noise	False	adj		
+non	fjǫlmennr	noise	False	adj		
+non	fjǫrsungr	noise	False	noun		
+non	fjǫrð	noise	False	adv		
+non	fjǫrðr	noise	False	noun		
+non	fjǫturr	noise	False	noun		
+non	fjǫðr	noise	False	noun		
+non	flagð	noise	False	noun		
+non	flakka	noise	False	verb		
+non	flatr	noise	False	adj		
+non	fleinn	noise	False	noun		
+non	fleipa	noise	False	verb		
+non	fleipr	noise	False	noun		
+non	fleipra	noise	False	verb		
+non	fleira	noise	False	adj		
+non	fleiri	noise	False	adj		
+non	fleirum	noise	False	adj		
+non	flekkr	noise	False	noun		
+non	flekkóttr	noise	False	adj		
+non	fles	noise	False	noun		
+non	flestr	noise	False	adj		
+non	flet	noise	False	noun		
+non	fletja	noise	False	verb		
+non	fleygja	noise	False	verb		
+non	fleyta	noise	False	verb		
+non	flikki	noise	False	noun		
+non	fljóta	noise	False	verb		
+non	fljótleikr	noise	False	noun		
+non	fljúga	noise	False	verb		
+non	flokkr	noise	False	noun		
+non	flotnar	noise	False	noun		
+non	fluga	noise	False	noun		
+non	flugdreki	noise	False	noun		
+non	flysja	noise	False	verb		
+non	flytja	noise	False	verb		
+non	flá	noise	False	verb		
+non	flís	noise	False	noun		
+non	fló	noise	False	noun		
+non	flókinn	paired	False		flōkaną	
+non	flór	noise	False	adj		
+non	flórr	noise	False	noun		
+non	flóð	paired	False	noun	flōduz	
+non	flúr	noise	False	noun		
+non	flýjum	noise	False	verb		
+non	flœðr	paired	False		flōduz	
+non	fok	noise	False	noun		
+non	fold	noise	False	noun		
+non	folk	noise	False	noun		
+non	for	noise	False	noun		
+non	foringi	paired	False		furaigangijô	
+non	fornhaldinn	noise	False	adj		
+non	fornyrðislag	noise	False	noun		
+non	fors	noise	False	noun		
+non	forðum	noise	False	adv		
+non	frakka	noise	False	noun		
+non	frakkakonungr	noise	False	noun		
+non	frakkar	noise	False	noun		
+non	frakkland	noise	True	name		
+non	frakkr	noise	False	adj		
+non	fram	noise	False	adv		
+non	framan	noise	False	adv		
+non	frami	noise	False	noun		
+non	framr	noise	False	adj		
+non	framvíss	noise	False	adj		
+non	frauki	noise	False	noun		
+non	frauð	noise	False	noun		
+non	frauðr	noise	False	noun		
+non	fregn	noise	False	noun		
+non	fregnum	noise	False	verb		
+non	freista	noise	False	verb		
+non	freistni	noise	False	noun		
+non	freknóttr	noise	False	adj		
+non	frekr	noise	False	adj		
+non	fremja	noise	False	verb		
+non	freyjudagr	noise	False	noun		
+non	freyr	paired	True	name	frawjô	
+non	freyviðr	noise	True	name		
+non	friggjardagr	noise	False	noun		
+non	friðgerð	noise	False	noun		
+non	friðla	noise	False	noun		
+non	friðleikr	noise	False	noun		
+non	friðr	noise	False	noun		
+non	friðþjófr	noise	True	name		
+non	frjádagr	noise	False	noun		
+non	frjálsleikr	noise	False	noun		
+non	frjór	noise	False	adj		
+non	frjósa	noise	False	verb		
+non	frjósamr	noise	False	adj		
+non	frjóva	noise	False	verb		
+non	froskr	noise	False	noun		
+non	frost	noise	False	noun		
+non	frosti	noise	True	name		
+non	frouva	noise	False	noun		
+non	fráleikr	noise	False	noun		
+non	fránn	noise	False	adj		
+non	frár	noise	True	name		
+non	frægr	noise	True	adj/name		
+non	frær	noise	False	adj		
+non	fræs	noise	False	noun		
+non	frétta	noise	False	verb		
+non	frísir	noise	False	noun		
+non	frískr	noise	False	adj		
+non	fríða	paired	False		frīdijaną	
+non	fríðleikr	noise	False	noun		
+non	fríðr	noise	False	adj		
+non	fró	noise	False	noun		
+non	fróði	noise	True	name		
+non	fróðleik	noise	False	noun		
+non	frœkinn	noise	False	adj		
+non	frœknleikr	noise	False	noun		
+non	frǫmuðr	noise	False	noun		
+non	fundinn	noise	True	name/verb		
+non	fundr	noise	False	noun		
+non	fura	noise	False	noun		
+non	fuð	noise	False	noun		
+non	fyl	noise	False	noun		
+non	fylgja	noise	False	noun/verb		
+non	fylgð	noise	False	noun		
+non	fylja	noise	False	noun		
+non	fylki	noise	False	noun		
+non	fylkir	noise	False	noun		
+non	fylkja	noise	False	verb		
+non	fylling	noise	False	noun		
+non	fyllr	noise	False	noun		
+non	fyllum	noise	False	verb		
+non	fylmerr	noise	False	noun		
+non	fyrirkoma	paired	False		frakwemaną	
+non	fyrirkveða	paired	False		frakweþaną	
+non	fyrkveða	paired	False		frakweþaną	
+non	fyrr	noise	False	adv		
+non	fyrri	noise	False	adj		
+non	fyrst	noise	False	adv		
+non	fyrstr	noise	False	adj		
+non	fyrtelja	noise	False	verb		
+non	fyrðr	noise	False	noun		
+non	fáfnir	noise	True	name		
+non	fága	noise	False	verb		
+non	fágan	noise	False	noun		
+non	fáganarmaðr	noise	False	noun		
+non	fágandi	noise	False	noun		
+non	fágari	noise	False	noun		
+non	fákr	noise	False	noun		
+non	fála	noise	False	noun		
+non	fám	noise	False	verb		
+non	fáni	paired	False	noun	fanô	
+non	fátœkr	noise	False	adj		
+non	fær	noise	False	noun		
+non	færeyingr	noise	False	noun		
+non	færeyjar	noise	True	name		
+non	færeyskr	noise	False	adj		
+non	fæta	paired	False		fētijaną	
+non	fæð	noise	False	noun		
+non	félag	noise	False	noun		
+non	félagi	noise	False	noun		
+non	félagleikr	noise	False	noun		
+non	fía	paired	False		fijāną	
+non	fífa	noise	False	noun		
+non	fífill	noise	False	noun		
+non	fífl	noise	False	noun		
+non	fíkjast	noise	False	verb		
+non	fíli	noise	True	name		
+non	fíll	noise	False	noun		
+non	fírar	noise	False	noun		
+non	fóa	paired	False	noun	fuhǭ	
+non	fúa	paired	False	noun	fuhǭ	
+non	fúss	noise	False	adj		
+non	fýri	noise	False	noun		
+non	fœrleikr	noise	False	noun		
+non	fǫlna	noise	False	verb		
+non	fǫlr	noise	False	adj		
+non	fǫr	noise	False	noun		
+non	fǫrnuðr	noise	False	noun		
+non	fǫrull	noise	False	adj		
+non	fǫrum	noise	False	verb		
+non	fǫxóttr	noise	False	adj		
+non	fǫðursystir	noise	False	noun		
+non	fǿra	noise	False	verb		
+non	fǿri	noise	False	noun		
+non	fǿrr	noise	False	adj		
+non	fǿrum	noise	False	verb		
+non	gabba	noise	False	verb		
+non	gafl	noise	False	noun		
+non	gagnvart	noise	False	adv/prep		
+non	gala	noise	False	verb		
+non	galdr	noise	False	noun		
+non	galdrakona	noise	False	noun		
+non	galdramaðr	noise	False	noun		
+non	galgi	paired	False		galgô	
+non	galinn	noise	False	verb		
+non	galiza	noise	False	noun		
+non	galta	noise	False	noun		
+non	galti	noise	False	noun		
+non	gamall	noise	False	adj		
+non	gammi	noise	False	noun		
+non	gammr	noise	False	noun		
+non	gandalfr	noise	True	name		
+non	gandr	noise	False	noun		
+non	gangandi	noise	False	noun		
+non	gangr	noise	False	noun		
+non	gap	noise	False	noun		
+non	gapa	noise	False	verb		
+non	garmr	noise	True	name		
+non	garpr	noise	False	noun		
+non	garðaríki	noise	True	name		
+non	garðvǫrðr	noise	False	noun		
+non	gat	noise	False	noun		
+non	gata	paired	False	noun	gatwǭ	
+non	gaukr	noise	False	noun		
+non	gaupa	noise	False	noun		
+non	gauti	noise	True	name		
+non	gautr	noise	True	name		
+non	gautstafr	noise	True	name		
+non	gedda	noise	False	noun		
+non	gefa	paired	False	verb	gebaną	
+non	gefandi	noise	False	noun		
+non	gegnum	noise	False	prep		
+non	geil	noise	False	noun		
+non	geirfugl	noise	False	noun		
+non	geirmundr	noise	True	name		
+non	geirr	noise	True	name/noun		
+non	geispa	noise	False	verb		
+non	geldfé	noise	False	noun		
+non	geldingr	noise	False	noun		
+non	geldr	noise	False	adj/noun		
+non	gemsmikill	noise	False	adj		
+non	gengi	noise	False	noun		
+non	gengr	noise	False	adj		
+non	genta	noise	False	noun		
+non	gera	noise	False	verb		
+non	gerum	noise	False	verb		
+non	gervi	noise	False	noun		
+non	gerð	noise	False	noun		
+non	gerða	noise	False	verb		
+non	gerði	noise	False	noun		
+non	gerðing	noise	False	noun		
+non	gerðr	noise	True	name		
+non	get	noise	False	noun		
+non	geta	noise	False	verb		
+non	geyja	noise	False	verb		
+non	gil	noise	False	noun		
+non	gildi	noise	False	noun		
+non	gildr	noise	False	adj		
+non	gildra	noise	False	noun/verb		
+non	ginnarr	noise	True	name		
+non	ginnheilagr	noise	False	adj		
+non	ginnungagap	noise	True	name		
+non	ginnungr	noise	False	noun		
+non	gipt	noise	False	noun		
+non	gipta	noise	False	noun		
+non	gista	noise	False	verb		
+non	gizurr	noise	True	name		
+non	gjaflaugr	noise	True	name		
+non	gjalda	noise	False	verb		
+non	gjallarbrú	noise	True	name		
+non	gjarn	noise	False	adj		
+non	gjarna	noise	False	adv		
+non	gjá	noise	False	noun		
+non	gjár	noise	False	adv		
+non	gjósa	noise	False	verb		
+non	gjóta	paired	False	verb	geutaną	
+non	gjǫfull	noise	False	adj		
+non	glaumr	noise	False	noun		
+non	glaðr	noise	False	adj		
+non	glepja	noise	False	verb		
+non	gler	noise	False	noun		
+non	gleyma	noise	False	verb		
+non	gleði	noise	False	noun		
+non	gleðja	noise	False	verb		
+non	gluggi	noise	False	noun		
+non	gluggr	noise	False	noun		
+non	glymja	noise	False	verb		
+non	glyrna	noise	False	noun		
+non	glæsa	noise	False	verb		
+non	glíkr	paired	False		galīkaz	
+non	glíma	noise	False	noun/verb		
+non	glóinn	noise	True	name		
+non	gløggleikr	noise	False	noun		
+non	gløggr	noise	False	adj		
+non	glý	noise	False	noun		
+non	gnaga	noise	False	verb		
+non	gnastan	noise	False	noun		
+non	gnyðja	noise	False	verb		
+non	gnísting	noise	False	noun		
+non	gnógleikr	noise	False	noun		
+non	gnótt	noise	False	noun		
+non	gnýja	noise	False	verb		
+non	goll	paired	False		gelwaz,gulþą	
+non	gollurr	noise	False	noun		
+non	gor	noise	False	noun		
+non	goti	noise	False	noun		
+non	goðagremi	noise	False	noun		
+non	goðgá	noise	False	noun		
+non	goðheimr	noise	False	noun		
+non	goðvarðr	noise	False	adj		
+non	gramr	noise	False	adj/noun		
+non	granna	noise	False	noun		
+non	grannleikr	noise	False	noun		
+non	grannr	noise	False	adj		
+non	grautarketill	noise	False	noun		
+non	grautartrog	noise	False	noun		
+non	grautartrygill	noise	False	noun		
+non	grautr	noise	False	noun		
+non	graðr	noise	False	adj		
+non	grein	noise	False	noun		
+non	greina	noise	False	verb		
+non	greinum	noise	False	verb		
+non	greiða	paired	False	verb	garaidijaną	
+non	gremi	noise	False	noun		
+non	grey	noise	False	noun		
+non	greypleikr	noise	False	noun		
+non	grikkland	noise	True	name		
+non	grikkr	noise	False	noun		
+non	grimd	noise	False	noun		
+non	grimhildr	noise	True	name		
+non	grimmleikr	noise	False	noun		
+non	grind	noise	False	noun		
+non	gripr	noise	False	noun		
+non	grjót	noise	False	noun		
+non	grund	paired	False	noun	grunduz	
+non	grunnr	paired	False	noun	grunduz	
+non	grunr	noise	False	noun		
+non	gráleikr	noise	False	noun		
+non	grána	noise	False	verb		
+non	gráp	noise	False	noun		
+non	grár	noise	False	adj		
+non	grásteinn	noise	False	noun		
+non	grátinn	noise	False	verb		
+non	gráða	noise	False	noun		
+non	gráði	paired	False	noun	grēduz	
+non	gráðigr	paired	False		grēdagaz	
+non	gráðr	paired	False	noun	grēduz	
+non	gráðugr	paired	False	adj	grēdagaz	
+non	grímr	noise	True	name		
+non	grína	noise	False	verb		
+non	grípum	noise	False	verb		
+non	gríss	noise	False	noun		
+non	gróa	noise	False	verb		
+non	grúfa	noise	False	noun/verb		
+non	grýttr	noise	False	adj		
+non	grœfr	noise	False	adj		
+non	grœnleikr	noise	False	noun		
+non	grǫftr	noise	False	noun		
+non	grǫn	noise	False	noun		
+non	grǿnland	noise	True	name		
+non	grǿnn	noise	False	adj		
+non	grǿta	noise	False	verb		
+non	grǿða	noise	False	verb		
+non	gufa	noise	False	noun		
+non	gull	paired	False	noun	gelwaz,gulþą	
+non	gullintanni	noise	True	name		
+non	gulr	noise	False	adj		
+non	gungnir	noise	True	name		
+non	gunnarr	noise	True	name		
+non	gunnhildr	noise	True	name		
+non	gunnr	noise	True	name/noun		
+non	gunnveggr	noise	False	noun		
+non	gunnvǫr	noise	True	name		
+non	guðbrandr	noise	True	name		
+non	guðlauss	paired	False		gudalausaz	
+non	guðleifr	noise	True	name		
+non	guðmundr	noise	True	name		
+non	guðrún	noise	True	name		
+non	guðþormr	noise	True	name		
+non	gylta	noise	False	noun		
+non	gyltr	noise	False	noun		
+non	gymbr	noise	False	noun		
+non	gymir	noise	True	name/noun		
+non	gyrða	noise	False	verb		
+non	gyrðill	noise	False	noun		
+non	gyðingr	noise	False	noun		
+non	gás	noise	False	noun		
+non	gáshaukr	noise	False	noun		
+non	gáta	noise	False	noun		
+non	gátt	paired	False	noun	ganhtiz	
+non	gær	noise	False	adv		
+non	gæta	noise	False	verb		
+non	gætt	paired	False		ganhtiz	
+non	gígja	noise	False	noun		
+non	gína	noise	False	verb		
+non	góðleikr	noise	False	noun		
+non	góðár	noise	False	noun		
+non	gørsemi	noise	False	noun		
+non	gýgr	noise	False	noun		
+non	gǫfga	noise	False	verb		
+non	gǫfgan	noise	False	noun		
+non	gǫfgari	noise	False	noun		
+non	gǫfugleikr	noise	False	noun		
+non	gǫfugr	paired	False	adj	gabīgaz	
+non	gǫltr	noise	False	noun		
+non	gǫlum	noise	False	verb		
+non	gǫng	noise	False	noun		
+non	gǫngull	noise	False	adj		
+non	gǫrn	noise	False	noun		
+non	gǫrr	noise	False	adj		
+non	hadda	noise	False	noun		
+non	haddr	noise	False	noun		
+non	haf	noise	False	noun		
+non	hafna	paired	False	verb	hafnaną	
+non	hafr	noise	False	noun		
+non	hafri	noise	False	noun		
+non	hafrsfjǫrðr	noise	True	name		
+non	hafða	noise	False	verb		
+non	hagfella	noise	False	noun		
+non	hagi	noise	False	noun		
+non	hagldir	noise	False	noun		
+non	hagleikr	noise	False	noun		
+non	hagr	noise	False	adj		
+non	haimr	paired	False		haimaz	
+non	haka	noise	False	noun		
+non	haldinn	noise	False	verb		
+non	haldorðr	noise	False	adj		
+non	halfdanr	noise	True	name		
+non	halfr	paired	False	adj	halbaz	
+non	halldórr	noise	True	name		
+non	hallæri	noise	False	noun		
+non	hamarr	noise	False	noun		
+non	hamingja	noise	False	noun		
+non	hamr	noise	False	noun		
+non	hams	noise	False	noun		
+non	hanarr	noise	True	name		
+non	handbyndi	paired	False		bundą	
+non	hangi	noise	True	name		
+non	hann	noise	False	pron		
+non	hanzki	noise	False	noun		
+non	happ	noise	False	noun		
+non	hapt	noise	False	noun		
+non	haraldr	noise	True	name		
+non	harfaðafjǫll	noise	True	name		
+non	harka	noise	False	noun		
+non	harmr	noise	False	noun		
+non	harðgeðr	noise	False	adj		
+non	harðgǫrr	noise	False	adj		
+non	harðla	noise	False	adv		
+non	harðleikr	noise	False	noun		
+non	harðna	noise	False	verb		
+non	harðr	paired	False	adj	harduz	
+non	hasl	noise	False	noun		
+non	hasla	noise	False	noun/verb		
+non	hata	paired	False		hatāną	
+non	haugr	noise	False	noun		
+non	haugspori	noise	True	name		
+non	haukr	noise	False	noun		
+non	haukstaldr	noise	False	noun		
+non	hauss	noise	False	noun		
+non	haust	noise	False	noun		
+non	hefja	paired	False	verb	habjaną	
+non	hefta	paired	False		haftijaną	
+non	heggr	noise	False	noun		
+non	hegri	noise	False	noun		
+non	heid	noise	False	adj		
+non	heilagleikr	noise	False	noun		
+non	heilbrigði	noise	False	noun		
+non	heilbrigðr	noise	False	adj		
+non	heili	noise	False	noun		
+non	heill	paired	False	adj	hailaz	
+non	heilleikr	noise	False	noun		
+non	heilsa	noise	False	noun/verb		
+non	heilsan	noise	False	noun		
+non	heim	noise	False	adv		
+non	heima	noise	False	adv/noun		
+non	heimakona	noise	False	noun		
+non	heiman	noise	False	adv		
+non	heimdallr	noise	True	name		
+non	heimr	paired	False	noun	haimaz	
+non	heimríkr	noise	True	name		
+non	hein	noise	False	noun		
+non	heiti	noise	False	noun		
+non	heitr	noise	False	adj		
+non	heiðinn	noise	False	adj		
+non	heiðni	noise	False	noun		
+non	heiðra	noise	False	verb		
+non	heldr	noise	False	adv		
+non	helga	noise	True	name/verb		
+non	helgi	noise	False	noun		
+non	hella	noise	False	noun/verb		
+non	hellir	noise	False	noun		
+non	helluland	noise	True	name		
+non	helsingjaland	noise	True	name		
+non	helsótt	noise	False	noun		
+non	helvíti	noise	False	noun		
+non	helzt	noise	False	adv		
+non	henda	noise	False	verb		
+non	hengja	noise	False	verb		
+non	henta	noise	False	adj		
+non	hentleikr	noise	False	noun		
+non	hentr	noise	False	adj		
+non	hentugleikr	noise	False	noun		
+non	hepta	paired	False		haftijaną	
+non	hepti	noise	True	name		
+non	herað	noise	False	noun		
+non	herbergi	noise	False	noun		
+non	herfiligr	noise	False	adj		
+non	hergautr	noise	True	name		
+non	heri	noise	False	noun		
+non	herja	noise	False	verb		
+non	herjann	noise	True	name		
+non	herra	noise	False	noun/verb		
+non	hersir	noise	False	noun		
+non	hertogadómr	noise	False	noun		
+non	hertogadœmi	noise	False	noun		
+non	hertoganafn	noise	False	noun		
+non	hertogi	noise	False	noun		
+non	hervarðr	noise	True	name		
+non	herða	paired	False	noun/verb	hardijaną	
+non	herði	noise	False	noun		
+non	herðr	noise	False	noun		
+non	hesli	noise	False	noun		
+non	hestr	noise	False	noun		
+non	heygja	noise	False	verb		
+non	heyja	noise	False	verb		
+non	heyrðr	noise	False	verb		
+non	heðinn	noise	False	noun		
+non	hildileikr	noise	False	noun		
+non	hildr	noise	False	noun		
+non	hilmir	noise	False	noun		
+non	himneskr	noise	False	adj		
+non	hindar	paired	False	adv	hinder	
+non	hindra	noise	False	adj/verb		
+non	hindri	noise	False	adj		
+non	hindrum	noise	False	adj		
+non	hinn	paired	False	article/pron	inn	
+non	hinna	noise	False	noun		
+non	hinzt	noise	False	adv		
+non	hinztr	noise	False	adj		
+non	hirða	noise	False	verb		
+non	hirðir	paired	False	noun	hirdijaz	
+non	hiti	noise	False	noun		
+non	hitta	noise	False	verb		
+non	hittum	noise	False	verb		
+non	hixta	noise	False	verb		
+non	hixti	noise	False	noun		
+non	hjaldr	noise	False	noun		
+non	hjallr	noise	False	noun		
+non	hjalmaðr	noise	False	adj		
+non	hjalt	noise	False	noun		
+non	hjaltland	noise	True	name		
+non	hjarn	noise	False	noun		
+non	hjarni	noise	False	noun		
+non	hjarrandi	noise	True	name		
+non	hjarsi	noise	False	noun		
+non	hjarðreki	noise	False	noun		
+non	hjá	noise	False	prep		
+non	hjól	noise	False	noun		
+non	hjúfra	paired	False		heufaną	
+non	hjǫlp	noise	False	noun		
+non	hjǫrdís	noise	True	name		
+non	hjǫrleikr	noise	False	noun		
+non	hjǫrtr	noise	False	noun		
+non	hland	noise	False	noun		
+non	hlað	noise	False	noun		
+non	hlaða	noise	False	noun/verb		
+non	hlaði	noise	False	noun		
+non	hlekkr	noise	False	noun		
+non	hlera	noise	False	verb		
+non	hlioð	noise	False	noun		
+non	hlið	noise	False	noun		
+non	hliðskjǫlf	noise	True	name		
+non	hljóta	noise	False	verb		
+non	hljótum	noise	False	verb		
+non	hljóð	noise	False	noun		
+non	hljóðleikr	noise	False	noun		
+non	hljóðr	noise	False	adj		
+non	hlunnr	noise	False	noun		
+non	hlust	noise	False	noun		
+non	hlutr	noise	False	noun		
+non	hlynr	noise	False	noun		
+non	hlátr	noise	False	noun		
+non	hlær	noise	False	adj		
+non	hlé	noise	False	noun		
+non	hlébarðr	noise	False	noun		
+non	hlévangr	noise	True	name		
+non	hlíð	noise	False	noun		
+non	hløra	noise	False	verb		
+non	hlýr	noise	False	adj/noun		
+non	hlýri	noise	False	noun		
+non	hlýða	noise	False	verb		
+non	hlýðni	noise	False	noun		
+non	hlœgi	noise	False	noun		
+non	hlœgja	paired	False	verb	hlōgijaną	
+non	hlǫkk	noise	True	name		
+non	hlǿða	noise	False	verb		
+non	hnakki	noise	False	noun		
+non	hneri	noise	False	noun		
+non	hnita	noise	False	verb		
+non	hnjósa	noise	False	verb		
+non	hnjóskr	noise	False	noun		
+non	hnjóða	noise	False	verb		
+non	hnot	noise	False	noun		
+non	hnoð	noise	False	noun		
+non	hnykill	noise	False	noun		
+non	hnísa	noise	False	noun		
+non	hníta	noise	False	verb		
+non	hnøggr	noise	False	adj		
+non	hnúka	noise	False	verb		
+non	hnúðr	noise	False	noun		
+non	hnýðingr	noise	False	noun		
+non	hnýðja	noise	False	noun		
+non	hodd	noise	False	noun		
+non	hof	noise	False	noun		
+non	holr	noise	False	adj		
+non	holt	noise	False	noun		
+non	holtsetaland	noise	True	name		
+non	horfa	noise	False	verb		
+non	hornbori	noise	True	name		
+non	horskleikr	noise	False	noun		
+non	horskr	noise	False	adj		
+non	hrafn	noise	False	noun		
+non	hrammr	noise	False	noun		
+non	hraustleikr	noise	False	noun		
+non	hraðr	noise	False	adj		
+non	hreifi	noise	False	noun		
+non	hreina	noise	False	verb		
+non	hreindýri	noise	False	noun		
+non	hreinleikr	noise	False	noun		
+non	hreinna	noise	False	adj		
+non	hreinnum	noise	False	adj		
+non	hreinsa	noise	False	verb		
+non	hreinsan	noise	False	noun		
+non	hreinsanareldr	noise	False	noun		
+non	hreinum	noise	False	adj		
+non	hreiðarr	noise	True	name		
+non	hreiðr	noise	False	noun		
+non	hreiðunn	noise	True	name		
+non	hrekja	noise	False	verb		
+non	hress	noise	False	adj		
+non	hressa	noise	False	verb		
+non	hressleikr	noise	False	noun		
+non	hresta	noise	False	verb		
+non	hreyfa	noise	False	verb		
+non	hreyr	noise	False	noun		
+non	hreysi	noise	False	noun		
+non	hreysikǫttr	noise	False	noun		
+non	hrinda	noise	False	verb		
+non	hringa	noise	False	verb		
+non	hringing	noise	False	noun		
+non	hringja	noise	False	noun/verb		
+non	hringr	noise	False	noun		
+non	hrinr	noise	False	noun		
+non	hrjósa	noise	False	verb		
+non	hrjóta	noise	False	verb		
+non	hrjóða	noise	False	verb		
+non	hross	noise	False	noun		
+non	hrossakjǫtsát	noise	False	noun		
+non	hrosshvalr	noise	False	noun		
+non	hrukka	noise	False	noun		
+non	hryggja	noise	False	verb		
+non	hryggleikr	noise	False	noun		
+non	hryggr	noise	False	adj/noun		
+non	hryggva	noise	False	verb		
+non	hrygð	noise	False	noun		
+non	hrygða	noise	False	verb		
+non	hryssa	noise	False	noun		
+non	hryðja	noise	False	verb		
+non	hrár	noise	False	adj		
+non	hræddr	noise	False	adj		
+non	hrælinnr	noise	False	noun		
+non	hræzla	noise	False	noun		
+non	hræða	noise	False	verb		
+non	hræðinn	noise	False	adj		
+non	hrímþurs	noise	False	noun		
+non	hrína	noise	False	verb		
+non	hríð	noise	False	noun		
+non	hróbjartr	noise	True	name		
+non	hróf	noise	False	noun		
+non	hrókr	noise	False	noun		
+non	hrólfr	noise	True	name		
+non	hróp	paired	False		hrōpaz	
+non	hrópa	noise	False	verb		
+non	hróðný	noise	True	name		
+non	hróðr	noise	False	noun		
+non	hrœrar	noise	False	noun		
+non	hrœrsla	noise	False	noun		
+non	hrǫnn	noise	False	noun		
+non	hrǿra	noise	False	verb		
+non	hugall	noise	False	adj		
+non	hugalt	noise	False	adv		
+non	hugi	noise	False	noun		
+non	hugr	paired	False	noun	hugiz	
+non	hugrakkr	noise	False	adj		
+non	hugsa	noise	False	verb		
+non	hugsi	noise	False	adj		
+non	hugsýki	paired	False		siukį̄	
+non	hugða	noise	False	verb		
+non	humarr	noise	False	noun		
+non	hundrað	noise	False	num		
+non	hurð	paired	False	noun	hurdiz	
+non	hutututu	noise	False	intj		
+non	hvakk	noise	False	verb		
+non	hvalr	noise	False	noun		
+non	hvammr	noise	False	noun		
+non	hvargi	noise	False	adv		
+non	hvars	noise	False	adv		
+non	hvassleikr	noise	False	noun		
+non	hvatki	noise	False	pron		
+non	hvatleikr	noise	False	noun		
+non	hvatr	noise	False	adj		
+non	hvattá	noise	False	contraction		
+non	hvatvetna	noise	False	pron		
+non	hvaz	noise	False	contraction		
+non	hvaðan	noise	False	adv		
+non	hveiti	paired	False	noun	hwaitijaz	
+non	hvekka	noise	False	verb		
+non	hvellr	noise	False	adj		
+non	hvelpr	noise	False	noun		
+non	hver	noise	False	pron		
+non	hverfi	noise	False	noun		
+non	hverfr	noise	False	adj		
+non	hverfum	noise	False	verb		
+non	hvergi	noise	False	adv/pron		
+non	hvernig	noise	False	adv		
+non	hvessa	noise	False	verb		
+non	hvika	noise	False	verb		
+non	hvirfill	noise	False	noun		
+non	hvirfilvindr	noise	False	noun		
+non	hvirfing	noise	False	noun		
+non	hvirfingr	noise	False	noun		
+non	hvirfingsdrykkja	noise	False	noun		
+non	hvirfla	noise	False	verb		
+non	hviss	noise	False	intj		
+non	hviða	noise	False	noun		
+non	hvárgi	noise	False	det		
+non	hvárki	noise	False	conj		
+non	hvárrtveggi	noise	False	pron		
+non	hvárrtveggja	noise	False	pron		
+non	hvárt	noise	False	det		
+non	hvæsa	noise	False	verb		
+non	hvél	noise	False	noun		
+non	hvénær	noise	False	adv		
+non	hvíglíkr	paired	False		hwilīkaz	
+non	hvíld	noise	False	noun		
+non	hvíldardagr	noise	False	noun		
+non	hvíldarhestr	noise	False	noun		
+non	hvíldarlauss	noise	False	adj		
+non	hvíldr	noise	False	adj		
+non	hvílum	noise	False	verb		
+non	hvílíkr	paired	False		hwilīkaz	
+non	hvína	noise	False	verb		
+non	hvískr	noise	False	noun		
+non	hvískra	noise	False	verb		
+non	hvísl	noise	False	noun		
+non	hvísla	noise	False	noun/verb		
+non	hvítakristr	noise	True	name		
+non	hvítleikr	noise	False	noun		
+non	hvǫnn	noise	False	noun		
+non	hvǫt	noise	False	noun		
+non	hylja	paired	False	verb	huljaną	
+non	hylr	noise	False	noun		
+non	hyrna	noise	False	noun		
+non	hyrr	noise	False	noun		
+non	hádegi	noise	False	noun		
+non	hákarl	noise	False	noun		
+non	hákon	noise	True	name		
+non	háleikr	noise	False	noun		
+non	háleygr	noise	False	noun		
+non	hálfr	paired	False		halbaz	
+non	hálfu	noise	False	adv		
+non	hálleikr	noise	False	noun		
+non	hár	paired	True	adj/name/noun	hauhaz	
+non	hárr	paired	True	adj	haihaz	
+non	háss	noise	False	adj		
+non	hásæti	noise	False	noun		
+non	hátimbra	noise	False	verb		
+non	háttr	noise	False	noun		
+non	hátíð	noise	False	noun		
+non	hávaðamaðr	noise	False	noun		
+non	hávaðamikill	noise	False	adj		
+non	hávaðasamr	noise	False	adj		
+non	hávaði	noise	False	noun		
+non	háð	noise	False	noun		
+non	hægr	noise	False	adj		
+non	hæimr	paired	False		haimaz	
+non	hældræpr	noise	False	adj		
+non	hæll	noise	False	noun		
+non	hæri	paired	False		hauhaz	
+non	hærðr	noise	False	adj		
+non	hæð	paired	False		hauhiþō	
+non	héla	noise	False	noun		
+non	héðan	noise	False	adv		
+non	héðinn	noise	True	name		
+non	híð	noise	False	noun		
+non	hóf	noise	False	noun		
+non	hófr	noise	False	noun		
+non	hóll	noise	False	noun		
+non	hón	noise	False	pron		
+non	hópr	noise	False	noun		
+non	hór	paired	False	noun	hauhaz	
+non	hóra	noise	False	noun/verb		
+non	hót	paired	False		hwōtō	
+non	hóta	paired	False		hwōtō	
+non	húka	noise	False	verb		
+non	húnaland	noise	True	name		
+non	húnn	noise	False	noun		
+non	hús	noise	False	noun		
+non	húsbóndi	noise	False	noun		
+non	húsfreyja	noise	False	noun		
+non	húð	noise	False	noun		
+non	hýrr	noise	False	adj		
+non	hęill	paired	False		hailaz	
+non	hœkja	noise	False	noun		
+non	hœnsn	noise	False	noun		
+non	hœta	paired	False		hwōtijaną	
+non	hǫfn	noise	False	noun		
+non	hǫfugleikr	noise	False	noun		
+non	hǫfugr	noise	False	adj		
+non	hǫfum	noise	False	verb		
+non	hǫfðingi	noise	False	noun		
+non	hǫgg	noise	False	noun		
+non	hǫggva	noise	False	verb		
+non	hǫgni	noise	True	name		
+non	hǫldr	noise	False	noun		
+non	hǫll	noise	False	noun		
+non	hǫm	noise	False	noun		
+non	hǫndugr	paired	False		handugaz	
+non	hǫrgr	noise	False	noun		
+non	hǫrpuleikr	noise	False	noun		
+non	hǫrr	noise	False	noun		
+non	hǫrðaland	noise	True	name		
+non	hǫrðar	noise	False	noun		
+non	hǫrðr	noise	True	name		
+non	hǫttr	noise	False	noun		
+non	hǫðr	noise	True	name		
+non	hǫðskuldr	noise	True	name		
+non	hǿgr	noise	False	adj		
+non	hǿna	noise	False	noun		
+non	hǿnir	noise	True	name		
+non	iarmungrund	noise	False	noun		
+non	iflauss	noise	False	adj		
+non	igða	noise	False	noun		
+non	illgørð	noise	False	noun		
+non	illgørðasamr	noise	False	adj		
+non	inga	noise	True	name		
+non	ingibjǫrg	noise	True	name		
+non	ingimarr	noise	True	name		
+non	ingiríðr	noise	True	name		
+non	ingjaldr	noise	True	name		
+non	ingríðr	noise	True	name		
+non	inn	paired	False	adv/article	inn	
+non	inna	noise	False	verb		
+non	innri	noise	False	adj		
+non	innyfli	noise	False	noun		
+non	iðavǫllr	noise	True	name		
+non	iðja	noise	False	noun		
+non	iðra	noise	False	adj		
+non	jafna	noise	False	adj/noun/verb		
+non	jafnan	noise	False	adv		
+non	jafnaðr	noise	False	noun		
+non	jafnborinn	noise	False	adj		
+non	jafnbreiðr	noise	False	adj		
+non	jafndœgri	noise	False	noun		
+non	jafnkominn	noise	False	adj		
+non	jafnvel	noise	False	adv		
+non	jair	noise	True	name		
+non	jakafǫr	noise	False	noun		
+non	jaki	noise	False	noun		
+non	jakobsland	noise	True	name		
+non	jalda	noise	False	noun		
+non	jalkr	noise	False	noun		
+non	jamtaland	noise	True	name		
+non	jara	noise	False	noun		
+non	jari	noise	True	name		
+non	jarki	noise	False	noun		
+non	jarl	noise	False	noun		
+non	jarlborinn	noise	False	adj		
+non	jarldómr	noise	False	noun		
+non	jarlsdóttir	noise	False	noun		
+non	jarlsnafn	noise	False	noun		
+non	jarpr	noise	False	adj		
+non	jarðhús	noise	False	noun		
+non	jassarfjǫll	noise	True	name		
+non	jata	noise	False	noun		
+non	jaxl	noise	False	noun		
+non	jaðarr	noise	True	name/noun		
+non	jálmr	noise	False	noun		
+non	játa	noise	False	verb		
+non	játvarðr	noise	True	name		
+non	jól	noise	False	noun		
+non	jóreið	noise	False	noun		
+non	jóreykr	noise	False	noun		
+non	jórsalafari	noise	False	noun		
+non	jórsalaferð	noise	False	noun		
+non	jórsalir	noise	True	name		
+non	jórunn	noise	True	name		
+non	jórvík	noise	True	name		
+non	jótar	noise	False	noun		
+non	jótland	noise	True	name		
+non	júgr	noise	False	noun		
+non	júr	noise	False	noun		
+non	jǫfnum	noise	False	verb		
+non	jǫfnuðr	noise	False	noun		
+non	jǫfurr	noise	False	noun		
+non	jǫklagangr	noise	False	noun		
+non	jǫklavatn	noise	False	noun		
+non	jǫklaðr	noise	False	adj		
+non	jǫkulkaldr	noise	False	adj		
+non	jǫkull	noise	False	noun		
+non	jǫkulvatn	noise	False	noun		
+non	jǫrmungandr	noise	True	name		
+non	jǫrmunr	noise	False	noun		
+non	jǫruvǫllr	noise	True	name		
+non	jǫstr	noise	False	noun		
+non	jǫtunheimr	noise	True	name		
+non	jǫtunn	noise	False	noun		
+non	kaggi	noise	False	noun		
+non	kaka	noise	False	noun		
+non	kala	noise	False	verb		
+non	kalfi	noise	False	noun		
+non	kalfr	noise	False	noun		
+non	kall	noise	False	noun		
+non	kalla	noise	False	verb		
+non	kalman	noise	True	name		
+non	kamarr	noise	False	noun		
+non	kambr	noise	False	noun		
+non	kanna	noise	False	noun/verb		
+non	kappleikr	noise	False	noun		
+non	karfi	noise	False	noun		
+non	karl	noise	False	noun		
+non	karlmannliga	noise	False	adv		
+non	karlmannligr	noise	False	adj		
+non	karlmannsbúnaðr	noise	False	noun		
+non	karlmaðr	noise	False	noun		
+non	kasta	noise	False	verb		
+non	kattarhali	noise	False	noun		
+non	kaun	noise	False	noun		
+non	kaupangr	noise	False	noun		
+non	kaupeyrir	noise	False	noun		
+non	keipr	noise	False	noun		
+non	keisari	noise	False	noun		
+non	kelda	noise	False	noun		
+non	kelfa	noise	False	verb		
+non	kemba	noise	False	verb		
+non	kengr	noise	False	noun		
+non	kennandi	noise	False	noun		
+non	kennidómr	noise	False	noun		
+non	kenniligr	noise	False	adj		
+non	kennum	noise	False	verb		
+non	keppr	noise	False	noun		
+non	kerling	noise	False	noun		
+non	kerra	noise	False	noun		
+non	kerti	noise	False	noun		
+non	ketta	noise	False	noun		
+non	keyra	noise	False	verb		
+non	keyrum	noise	False	verb		
+non	kinaðr	noise	True	name		
+non	kind	noise	False	noun		
+non	kirkja	noise	False	noun		
+non	kirkjugarðr	noise	False	noun		
+non	kirkjuvágr	noise	False	noun		
+non	kista	noise	False	noun		
+non	kistill	noise	False	noun		
+non	kitla	noise	False	verb		
+non	kið	noise	False	noun		
+non	kiðlingr	noise	False	noun		
+non	kjalki	noise	False	noun		
+non	kjalta	noise	False	noun		
+non	kjaptr	noise	False	noun		
+non	kjaran	noise	True	name		
+non	kjarr	noise	False	noun		
+non	kjárr	noise	False	noun		
+non	kjóll	noise	False	noun		
+non	kjósa	paired	False	verb	keusaną	
+non	kjúklingr	noise	False	noun		
+non	kjǫlr	noise	False	noun		
+non	kjǫr	noise	False	noun		
+non	klatr	noise	False	noun		
+non	klekja	noise	False	verb		
+non	klettr	noise	False	noun		
+non	klippa	noise	False	verb		
+non	kljá	noise	False	verb		
+non	kljúfa	noise	False	verb		
+non	klokka	noise	False	noun		
+non	klyfja	noise	False	verb		
+non	klá	noise	False	verb		
+non	klæki	noise	False	noun		
+non	klé	noise	False	noun		
+non	klífa	noise	False	verb		
+non	kló	noise	False	noun		
+non	klókindi	noise	False	noun		
+non	klókr	noise	False	adj		
+non	klókskapr	noise	False	noun		
+non	klýpa	noise	False	verb		
+non	knattleikr	noise	False	noun		
+non	kneguð	noise	False	verb		
+non	kná	noise	False	verb		
+non	knáleikr	noise	False	noun		
+non	kné	paired	False	noun	knewą	
+non	knífr	noise	False	noun		
+non	knútr	noise	True	name/noun		
+non	knýja	noise	False	verb		
+non	knǫrr	noise	False	noun		
+non	knǫttr	noise	False	noun		
+non	koddi	noise	False	noun		
+non	kol	noise	False	noun		
+non	kolfr	noise	False	noun		
+non	kolfskot	noise	False	noun		
+non	kolla	noise	False	noun		
+non	kollr	noise	False	noun		
+non	kona	paired	False	noun	kwenǭ	
+non	konr	noise	False	noun		
+non	konulauss	noise	False	adj		
+non	konungr	noise	False	noun		
+non	kormákr	noise	True	name		
+non	kornár	noise	False	noun		
+non	korpr	noise	False	noun		
+non	koseyrir	noise	False	noun		
+non	kosning	noise	False	noun		
+non	kosningr	noise	False	noun		
+non	koss	noise	False	noun		
+non	kosta	noise	False	verb		
+non	kostall	noise	False	adj		
+non	kostnaðr	noise	False	noun		
+non	kostr	paired	False	noun	kustuz	
+non	kot	noise	False	noun		
+non	kragi	noise	False	noun		
+non	krakligr	noise	False	adj		
+non	kranga	noise	False	verb		
+non	krankleikr	noise	False	noun		
+non	krappr	noise	False	adj		
+non	kraptr	noise	False	noun		
+non	krefja	noise	False	verb		
+non	kreppa	noise	False	noun/verb		
+non	krepping	noise	False	noun		
+non	kreppingr	noise	False	noun		
+non	kretta	noise	False	verb		
+non	kringla	noise	False	noun		
+non	kristinn	noise	False	adj		
+non	kristna	noise	False	verb		
+non	kristni	noise	False	noun		
+non	kristr	noise	True	name		
+non	krjúpa	noise	False	verb		
+non	krjúpum	noise	False	verb		
+non	kroppinn	noise	False	verb		
+non	kroppr	noise	False	noun		
+non	kryfja	noise	False	verb		
+non	krysja	noise	False	verb		
+non	krytja	noise	False	verb		
+non	kráka	noise	False	noun		
+non	krákr	noise	False	noun		
+non	krákuskel	noise	False	noun		
+non	krækiber	noise	False	noun		
+non	krókr	noise	False	noun		
+non	kubbi	noise	False	noun		
+non	kuldi	noise	False	noun		
+non	kumbl	noise	False	noun		
+non	kunnigr	noise	False	adj		
+non	kunnið	noise	False	verb		
+non	kunnleikr	noise	False	noun		
+non	kunnusta	noise	False	noun		
+non	kunta	noise	False	noun		
+non	kvasir	noise	True	name		
+non	kvefja	noise	False	verb		
+non	kveina	paired	False		kwainōną	
+non	kveinka	paired	False		kwainōną	
+non	kveld	noise	False	noun		
+non	kvelja	noise	False	verb		
+non	kveljari	noise	False	noun		
+non	kvenna	paired	False		kwenǭ	
+non	kvennamaðr	noise	False	noun		
+non	kvenndýr	noise	False	noun		
+non	kvennfugl	noise	False	noun		
+non	kvennkyn	noise	False	noun		
+non	kvennkyrtill	noise	False	noun		
+non	kvennligr	noise	False	adj		
+non	kvennmannligr	noise	False	adj		
+non	kvennmaðr	noise	False	noun		
+non	kverk	noise	False	noun		
+non	kvern	noise	False	noun		
+non	kvernarauga	noise	False	noun		
+non	kvernsteinn	noise	False	noun		
+non	kveðja	noise	False	noun/verb		
+non	kveðum	noise	False	verb		
+non	kvika	noise	False	noun		
+non	kvikfé	noise	False	noun		
+non	kvikr	paired	False	adj	kwikwaz	
+non	kvikvendi	noise	False	noun		
+non	kvinna	paired	False		kwenǭ	
+non	kvintr	noise	False	adj		
+non	kvirr	paired	False		kwerruz	
+non	kvistr	noise	False	noun		
+non	kvittr	noise	False	adj/noun		
+non	kviða	noise	False	noun		
+non	kviðlingr	noise	False	noun		
+non	kviðmaðr	noise	False	noun		
+non	kviðugr	noise	False	adj		
+non	kviðuháttr	noise	False	noun		
+non	kvánbœnir	noise	False	noun		
+non	kvánga	noise	False	verb		
+non	kvángan	noise	False	noun		
+non	kvæna	noise	False	verb		
+non	kvæning	noise	False	noun		
+non	kvæði	noise	False	noun		
+non	kví	noise	False	noun		
+non	kvíga	noise	False	noun		
+non	kvísl	noise	False	noun		
+non	kykr	paired	False		kwikwaz	
+non	kylfa	noise	False	noun		
+non	kylfuhǫgg	noise	False	noun		
+non	kylr	noise	False	noun		
+non	kyndilsmessa	noise	False	noun		
+non	kynliga	noise	False	adv		
+non	kynligleikr	noise	False	noun		
+non	kyrkja	noise	False	verb		
+non	kyrr	paired	False	adj	kwerruz	
+non	kyrra	noise	False	noun/verb		
+non	kyrrleikr	noise	False	noun		
+non	kyrtill	noise	False	noun		
+non	kyssa	noise	False	verb		
+non	kyssiligr	noise	False	adj		
+non	kytja	noise	False	noun		
+non	kál	noise	False	noun		
+non	kári	noise	True	name		
+non	kátr	noise	False	adj		
+non	kænugarðr	noise	True	name		
+non	kærleikr	noise	False	noun		
+non	kærligr	noise	False	adj		
+non	kærr	noise	False	adj		
+non	kíli	noise	True	name		
+non	kópr	noise	False	noun		
+non	kórr	noise	False	noun		
+non	kør	noise	False	noun		
+non	kúfa	noise	False	verb		
+non	kúga	noise	False	verb		
+non	kýr	noise	False	noun		
+non	kœnleikr	noise	False	noun		
+non	kǫgurr	noise	False	noun		
+non	kǫllum	noise	False	verb		
+non	kǫngull	noise	False	noun		
+non	kǫs	noise	False	noun		
+non	kǫstr	noise	False	noun		
+non	kǫstum	noise	False	verb		
+non	kǫttr	noise	False	noun		
+non	kǿfa	noise	False	verb		
+non	lag	noise	False	noun		
+non	laga	noise	False	noun/verb		
+non	lagaskipan	noise	False	noun		
+non	lagða	noise	False	verb		
+non	laki	noise	False	noun		
+non	lakr	noise	False	adj		
+non	landaurar	noise	False	noun		
+non	landreki	noise	False	noun		
+non	landsmegin	noise	False	noun		
+non	langa	noise	False	noun/verb		
+non	langbarðaland	noise	True	name		
+non	langbarðar	noise	False	noun		
+non	langfeðgar	noise	False	noun		
+non	langniðjar	noise	False	noun		
+non	langr	paired	False	adj	langaz	
+non	langt	noise	False	adv		
+non	latína	noise	False	noun		
+non	lauf	paired	False	noun	laubą	
+non	laug	noise	False	noun		
+non	laugardagr	noise	False	noun		
+non	laukr	noise	False	noun		
+non	lausaeyrir	noise	False	noun		
+non	lausleikr	noise	False	noun		
+non	lausn	paired	False		lausīniz	
+non	lax	noise	False	noun		
+non	laða	paired	False		laþōną	
+non	leg	noise	False	noun		
+non	lega	noise	False	noun		
+non	leggr	noise	False	noun		
+non	leifr	noise	True	name		
+non	leiga	noise	False	noun/verb		
+non	leikandi	noise	False	noun		
+non	leikaraskapr	noise	False	noun		
+non	leikari	noise	False	noun		
+non	leikinn	noise	False	adj		
+non	leikligr	noise	False	adj		
+non	leikmannligr	noise	False	adj		
+non	leikmaðr	noise	False	noun		
+non	leira	noise	False	noun		
+non	leið	noise	False	noun		
+non	leiðangr	noise	False	noun		
+non	leiðr	noise	False	adj		
+non	leiðulfr	noise	True	name		
+non	leka	noise	False	verb		
+non	lekaðr	noise	False	adj		
+non	leki	noise	False	noun		
+non	lekr	noise	False	adj		
+non	lekum	noise	False	verb		
+non	lemja	noise	False	verb		
+non	lendr	noise	False	adj		
+non	lengi	noise	False	adv		
+non	lestr	noise	False	noun		
+non	lestreki	noise	False	noun		
+non	letja	paired	False	verb	latjaną	
+non	leyfi	noise	False	noun		
+non	leyfð	noise	False	noun		
+non	leygr	noise	False	noun		
+non	leðr	noise	False	noun		
+non	león	noise	False	noun		
+non	lifnaðr	noise	False	noun		
+non	lifr	noise	False	noun		
+non	lik	noise	False	noun		
+non	lilja	noise	False	noun		
+non	limr	noise	False	noun		
+non	lind	noise	False	noun		
+non	lindi	noise	False	noun		
+non	linleikr	noise	False	noun		
+non	linnr	noise	False	noun		
+non	linr	noise	False	adj		
+non	listugr	paired	False		listīgaz	
+non	lit	noise	False	noun		
+non	litla	noise	False	adj		
+non	litlu	noise	False	adj		
+non	litr	paired	True	name/noun	wlitiz	
+non	lið	noise	False	noun		
+non	ljá	paired	False	noun/verb	līhwaną	
+non	ljónar	noise	False	noun		
+non	ljós	noise	False	noun		
+non	ljósalfar	noise	True	name		
+non	ljósleikr	noise	False	noun		
+non	ljóss	noise	False	adj		
+non	ljósta	noise	False	verb		
+non	ljótleikr	noise	False	noun		
+non	ljóðaháttr	noise	False	noun		
+non	lof	noise	False	noun		
+non	lofa	noise	False	verb		
+non	lofarr	noise	True	name		
+non	loga	noise	False	verb		
+non	logi	noise	True	name/noun		
+non	logn	noise	False	noun		
+non	loki	noise	True	name		
+non	losna	paired	False		fraluznaną	
+non	lundi	noise	False	noun		
+non	lundr	noise	False	noun		
+non	lundúnir	noise	True	name		
+non	lunga	noise	False	noun		
+non	lyf	paired	False		lubją	
+non	lyfta	noise	False	verb		
+non	lyftu	noise	False	verb		
+non	lyftum	noise	False	verb		
+non	lykill	noise	False	noun		
+non	lykja	noise	False	verb		
+non	lykkja	noise	False	noun		
+non	lykt	noise	False	noun		
+non	lyng	noise	False	noun		
+non	lypta	noise	False	verb		
+non	lyptu	noise	False	verb		
+non	lyptum	noise	False	verb		
+non	lágr	noise	False	adj		
+non	lán	noise	False	noun		
+non	láss	noise	False	noun		
+non	látum	noise	False	verb		
+non	láð	noise	False	noun		
+non	láðvǫrðr	noise	False	noun		
+non	lægi	noise	False	noun		
+non	læging	noise	False	noun		
+non	lægja	noise	False	verb		
+non	lægð	noise	False	noun		
+non	læknir	noise	False	noun		
+non	læknishǫnd	noise	False	noun		
+non	lær	noise	False	noun		
+non	læsa	noise	False	verb		
+non	læti	noise	False	noun		
+non	lævíss	noise	False	adj		
+non	léa	paired	False		līhwaną	
+non	lén	noise	False	noun		
+non	léttleikr	noise	False	noun		
+non	léttr	paired	False	adj	linhtaz	
+non	líf	noise	False	noun		
+non	líkami	noise	False	noun		
+non	líkamr	noise	False	noun		
+non	líkhami	noise	False	noun		
+non	líkhamr	noise	False	noun		
+non	líkn	noise	False	noun		
+non	líkr	paired	False	adj	galīkaz	
+non	lím	noise	False	noun		
+non	lín	paired	False		līną	
+non	líta	noise	False	verb		
+non	lítilla	noise	False	adj		
+non	lítilleikr	noise	False	noun		
+non	lítt	noise	False	adv		
+non	lóni	noise	True	name		
+non	lús	noise	False	noun		
+non	lúta	noise	False	verb		
+non	lútr	noise	False	noun		
+non	lúðr	noise	False	noun		
+non	lýja	noise	False	verb		
+non	lýðr	noise	False	noun		
+non	lœkr	noise	False	noun		
+non	lǫg	noise	False	noun		
+non	lǫgeyrir	noise	False	noun		
+non	lǫgg	noise	False	noun		
+non	lǫgmaðr	noise	False	noun		
+non	lǫgn	noise	False	noun		
+non	lǫgr	noise	False	noun		
+non	lǫgrétta	noise	False	noun		
+non	lǫgðir	noise	False	noun		
+non	lǫngu	noise	False	adv		
+non	lǫð	paired	False	noun	laþō	
+non	magi	noise	False	noun		
+non	magn	noise	False	noun		
+non	magnús	noise	True	name		
+non	magr	noise	False	adj		
+non	magrligr	noise	False	adj		
+non	maka	noise	False	noun		
+non	makendi	noise	False	noun		
+non	maki	noise	False	noun		
+non	makki	noise	False	noun		
+non	makliga	noise	False	adv		
+non	makligleikr	noise	False	noun		
+non	makligr	noise	False	adj		
+non	makr	noise	False	adj		
+non	mallar	noise	True	name		
+non	malmr	paired	False	noun	malmaz	
+non	mang	noise	False	noun		
+non	manga	noise	False	verb		
+non	mangari	noise	False	noun		
+non	mangr	paired	False		managaz	
+non	manngi	noise	False	pron		
+non	mannkyn	noise	False	noun		
+non	mara	noise	False	noun/verb		
+non	margr	paired	False	adj/noun	managaz	
+non	markaðr	noise	False	noun		
+non	marmari	noise	False	noun		
+non	marr	paired	False	noun	mari	
+non	marsteinn	noise	True	name		
+non	mastr	noise	False	noun		
+non	mata	noise	False	verb		
+non	maurr	noise	False	noun		
+non	maðka	noise	False	verb		
+non	maðkfullr	noise	False	adj		
+non	maðkr	noise	False	noun		
+non	mega	paired	False	verb	maganą	
+non	megin	noise	False	noun		
+non	meginherr	noise	False	noun		
+non	meginland	noise	False	noun		
+non	mein	noise	False	noun		
+non	meinbugir	noise	False	noun		
+non	meinn	noise	False	adj		
+non	meiri	paired	False	adv	maizô	
+non	meiss	noise	False	noun		
+non	meiðmar	paired	False	noun	maiþmaz	
+non	meiðr	noise	False	noun		
+non	meldr	noise	False	noun		
+non	melja	noise	False	verb		
+non	melr	noise	False	noun		
+non	men	noise	False	noun		
+non	menna	noise	False	verb		
+non	menning	noise	False	noun		
+non	mennska	paired	False		manniskaz	
+non	mennskr	paired	False		manniskaz	
+non	mennt	noise	False	noun		
+non	mergr	noise	False	noun		
+non	merki	noise	False	noun		
+non	merr	noise	False	noun		
+non	messa	noise	False	noun/verb		
+non	metja	paired	False	verb	matjaną	
+non	metta	noise	False	verb		
+non	mey	paired	False		mawī	
+non	meyja	paired	False		mawī	
+non	meðan	noise	False	conj		
+non	mikilleikr	noise	False	noun		
+non	mikla	noise	False	verb		
+non	miklagarðr	noise	True	name		
+non	miklan	noise	False	noun		
+non	mildi	noise	False	noun		
+non	mildingr	noise	False	noun		
+non	mildleikr	noise	False	noun		
+non	milti	noise	False	noun		
+non	minna	noise	False	noun/verb		
+non	minnigr	noise	False	adj		
+non	minning	noise	False	noun		
+non	minnstr	paired	False		minnistaz	
+non	mirra	noise	False	noun		
+non	missa	noise	False	verb		
+non	misseri	noise	False	noun		
+non	mistilteinn	noise	False	noun		
+non	mið	noise	False	noun		
+non	miðgarðsormr	noise	True	name		
+non	miðja	noise	False	noun		
+non	mjaltr	noise	False	adj		
+non	mjór	noise	False	adj		
+non	mjúkleikr	noise	False	noun		
+non	mjúkr	noise	False	adj		
+non	mjǫk	noise	False	adv		
+non	mjǫl	noise	False	noun		
+non	mjǫllnir	noise	True	name		
+non	mjǫt	noise	False	noun		
+non	mjǫtuðr	noise	False	noun		
+non	mjǫtviðr	noise	False	noun		
+non	mjǫðm	paired	False	noun	medumō	
+non	mjǫðr	noise	False	noun		
+non	mjǫðvitnir	noise	True	name		
+non	morgingjǫf	noise	False	noun		
+non	morgna	noise	False	verb		
+non	morna	paired	False	verb	murnaną	
+non	mornan	noise	False	noun		
+non	morð	noise	False	noun		
+non	morðvargr	noise	False	noun		
+non	muna	paired	False	verb	munaną	
+non	mund	noise	False	noun		
+non	mungát	noise	False	noun		
+non	munni	noise	False	noun		
+non	munr	paired	False	noun	muniz	
+non	munu	paired	False	verb	munaną	
+non	mura	noise	False	noun		
+non	mygla	noise	False	noun/verb		
+non	myglugr	noise	False	adj		
+non	myki	noise	False	noun		
+non	mylja	noise	False	verb		
+non	mylkja	noise	False	verb		
+non	mynd	noise	False	noun		
+non	myrkr	noise	False	adj		
+non	myrkviðr	noise	True	name		
+non	myrða	noise	False	verb		
+non	myrðir	noise	False	noun		
+non	mánadagr	noise	False	noun		
+non	mánaðr	paired	False	noun	mēnōþs	
+non	mánuðr	paired	False		mēnōþs	
+non	már	noise	False	noun		
+non	mátti	paired	False		maganą	
+non	máttigr	paired	False		mahtīgaz	
+non	máttugr	paired	False		mahtīgaz	
+non	mælum	noise	False	verb		
+non	mær	paired	False	noun	mawī	
+non	mærr	paired	False	adj	mērijaz	
+non	mærð	paired	False		mēriþō	
+non	mætr	noise	False	adj		
+non	míga	noise	False	verb		
+non	mímir	noise	True	name		
+non	mór	noise	False	noun		
+non	mót	noise	False	noun		
+non	mótsognir	noise	True	name		
+non	móðir	noise	False	noun		
+non	múgr	noise	False	noun		
+non	mýkja	noise	False	verb		
+non	mýrr	noise	False	noun		
+non	mœnir	noise	False	noun		
+non	mǫgr	paired	False	noun	maguz	
+non	mǫguligr	noise	False	adj		
+non	mǫl	noise	False	noun		
+non	mǫlr	noise	False	noun		
+non	mǫlum	noise	False	verb		
+non	mǫn	noise	True	name/noun		
+non	mǫpurr	noise	False	noun		
+non	mǫrr	noise	False	noun		
+non	mǫrðr	noise	False	noun		
+non	mǫskvi	noise	False	noun		
+non	mǫsurr	noise	False	noun		
+non	mǿrr	noise	True	name		
+non	mǿta	noise	False	verb		
+non	mǿti	noise	False	noun		
+non	mǿða	noise	False	verb		
+non	nadda	noise	False	verb		
+non	naddoddr	noise	True	name		
+non	naddr	noise	False	noun		
+non	nafarr	noise	False	noun		
+non	nafaðr	noise	False	adj		
+non	nafli	noise	False	noun		
+non	nafni	noise	False	noun		
+non	nagl	noise	False	noun		
+non	nata	noise	False	noun		
+non	naust	noise	False	noun		
+non	naut	noise	False	noun		
+non	nautr	noise	False	noun		
+non	nautreki	noise	False	noun		
+non	nauðga	noise	False	verb		
+non	nauðmaðr	noise	False	noun		
+non	nauðung	noise	False	noun		
+non	nauðungarmaðr	noise	False	noun		
+non	naðra	noise	False	noun		
+non	nef	noise	False	noun		
+non	nefi	noise	False	noun		
+non	nefna	paired	False	noun/verb	namnijaną	
+non	nei	noise	False	adv		
+non	nemna	paired	False		namnijaną	
+non	nenna	paired	False		nanþijaną	
+non	nepja	noise	False	noun		
+non	nes	noise	False	noun		
+non	nezta	noise	False	adj		
+non	neztr	noise	False	adj		
+non	neztu	noise	False	adj		
+non	neðan	noise	False	adv		
+non	neðri	noise	False	adj		
+non	niflgóðr	noise	False	adj		
+non	nipt	noise	False	noun		
+non	nið	paired	False	noun	nidwō	
+non	niði	noise	True	name		
+non	niðr	paired	False	adv/noun	niþjaz	
+non	njáll	noise	True	name		
+non	njǫrðr	noise	True	name		
+non	noregr	noise	False	noun		
+non	norn	noise	False	noun		
+non	norrœna	noise	False	noun/verb		
+non	norrǿnn	noise	False	adj		
+non	norðan	noise	False	adv		
+non	norðarri	noise	False	adj		
+non	norðmaðr	noise	False	noun		
+non	norðr	noise	False	adv/noun		
+non	norðreyjar	noise	True	name		
+non	norðri	noise	True	name		
+non	norðrǿnn	noise	False	adj		
+non	norðymbraland	noise	True	name		
+non	numinn	noise	False	adj		
+non	nygla	noise	False	noun		
+non	nykr	noise	False	noun		
+non	nyrztr	noise	False	adj		
+non	nyrztum	noise	False	adj		
+non	nyrðri	noise	False	adj		
+non	nábúi	noise	False	noun		
+non	náinn	noise	True	name		
+non	náli	noise	True	name		
+non	nár	paired	True	name/noun	nawiz	
+non	náttverðr	noise	False	noun		
+non	náð	noise	False	noun		
+non	næmleikr	noise	False	noun		
+non	nípingr	noise	True	name		
+non	nírǿðr	noise	False	adj		
+non	nítján	noise	False	num		
+non	níutigi	noise	False	num		
+non	níð	paired	False	noun	nīþą	
+non	níðhǫggr	noise	True	name		
+non	níðingr	noise	False	noun		
+non	níðstǫng	noise	False	noun		
+non	níðuðr	noise	True	name		
+non	nóri	noise	True	name		
+non	nót	noise	False	noun		
+non	nóti	noise	False	noun		
+non	nørztr	noise	False	adj		
+non	nýi	noise	True	name		
+non	nýjung	noise	False	noun		
+non	nýra	noise	False	noun		
+non	nýrri	noise	False	adj		
+non	nýráðr	noise	True	name		
+non	nýsa	paired	False		niuhsijaną	
+non	nýtr	noise	False	adj		
+non	nǫf	noise	False	noun		
+non	nǫkkurr	noise	False	pron		
+non	nǫkkuru	noise	False	adv		
+non	nǫkkut	noise	False	adv/pron		
+non	nǫkkvi	noise	False	adv/noun		
+non	nǫrvasund	noise	True	name		
+non	nǫs	noise	False	noun		
+non	oddi	noise	False	noun		
+non	oddr	noise	True	name/noun		
+non	oddrjóðr	noise	False	noun		
+non	ofan	noise	False	adv/prep		
+non	ofdrykkja	noise	False	noun		
+non	offr	noise	False	noun		
+non	offylli	paired	False		uberfullį̄	
+non	ofljóst	noise	False	adj		
+non	ofmargr	noise	False	adj		
+non	ofn	paired	False		uhnaz	
+non	ofsi	noise	False	noun		
+non	ogn	paired	False		uhnaz	
+non	okatʀ	noise	False	adj		
+non	okkarr	noise	False	det		
+non	omn	paired	False		uhnaz	
+non	opna	noise	False	noun/verb		
+non	optar	noise	False	adv		
+non	optarr	noise	False	adv		
+non	optast	noise	False	adv		
+non	optliga	noise	False	adv		
+non	optligr	noise	False	adj		
+non	orkneyjar	noise	True	name		
+non	orri	noise	False	noun		
+non	orrosta	noise	False	noun		
+non	orð	paired	False	noun	wurdą	
+non	orðstírr	noise	False	noun		
+non	ostr	noise	False	noun		
+non	otr	noise	False	noun		
+non	ovn	paired	False		uhnaz	
+non	padda	noise	False	noun		
+non	pati	noise	False	noun		
+non	piltr	noise	False	noun		
+non	piparr	noise	False	noun		
+non	plógr	noise	False	noun		
+non	plǿgja	noise	False	verb		
+non	prestkona	noise	False	noun		
+non	prestlingr	noise	False	noun		
+non	prestr	noise	False	noun		
+non	prestskapr	noise	False	noun		
+non	prúðleikr	noise	False	noun		
+non	pundari	noise	False	noun		
+non	purka	noise	False	noun		
+non	pyttr	noise	False	noun		
+non	pái	noise	False	noun		
+non	píka	noise	False	noun		
+non	pílagrímr	noise	False	adj		
+non	pína	noise	False	noun/verb		
+non	púta	noise	False	noun		
+non	rabba	noise	False	verb		
+non	raf	noise	False	noun		
+non	ragnarr	noise	True	name		
+non	ragnarǫk	noise	False	noun		
+non	ragnfríðr	noise	True	name		
+non	ragnhildr	noise	True	name		
+non	raka	noise	False	verb		
+non	rakki	noise	False	noun		
+non	rangr	noise	False	adj		
+non	rannveig	noise	True	name		
+non	rass	noise	False	noun		
+non	rassragr	noise	False	adj		
+non	rauf	noise	False	noun		
+non	raufnir	noise	False	noun		
+non	raumar	noise	False	noun		
+non	raup	noise	False	noun		
+non	rauða	noise	False	noun		
+non	rauðflekkóttr	noise	False	adj		
+non	rauðfreknóttr	noise	False	adj		
+non	refr	noise	False	noun		
+non	regin	paired	False	noun	raginą	
+non	reginkunnr	noise	False	adj		
+non	reginn	noise	True	name		
+non	regn	paired	False	noun	regną	
+non	regnbogi	noise	False	noun		
+non	reik	noise	False	noun		
+non	reim	noise	False	noun		
+non	reita	noise	False	verb		
+non	reitr	noise	False	noun		
+non	reið	noise	False	noun		
+non	reiða	paired	False	noun/verb	raidijaną	
+non	reiðgotaland	noise	True	name		
+non	reiði	noise	False	noun		
+non	reki	noise	False	noun		
+non	rekinn	noise	False	verb		
+non	rekja	paired	False	verb	wrakjaną	
+non	rekkr	noise	False	noun		
+non	rekum	noise	False	verb		
+non	remja	noise	False	verb		
+non	reyfi	noise	False	noun		
+non	reykjavík	noise	True	name		
+non	reykr	noise	False	noun		
+non	reyna	noise	False	verb		
+non	reynd	noise	False	noun		
+non	reynir	noise	False	noun		
+non	reyðarhvalr	noise	False	noun		
+non	reyðr	noise	False	noun		
+non	riddari	noise	False	noun		
+non	rifja	noise	False	verb		
+non	riga	noise	False	verb		
+non	rimi	noise	False	noun		
+non	risi	noise	False	noun		
+non	rist	noise	False	noun		
+non	rjóða	noise	False	verb		
+non	rjóðr	paired	False	adj/noun	reudaz	
+non	rjóðum	noise	False	verb		
+non	rjúfa	noise	False	verb		
+non	rjúka	noise	False	verb		
+non	rjúkum	noise	False	verb		
+non	rjúpa	noise	False	noun		
+non	rokkr	noise	False	noun		
+non	rosi	noise	False	noun		
+non	roskinleikr	noise	False	noun		
+non	rosti	noise	False	noun		
+non	rotinn	noise	False	adj		
+non	rugr	noise	False	noun		
+non	rumpr	noise	False	noun		
+non	rymja	noise	False	verb		
+non	rytr	noise	False	noun		
+non	ryðja	noise	False	verb		
+non	rák	noise	False	noun		
+non	rámr	noise	False	adj		
+non	rán	noise	False	noun		
+non	rár	noise	False	adj		
+non	rás	noise	False	noun		
+non	ráð	paired	False	noun	rēdaz	
+non	ráða	noise	False	verb		
+non	ráðsnjallr	noise	False	adj		
+non	ráðsviðr	noise	True	name		
+non	rækr	noise	False	adj		
+non	ræsir	noise	False	noun		
+non	ræðr	noise	False	verb		
+non	rétt	noise	False	adv		
+non	rétta	noise	False	verb		
+non	réttum	noise	False	verb		
+non	ríki	paired	False	noun	rīkiją	
+non	ríkleikr	noise	False	noun		
+non	ríkviðr	noise	True	name		
+non	rín	noise	True	name		
+non	rísta	noise	False	verb		
+non	ríta	noise	False	verb		
+non	rítum	noise	False	verb		
+non	ríða	noise	False	verb		
+non	róa	noise	False	verb		
+non	róg	noise	False	noun		
+non	rór	noise	False	adj		
+non	rós	noise	False	noun		
+non	rót	noise	False	noun		
+non	róðr	noise	False	noun		
+non	rúm	paired	True	noun	Rūmō	
+non	rúmaborg	paired	True		Rūmō	
+non	rúmr	paired	False		rūmaz	
+non	rún	paired	False	noun	rūnō	
+non	rúni	noise	True	name		
+non	rýja	noise	False	verb		
+non	rýnn	noise	False	adj		
+non	rǫgnvaldr	noise	True	name		
+non	rǫk	noise	False	noun		
+non	rǫkstóll	noise	False	noun		
+non	rǫnd	noise	False	noun		
+non	rǫng	noise	False	noun		
+non	rǫskleikr	noise	False	noun		
+non	rǫðull	noise	False	noun		
+non	rǿkja	noise	False	verb		
+non	safi	noise	False	noun		
+non	saga	noise	False	noun		
+non	saka	noise	False	verb		
+non	sakar	noise	False	prep		
+non	sakareyrir	noise	False	noun		
+non	sakaðr	noise	False	adj		
+non	sakeyrir	noise	False	noun		
+non	sakir	noise	False	prep		
+non	sakna	noise	False	verb		
+non	saknaðr	noise	False	noun		
+non	sakni	noise	False	noun		
+non	salr	noise	False	noun		
+non	saltari	noise	False	noun		
+non	saltr	noise	False	adj		
+non	sama	noise	False	verb		
+non	sami	noise	False	noun		
+non	samkynja	paired	False		samakunjaz	
+non	samligr	noise	False	adj		
+non	samræði	noise	False	noun		
+non	samstafa	noise	False	noun		
+non	samt	noise	False	adv		
+non	sandmelr	noise	False	noun		
+non	sandr	noise	False	noun		
+non	sanna	noise	False	noun/verb		
+non	sannan	noise	False	noun		
+non	sannheilagr	noise	False	adj		
+non	sannleikr	noise	False	noun		
+non	sannligr	noise	False	adj		
+non	sannr	noise	False	adj		
+non	saup	noise	False	noun		
+non	saurugr	noise	False	adj		
+non	sauðreki	noise	False	noun		
+non	sax	noise	False	noun		
+non	saxa	noise	False	verb		
+non	saxar	noise	False	noun		
+non	saxland	noise	True	name		
+non	sef	noise	False	noun		
+non	sefi	noise	False	noun		
+non	seggr	noise	False	noun		
+non	segi	noise	False	noun		
+non	segja	noise	False	verb		
+non	segjum	noise	False	verb		
+non	segl	noise	False	noun		
+non	seimr	noise	False	noun		
+non	seinka	noise	False	verb		
+non	seiðberandi	noise	False	noun		
+non	seiðkona	noise	False	noun		
+non	seiðmaðr	noise	False	noun		
+non	seiðr	noise	False	noun		
+non	sekr	noise	False	adj		
+non	sel	noise	False	noun		
+non	seli	noise	False	noun/verb		
+non	selja	paired	False	noun/verb	saljaną	
+non	seljandi	noise	False	noun		
+non	seljari	noise	False	noun		
+non	seljumannamessa	noise	False	noun		
+non	selr	noise	False	noun		
+non	sem	noise	False	conj		
+non	senda	paired	False	verb	sandijaną	
+non	senn	noise	False	adv		
+non	serka	noise	False	noun		
+non	serkr	noise	False	noun		
+non	serða	noise	False	verb		
+non	sess	noise	False	noun		
+non	setningr	noise	False	noun		
+non	setr	noise	False	noun		
+non	settr	noise	False	verb		
+non	sex	paired	False	num	sehs	
+non	sextigi	noise	False	num		
+non	sextán	noise	False	num		
+non	seyra	noise	False	verb		
+non	seðja	noise	False	verb		
+non	seðr	noise	False	adv		
+non	signa	noise	False	verb		
+non	signý	noise	True	name		
+non	sigr	paired	False	noun	segaz	
+non	sigra	noise	False	verb		
+non	sigríðr	noise	True	name		
+non	sigrún	noise	False	noun		
+non	sigtryggr	noise	True	name		
+non	sigurðr	noise	True	name		
+non	sikelö	noise	True	name		
+non	siklingr	noise	False	noun		
+non	silfr	paired	False	noun	silubrą	
+non	silki	noise	False	noun		
+non	simul	noise	False	noun		
+non	sin	noise	False	noun		
+non	sina	noise	False	noun		
+non	sindri	noise	True	name		
+non	sinfjǫtli	noise	True	name		
+non	sinkva	noise	False	verb		
+non	sinn	paired	False	noun	sīnaz	
+non	sissa	noise	False	verb		
+non	sitjum	noise	False	verb		
+non	siðlátr	noise	False	adj		
+non	sjaldan	noise	False	adv		
+non	sjaundi	noise	False	adj		
+non	sjaustirni	noise	False	noun		
+non	sjautigi	noise	False	num		
+non	sjautján	noise	False	num		
+non	sjaután	noise	False	num		
+non	sjax	paired	False		sehs	
+non	sjálfgi	noise	False	pron		
+non	sjám	noise	False	verb		
+non	sjóm	noise	False	verb		
+non	sjóða	noise	False	verb		
+non	sjúkdómr	noise	False	noun		
+non	sjúkleiki	noise	False	noun		
+non	sjúkleikr	noise	False	noun		
+non	sjúknaðr	noise	False	noun		
+non	sjúkr	paired	False	adj	seukaz	
+non	sjǫt	noise	False	noun		
+non	skaga	noise	False	verb		
+non	skagi	noise	False	noun		
+non	skak	noise	False	noun		
+non	skaka	noise	False	verb		
+non	skald	noise	False	noun		
+non	skalli	noise	False	noun		
+non	skaltu	noise	False	contraction		
+non	skammr	noise	False	adj		
+non	skamt	noise	False	adv		
+non	skapan	noise	False	noun		
+non	skapnaðr	noise	False	noun		
+non	skapt	noise	False	noun		
+non	skara	noise	False	verb		
+non	skarfr	noise	False	noun		
+non	skari	noise	False	noun		
+non	skarlak	noise	False	noun		
+non	skarpr	noise	False	adj		
+non	skarsl	noise	False	noun		
+non	skart	noise	False	noun		
+non	skarta	noise	False	verb		
+non	skartari	noise	False	noun		
+non	skata	noise	False	noun		
+non	skati	noise	False	noun		
+non	skattr	paired	False		skattaz	
+non	skaup	noise	False	noun		
+non	skauti	noise	False	noun		
+non	skaði	noise	True	name/noun		
+non	skegg	noise	False	noun		
+non	skeifr	noise	False	adj		
+non	skeina	noise	False	verb		
+non	skeið	noise	False	noun		
+non	skelfiskr	noise	False	noun		
+non	skella	noise	False	verb		
+non	skelmir	noise	False	noun		
+non	skemill	noise	False	noun		
+non	skemmr	noise	False	adv		
+non	skemmra	noise	False	adj		
+non	skemmrum	noise	False	adj		
+non	skemmsta	noise	False	adj		
+non	skemmstu	noise	False	adj		
+non	skemsta	noise	False	adj		
+non	skemstu	noise	False	adj/adv		
+non	skenkja	noise	False	verb		
+non	sker	noise	False	noun		
+non	skera	noise	False	verb		
+non	skessa	noise	False	noun		
+non	skeyti	noise	False	noun		
+non	skila	noise	False	verb		
+non	skilnaðr	noise	False	noun		
+non	skinn	noise	False	noun		
+non	skip	paired	False	noun	skipą	
+non	skipa	noise	False	verb		
+non	skipan	noise	False	noun		
+non	skipti	noise	False	noun		
+non	skirfir	noise	True	name		
+non	skjalfa	noise	False	verb		
+non	skjalgr	noise	False	adj		
+non	skjalla	noise	False	verb		
+non	skjálf	noise	False	noun		
+non	skjóta	noise	False	verb		
+non	skjótr	noise	False	adj		
+non	skjótum	noise	False	verb		
+non	skola	noise	False	verb		
+non	skolð	noise	False	noun		
+non	skor	noise	False	noun		
+non	skoða	noise	False	verb		
+non	skrapa	noise	False	verb		
+non	skrautleikr	noise	False	noun		
+non	skref	noise	False	noun		
+non	skrefa	noise	False	verb		
+non	skreyta	noise	False	verb		
+non	skrá	noise	False	noun/verb		
+non	skrækja	noise	False	verb		
+non	skrælingi	noise	False	noun		
+non	skræmast	noise	False	verb		
+non	skrúð	noise	False	noun		
+non	skrýða	noise	False	verb		
+non	skuld	noise	True	name/noun		
+non	skuldleikr	noise	False	noun		
+non	skulum	noise	False	verb		
+non	skunda	noise	False	verb		
+non	skurn	noise	False	noun		
+non	skygnleikr	noise	False	noun		
+non	skylda	noise	False	noun/verb		
+non	skyldr	noise	False	adj		
+non	skyldugleikr	noise	False	noun		
+non	skynda	noise	False	verb		
+non	skynja	noise	False	verb		
+non	skyrta	noise	False	noun		
+non	skáfiðr	noise	True	name		
+non	skák	noise	False	noun		
+non	skáktafl	noise	False	noun		
+non	skál	noise	False	noun		
+non	skáney	noise	True	name		
+non	skæri	noise	False	noun		
+non	skærleikr	noise	False	noun		
+non	skífa	noise	False	noun		
+non	skína	paired	False	verb	skīnaną	
+non	skíra	paired	False		skīrijaną	
+non	skírleikr	noise	False	noun		
+non	skírnir	noise	True	name		
+non	skírra	noise	False	adj		
+non	skírrum	noise	False	adj		
+non	skírsl	noise	False	noun		
+non	skíta	noise	False	verb		
+non	skíð	noise	False	noun		
+non	skógr	noise	False	noun		
+non	skúfr	noise	False	noun		
+non	skúmi	noise	False	noun		
+non	skúr	noise	False	noun		
+non	skúti	noise	False	noun		
+non	ský	noise	False	noun		
+non	skýrr	noise	False	adj		
+non	skœðleikr	noise	False	noun		
+non	skǫkum	noise	False	verb		
+non	skǫll	noise	False	noun		
+non	skǫmmu	noise	False	adj/adv		
+non	skǫpun	noise	False	noun		
+non	slag	paired	False		slagiz	
+non	slagr	paired	False	noun	slagiz	
+non	slakr	noise	False	adj		
+non	slefa	noise	False	noun		
+non	sleipnir	noise	True	name		
+non	sljóleikr	noise	False	noun		
+non	sljór	noise	False	adj		
+non	slyðra	noise	False	noun		
+non	slá	paired	False	verb	slahaną	
+non	sláttr	noise	False	noun		
+non	slíkr	paired	False		swalīkaz	
+non	slíta	noise	False	verb		
+non	slókr	noise	False	noun		
+non	slóð	noise	False	noun		
+non	sløngvandbaugi	noise	False	noun		
+non	slœgleikr	noise	False	noun		
+non	slœgð	noise	False	noun		
+non	slǿgr	noise	False	adj		
+non	smali	noise	False	noun		
+non	smeygja	noise	False	verb		
+non	smiðja	noise	False	noun		
+non	smiðr	noise	False	noun		
+non	smjúga	noise	False	verb		
+non	smjǫrugr	noise	False	adj		
+non	smokkr	noise	False	noun		
+non	smyrja	noise	False	verb		
+non	smyrsl	noise	False	noun		
+non	smá	noise	False	adj/verb		
+non	smám	noise	False	adj		
+non	smán	noise	False	noun		
+non	smár	noise	False	adj		
+non	smæsta	noise	False	adj		
+non	smæstu	noise	False	adj		
+non	smæstum	noise	False	adj		
+non	smíta	paired	False		smītaną	
+non	smíða	noise	False	verb		
+non	snarleikr	noise	False	noun		
+non	snarpleikr	noise	False	noun		
+non	snarr	noise	False	adj		
+non	snauðr	noise	False	adj		
+non	sneis	noise	False	noun		
+non	snekkja	noise	False	noun		
+non	snemma	noise	False	adv		
+non	snerra	noise	False	noun		
+non	sneyða	noise	False	verb		
+non	snigill	noise	False	noun		
+non	snikka	paired	False		snīþaną	
+non	snjallr	noise	False	adj		
+non	snjár	paired	False		snaiwaz	
+non	snjór	paired	False	noun	snaiwaz	
+non	snjóskriða	noise	False	noun		
+non	snjóva	noise	False	verb		
+non	snor	noise	False	noun		
+non	snorri	noise	True	name		
+non	snyðja	noise	False	verb		
+non	snákr	noise	False	noun		
+non	snælda	noise	False	noun		
+non	snær	paired	False	noun	snaiwaz	
+non	sníð	noise	False	noun		
+non	sníða	paired	False		snīþaną	
+non	snøggr	noise	False	adj		
+non	sofa	noise	False	verb		
+non	sofna	noise	False	verb		
+non	sog	noise	False	noun		
+non	sokkr	noise	False	noun		
+non	sollinn	noise	False	verb		
+non	sollr	noise	False	noun		
+non	soltinn	noise	False	verb		
+non	soppa	noise	False	noun		
+non	soð	noise	False	noun		
+non	spakr	noise	False	adj		
+non	sparabú	noise	True	name		
+non	spegill	noise	False	noun		
+non	speki	noise	False	noun		
+non	speni	noise	False	noun		
+non	spik	noise	False	noun		
+non	spjalk	noise	False	noun		
+non	spjót	noise	False	noun		
+non	sporðr	noise	False	noun		
+non	sprek	noise	False	noun		
+non	sprund	noise	False	noun		
+non	spyrja	noise	False	verb		
+non	spyrjum	noise	False	verb		
+non	spá	noise	False	noun/verb		
+non	spánn	noise	False	noun		
+non	spár	noise	False	adj		
+non	spázera	noise	False	verb		
+non	spætr	noise	False	noun		
+non	spíra	noise	False	noun		
+non	spýja	paired	False	noun/verb	spīwaną	
+non	spýta	noise	False	verb		
+non	spǫlr	noise	False	noun		
+non	spǫrr	noise	False	noun		
+non	staddr	noise	False	verb		
+non	stafangr	noise	True	name		
+non	stafkarl	noise	False	noun		
+non	stafn	noise	False	noun		
+non	stapi	noise	False	noun		
+non	stara	noise	False	verb		
+non	starfsamr	noise	False	adj		
+non	staup	noise	False	noun		
+non	staurr	noise	False	noun		
+non	staða	noise	False	noun		
+non	stedda	noise	False	noun		
+non	stefknǫrr	noise	False	noun		
+non	steik	noise	False	noun		
+non	steinarr	noise	True	name		
+non	steinn	paired	False	noun	stainaz	
+non	stengja	noise	False	verb		
+non	sterkleikr	noise	False	noun		
+non	sterkr	noise	False	adj		
+non	steytr	noise	False	noun		
+non	steði	noise	False	noun		
+non	steðja	noise	False	verb		
+non	steðjanef	noise	False	noun		
+non	steðjasteinn	noise	False	noun		
+non	stig	noise	False	noun		
+non	stigi	noise	False	noun		
+non	stillir	noise	False	noun		
+non	stjórr	paired	False		steuraz	
+non	stjǫlr	noise	False	noun		
+non	storkr	noise	False	noun		
+non	stormr	noise	False	noun		
+non	strangleikr	noise	False	noun		
+non	strangr	noise	False	adj		
+non	straumr	noise	False	noun		
+non	strengleikr	noise	False	noun		
+non	strengr	noise	False	noun		
+non	strita	noise	False	verb		
+non	strjúka	noise	False	verb		
+non	strjúpi	noise	False	noun		
+non	strákr	noise	False	noun		
+non	stræti	noise	False	noun		
+non	stríð	noise	False	noun		
+non	stríða	noise	False	noun/verb		
+non	stríðir	noise	False	noun		
+non	stríðleikr	noise	False	noun		
+non	stríðr	noise	False	adj		
+non	stríðsmaðr	noise	False	noun		
+non	strúpi	noise	False	noun		
+non	strúz	noise	False	noun		
+non	strǫnd	noise	False	noun		
+non	stubbr	noise	False	noun		
+non	stulka	noise	False	noun		
+non	stund	noise	False	noun		
+non	stundum	noise	False	adv		
+non	stuttr	noise	False	adj		
+non	styggleikr	noise	False	noun		
+non	styggr	noise	False	adj		
+non	stykki	noise	False	noun		
+non	stynja	noise	False	verb		
+non	styrkleikr	noise	False	noun		
+non	styrkr	noise	False	noun		
+non	styðja	noise	False	verb		
+non	stæinn	paired	False	noun	stainaz	
+non	stétt	noise	False	noun		
+non	stétta	noise	False	verb		
+non	stígr	noise	True	name/noun		
+non	stórleikr	noise	False	noun		
+non	stórr	noise	False	adj		
+non	stúfr	noise	False	noun		
+non	stýra	paired	False		stiurijaną	
+non	stýri	noise	False	noun		
+non	stœrra	noise	False	adj		
+non	stœrsta	noise	False	adj		
+non	stœrstra	noise	False	adj		
+non	stœrstu	noise	False	adj		
+non	stœrstum	noise	False	adj		
+non	stǫng	noise	False	noun		
+non	stǫpull	noise	False	noun		
+non	stǫrr	noise	False	noun		
+non	stǫð	noise	False	noun		
+non	stǫðugleikr	noise	False	noun		
+non	stǫðugr	noise	False	adj		
+non	stǫðva	noise	False	verb		
+non	stǿra	noise	False	verb		
+non	sultr	noise	False	noun		
+non	sumar	noise	False	noun		
+non	sumarliði	noise	True	name		
+non	sumr	paired	False	pron	sumaz	
+non	sumra	noise	False	verb		
+non	sunnan	noise	False	adv		
+non	sunnudagr	noise	False	noun		
+non	suðr	noise	False	adv/noun		
+non	suðreyjar	noise	True	name		
+non	suðri	noise	True	name		
+non	suðrǿnn	noise	False	adj		
+non	svala	noise	False	noun/verb		
+non	svalr	noise	False	adj		
+non	svangr	noise	False	adj		
+non	svanni	noise	False	noun		
+non	svanr	noise	False	noun		
+non	svar	noise	False	noun		
+non	svarmr	noise	False	noun		
+non	svartalfaheim	noise	True	name		
+non	svartalfar	noise	True	name		
+non	svartflekkóttr	noise	False	adj		
+non	svefja	noise	False	verb		
+non	svefn	noise	False	noun		
+non	sveigja	noise	False	verb		
+non	sveindómr	noise	False	noun		
+non	sveinn	noise	True	name/noun		
+non	sveipa	noise	False	verb		
+non	sveipr	noise	False	noun		
+non	sveiti	noise	False	noun		
+non	svelga	noise	False	verb		
+non	svella	noise	False	verb		
+non	svelta	paired	False	verb	sweltaną	
+non	svenska	noise	False	adj		
+non	svenskr	noise	False	adj		
+non	svenskum	noise	False	adj		
+non	sverrir	noise	True	name		
+non	sverð	noise	False	noun		
+non	sverðberandi	noise	False	noun		
+non	sveðja	noise	False	verb		
+non	svikall	noise	False	adj		
+non	svili	noise	False	noun		
+non	svima	noise	False	verb		
+non	svimma	noise	False	verb		
+non	svimra	noise	False	verb		
+non	svinkandi	noise	False	noun		
+non	svinna	noise	False	noun		
+non	sviðna	noise	False	verb		
+non	sváfaland	noise	True	name		
+non	svárr	paired	False		swēraz	
+non	svíar	noise	False	noun		
+non	svíkja	noise	False	verb		
+non	svíri	noise	False	noun		
+non	svíurr	noise	True	name		
+non	svíða	noise	False	verb		
+non	svíþjóð	noise	True	name		
+non	svǫlnir	noise	True	name		
+non	svǫrðr	noise	False	noun		
+non	syfja	noise	False	verb		
+non	sygnir	noise	False	noun		
+non	sykna	noise	False	adj/noun		
+non	sylfr	paired	False		silubrą	
+non	sylgja	noise	False	noun		
+non	syll	noise	False	noun		
+non	symja	noise	False	verb		
+non	syn	paired	False		sunjō	
+non	synd	noise	False	noun		
+non	synda	noise	False	verb		
+non	syngi	noise	False	verb		
+non	syngim	noise	False	verb		
+non	syngir	noise	False	verb		
+non	syngja	paired	False	verb	singwaną	
+non	syngva	paired	False	verb	singwaną	
+non	synstr	noise	False	adj		
+non	systir	paired	False	noun	swestēr	
+non	systkin	noise	False	noun		
+non	syðri	noise	False	adj		
+non	sála	noise	False	noun		
+non	sámr	noise	False	adj		
+non	sár	paired	False	noun	sairą	
+non	sárleikr	noise	False	noun		
+non	sárr	noise	False	adj		
+non	sáta	noise	False	noun		
+non	sækonungr	noise	False	noun		
+non	sæng	noise	False	noun		
+non	sæta	noise	False	noun/verb		
+non	sæti	noise	False	noun		
+non	sénn	noise	False	verb		
+non	séttungr	noise	False	noun		
+non	síl	noise	False	noun		
+non	síma	noise	False	noun		
+non	sínn	paired	False	det	sīnaz	
+non	sízt	noise	False	adv		
+non	síð	paired	False	adv	sīþuz	
+non	síða	noise	False	noun/verb		
+non	síðan	noise	False	adv/conj/prep		
+non	síðr	paired	False	adj	sīþuz	
+non	sókn	paired	False		sōkniz	
+non	sóknbára	noise	False	noun		
+non	sót	noise	False	noun		
+non	sótt	paired	False	noun	suhtiz	
+non	sótta	noise	False	verb		
+non	sóttum	noise	False	verb		
+non	søkkva	noise	False	verb		
+non	súga	noise	False	verb		
+non	súgr	noise	False	noun		
+non	súgum	noise	False	verb		
+non	súpa	noise	False	verb		
+non	súrleikr	noise	False	noun		
+non	súrr	noise	False	adj		
+non	súsat	noise	True	name		
+non	sýja	paired	False	verb	siwjaną	
+non	sýna	noise	False	verb		
+non	sýning	noise	False	noun		
+non	sýr	noise	False	noun		
+non	sýsl	noise	False	adj		
+non	sýsla	noise	False	verb		
+non	sœgr	paired	False		swōgiz	
+non	sœmd	noise	False	noun		
+non	sœmra	noise	False	adj		
+non	sœmrum	noise	False	adj		
+non	sœtleikr	noise	False	noun		
+non	sǫg	noise	False	noun		
+non	sǫgn	noise	False	noun		
+non	sǫk	noise	False	noun		
+non	sǫknuðr	noise	False	noun		
+non	sǫl	noise	False	noun		
+non	sǫrli	noise	True	name		
+non	sǫðla	noise	False	verb		
+non	sǫðull	noise	False	noun		
+non	sǿkja	paired	False	verb	sōkijaną	
+non	sǿkjum	noise	False	verb		
+non	sǿmr	noise	False	adj		
+non	sǿtr	noise	False	adj		
+non	tafl	noise	False	noun		
+non	tafla	noise	False	noun		
+non	tafn	noise	False	noun		
+non	tak	noise	False	noun		
+non	tal	noise	False	noun		
+non	tala	noise	False	noun/verb		
+non	tamr	noise	False	adj		
+non	tangi	noise	False	noun		
+non	tapa	noise	False	verb		
+non	tapan	noise	False	noun		
+non	taparøx	noise	False	noun		
+non	tara	noise	False	noun		
+non	tarfr	noise	False	noun		
+non	targa	noise	False	noun		
+non	taska	noise	False	noun		
+non	taufr	noise	False	noun		
+non	taufra	noise	False	verb		
+non	taufrar	noise	False	noun		
+non	taug	noise	False	noun		
+non	taumalag	noise	False	noun		
+non	taumr	noise	False	noun		
+non	tauta	noise	False	verb		
+non	taðkr	noise	True	name		
+non	tefja	noise	False	verb		
+non	tefla	noise	False	verb		
+non	teigr	noise	False	noun		
+non	teina	paired	False	noun	tainijǭ	
+non	teiti	noise	False	noun		
+non	teitr	noise	False	adj		
+non	telgja	noise	False	verb		
+non	telja	noise	False	verb		
+non	teljum	noise	False	verb		
+non	teljumsk	noise	False	verb		
+non	tempra	noise	False	verb		
+non	tempran	noise	False	noun		
+non	teyging	noise	False	noun		
+non	teygja	noise	False	verb		
+non	teyma	noise	False	verb		
+non	teðja	noise	False	verb		
+non	tiginleikr	noise	False	noun		
+non	tiginn	noise	False	adj		
+non	tign	noise	False	noun		
+non	tigna	noise	False	verb		
+non	tigr	noise	False	noun		
+non	til	noise	False	prep		
+non	tilfelli	noise	False	noun		
+non	timbr	noise	False	noun		
+non	timbra	noise	False	verb		
+non	tin	noise	False	noun		
+non	titra	noise	False	verb		
+non	tjalda	noise	False	verb		
+non	tjaldr	noise	False	noun		
+non	tjara	noise	False	noun		
+non	tjarga	noise	False	verb		
+non	tjá	paired	False		tawjaną	
+non	tjóa	paired	False		tawjaną	
+non	tjúga	noise	False	noun		
+non	tjúgari	noise	False	noun		
+non	tjǫrn	noise	False	noun		
+non	tog	noise	False	noun		
+non	toga	noise	False	verb		
+non	togan	noise	False	noun		
+non	toginn	noise	False	adj		
+non	togna	noise	False	verb		
+non	tolfvetr	paired	False	adj	twalifwintruz	
+non	torfyndr	noise	False	adj		
+non	torg	noise	False	noun		
+non	torrek	noise	False	noun		
+non	torveldr	noise	False	adj		
+non	traf	noise	False	noun		
+non	tramr	noise	False	noun		
+non	trana	noise	False	noun		
+non	trautt	noise	False	adv		
+non	trauð	noise	False	noun		
+non	trauðla	noise	False	adv		
+non	trauðliga	noise	False	adv		
+non	trauðr	noise	False	adj		
+non	traðka	noise	False	verb		
+non	trefill	noise	False	noun		
+non	trefja	noise	False	verb		
+non	treyja	noise	False	noun		
+non	treðja	noise	False	verb		
+non	tribuðiz	noise	True	name		
+non	tripiðen	noise	True	name		
+non	trjóna	noise	False	noun		
+non	trog	noise	False	noun		
+non	trolldómr	noise	False	noun		
+non	trumba	noise	False	noun/verb		
+non	trumbari	noise	False	noun		
+non	tryggja	noise	False	verb		
+non	tryggleikr	noise	False	noun		
+non	tryggvi	noise	True	name		
+non	trygill	noise	False	noun		
+non	trékǫttr	noise	False	noun		
+non	tréníð	noise	False	noun		
+non	tróð	noise	False	noun		
+non	trú	noise	False	noun		
+non	trúari	noise	False	noun		
+non	trúaðr	noise	False	verb		
+non	trúleikr	noise	False	noun		
+non	trúligleikr	noise	False	noun		
+non	trúligr	noise	False	adj		
+non	trúnaðareiðr	noise	False	noun		
+non	trúnaðarkona	noise	False	noun		
+non	trúnaðarmaðr	noise	False	noun		
+non	trúnaðr	noise	False	noun		
+non	trúr	noise	False	adj		
+non	trýni	noise	False	noun		
+non	trǫf	noise	False	noun		
+non	trǫll	noise	False	noun		
+non	tunglskin	noise	False	noun		
+non	tuttugasti	noise	False	adj		
+non	tuttugti	noise	False	adj		
+non	tuttugu	noise	False	num		
+non	tuttugundi	noise	False	adj		
+non	tveggi	noise	True	name		
+non	tveir	paired	False	num	twai	
+non	tvennr	paired	False		twīhnaz	
+non	tvinnr	paired	False		twīhnaz	
+non	tvisvar	noise	False	adv		
+non	tví	noise	False	intj		
+non	tvíbreiðr	noise	False	adj		
+non	tvífalda	noise	False	verb		
+non	tvífaldr	noise	False	adj		
+non	tvítján	noise	False	num		
+non	tvítjándi	noise	False	adj		
+non	tyggja	noise	False	verb		
+non	tyggva	noise	False	verb		
+non	tygi	noise	False	noun		
+non	tygill	noise	False	noun		
+non	tysvar	noise	False	adv		
+non	tæja	paired	False		tahjaną	
+non	tífurr	paired	False		tibrą,tībrą	
+non	tími	noise	False	noun		
+non	tína	noise	False	verb		
+non	tírr	noise	False	noun		
+non	títt	noise	False	adv		
+non	tíu	paired	False	num	tehun	
+non	tíund	noise	False	noun		
+non	tíunda	noise	False	verb		
+non	tívurr	paired	False		tibrą,tībrą	
+non	tíð	noise	False	noun		
+non	tíða	noise	False	adj/verb		
+non	tíðindi	noise	False	noun		
+non	tíðleikr	noise	False	noun		
+non	tíðr	noise	False	adj		
+non	tól	noise	False	noun		
+non	tóm	noise	False	noun		
+non	tómr	noise	False	adj		
+non	tún	noise	False	noun		
+non	týja	paired	False	verb	tawjaną	
+non	týr	noise	True	name/noun		
+non	týsdagr	noise	False	noun		
+non	tœja	paired	False		tawjaną	
+non	tœkr	noise	False	adj		
+non	tœma	noise	False	verb		
+non	tǫkum	noise	False	verb		
+non	tǫng	noise	False	noun		
+non	tǫpun	noise	False	noun		
+non	tǫtrugr	noise	False	adj		
+non	tǫturr	noise	False	noun		
+non	tǿja	paired	False		tawjaną	
+non	uggi	noise	False	noun		
+non	uggligr	noise	False	adj		
+non	uggr	noise	False	adj/noun		
+non	uladztir	noise	False	noun		
+non	ulfarr	noise	True	name		
+non	ulfheðinn	noise	False	noun		
+non	umboð	noise	False	noun		
+non	umboðsmaðr	noise	False	noun		
+non	umhverfis	noise	False	adv/prep		
+non	undan	noise	False	adv/prep		
+non	undarligr	noise	False	adj		
+non	undr	noise	False	noun		
+non	undra	noise	False	verb		
+non	ungr	paired	False	adj	jungaz	
+non	ungra	noise	False	adj		
+non	ungu	noise	False	adj		
+non	ungum	noise	False	adj		
+non	unna	noise	False	verb		
+non	unnr	noise	False	noun		
+non	upphaf	noise	False	noun		
+non	upphafligr	noise	False	adj		
+non	uppsalir	noise	True	name		
+non	ups	paired	False		ubiswō	
+non	urt	paired	False		urtiz	
+non	urðr	noise	True	name/noun		
+non	vagga	noise	False	noun		
+non	vagl	noise	False	noun		
+non	vaka	noise	False	noun/verb		
+non	vakinn	paired	False		wakaną	
+non	vakna	paired	False		waknaną	
+non	vakr	noise	False	adj		
+non	vald	paired	False		waldą	
+non	valdr	noise	False	adj/noun		
+non	valfǫðr	noise	True	name		
+non	valhǫll	noise	True	name		
+non	valir	noise	False	noun		
+non	valkjósandi	noise	False	noun		
+non	valkyrja	noise	False	noun		
+non	valr	noise	False	noun		
+non	valskr	noise	False	adj		
+non	valterborg	noise	True	name		
+non	valtr	noise	False	adj		
+non	vana	paired	False		wanāną	
+non	vanbúinn	noise	False	adj		
+non	vandahús	noise	False	noun		
+non	vangi	noise	False	noun		
+non	vani	noise	False	noun		
+non	vanir	noise	True	name		
+non	vanlandi	noise	True	name		
+non	vanmegin	noise	False	noun		
+non	vanr	paired	False	adj/noun	wanaz	
+non	vansénn	noise	False	adj		
+non	vanta	noise	False	verb		
+non	vantempran	noise	False	noun		
+non	vanyfli	noise	False	noun		
+non	vari	noise	False	noun		
+non	varligr	noise	False	adj		
+non	varmr	noise	False	adj		
+non	varp	noise	False	noun		
+non	varpa	noise	False	noun/verb		
+non	varta	noise	False	noun		
+non	varða	noise	False	noun		
+non	vasi	noise	False	noun		
+non	vaska	noise	False	verb		
+non	vaskleikr	noise	False	noun		
+non	vað	paired	False		wadją	
+non	vaða	noise	False	verb		
+non	vaðill	noise	False	noun		
+non	vaðr	noise	False	noun		
+non	vefa	noise	False	verb		
+non	vefja	noise	False	verb		
+non	vefr	noise	False	noun		
+non	vefsn	noise	True	name		
+non	vegar	noise	False	noun		
+non	vegfarandi	noise	False	noun		
+non	vegferill	noise	False	noun		
+non	veggr	noise	True	name/noun		
+non	vegligr	noise	False	adj		
+non	vegvísir	noise	False	noun		
+non	veifa	paired	False	verb	waibijaną	
+non	veikja	noise	False	verb		
+non	veikleikr	noise	False	noun		
+non	veikr	noise	False	adj		
+non	veill	noise	False	adj		
+non	veipr	noise	False	noun		
+non	veisa	noise	False	noun		
+non	velja	paired	False	verb	waljaną	
+non	vell	noise	False	noun		
+non	vella	noise	False	noun/verb		
+non	velta	paired	False	verb	waltijaną	
+non	velting	noise	False	noun		
+non	venja	noise	False	noun/verb		
+non	venzl	noise	False	noun		
+non	veptr	noise	False	noun		
+non	ver	noise	False	noun		
+non	vera	paired	False	verb	wesaną	
+non	verja	paired	False	noun/verb	wazjaną	
+non	verk	noise	False	noun		
+non	verkr	noise	False	noun		
+non	verna	noise	False	verb		
+non	verpill	noise	False	noun		
+non	verr	paired	False	noun	wirsiz	
+non	verð	paired	False		werþaz,werþą	
+non	verða	paired	False	verb	werþōną	
+non	verðandi	noise	True	name		
+non	verðaurar	noise	False	noun		
+non	verðleikr	noise	False	noun		
+non	verðr	paired	False	adj/noun	werþaz,werþą	
+non	verðum	noise	False	verb		
+non	verǫld	noise	False	noun		
+non	vesa	paired	False		wesaną	
+non	vesall	noise	False	adj		
+non	vesl	noise	False	noun		
+non	vestan	noise	False	adv		
+non	vestastr	noise	False	adj		
+non	vestmannaeyjar	noise	True	name		
+non	vestr	noise	False	adv		
+non	vestri	noise	True	adj/name		
+non	vestrǿnn	noise	False	adj		
+non	vetr	noise	False	noun		
+non	veð	paired	False		wadją	
+non	veðreygr	noise	False	adj		
+non	vigg	noise	False	noun		
+non	vika	paired	False	noun	wikǭ	
+non	vild	noise	False	noun		
+non	vilhjalmr	noise	True	name		
+non	vili	paired	False	noun	wiljô	
+non	viljugr	noise	False	adj		
+non	vin	noise	False	noun		
+non	vina	noise	False	noun		
+non	vinda	noise	False	noun/verb		
+non	vindalfr	noise	True	name		
+non	vindauga	noise	False	noun		
+non	vingull	noise	False	noun		
+non	vinland	noise	True	name		
+non	vinskapr	noise	False	noun		
+non	vintr	noise	False	noun		
+non	virfir	noise	True	name		
+non	virkr	noise	False	adj		
+non	virkuliga	noise	False	adv		
+non	virtr	noise	False	noun		
+non	virðar	noise	False	noun		
+non	visinn	noise	False	adj		
+non	visna	noise	False	adj/verb		
+non	vissa	noise	False	noun		
+non	viti	noise	False	noun		
+non	vitleysa	noise	False	noun		
+non	vitni	noise	False	noun		
+non	vitnir	noise	False	noun		
+non	vitr	noise	True	adj/name		
+non	vitra	noise	False	noun/verb		
+non	vitran	noise	False	noun		
+non	vitringr	noise	False	noun		
+non	vitrleikr	noise	False	noun		
+non	vitrleiksmaðr	noise	False	noun		
+non	vitrum	noise	False	verb		
+non	vitt	noise	False	noun		
+non	vitum	noise	False	verb		
+non	vituð	noise	False	verb		
+non	vizkr	noise	False	adj		
+non	viða	noise	False	noun/verb		
+non	viðan	noise	False	noun		
+non	viðbjǫrn	noise	True	name		
+non	vrangr	noise	False	adj		
+non	vreiðr	noise	False	adj		
+non	vríða	noise	False	verb		
+non	vána	noise	False	verb		
+non	vándr	noise	False	adj		
+non	vápna	noise	False	verb		
+non	vápnatak	noise	False	noun		
+non	vár	paired	True	name/noun	wēraz	
+non	vátr	noise	False	adj		
+non	váttr	noise	False	noun		
+non	váð	noise	False	noun		
+non	váði	noise	False	noun		
+non	vængr	noise	False	noun		
+non	vænleikr	noise	False	noun		
+non	vænn	noise	False	adj		
+non	vænna	noise	False	adj		
+non	vænsta	noise	False	adj		
+non	vænstu	noise	False	adj		
+non	vænstum	noise	False	adj		
+non	vænum	noise	False	verb		
+non	væringr	noise	False	noun		
+non	værleikr	noise	False	noun		
+non	værr	paired	False		wēraz	
+non	vættki	noise	False	pron		
+non	væzka	noise	False	noun		
+non	végarðr	noise	True	name		
+non	vél	noise	False	noun		
+non	vér	noise	False	pron		
+non	véurr	noise	True	name		
+non	véþormr	noise	True	name		
+non	víf	noise	False	noun		
+non	vígi	noise	False	noun		
+non	vígr	noise	False	adj		
+non	vík	noise	False	noun		
+non	víkingr	noise	False	noun		
+non	víli	noise	True	name		
+non	vísburr	noise	True	name		
+non	vísi	noise	False	noun		
+non	vísir	noise	False	noun		
+non	vísleikr	noise	False	noun		
+non	víss	noise	False	adj		
+non	víti	noise	False	noun		
+non	vítt	noise	False	adv		
+non	víða	noise	False	adv/verb		
+non	víðarr	noise	True	name		
+non	víðir	noise	False	noun		
+non	víðka	noise	False	verb		
+non	víðleikr	noise	False	noun		
+non	víðlendr	noise	False	adj		
+non	víðr	noise	False	adj		
+non	vīanda	noise	False	noun		
+non	vǫg	noise	False	noun		
+non	vǫgn	noise	False	noun		
+non	vǫk	noise	False	noun		
+non	vǫkna	noise	False	verb		
+non	vǫkr	noise	False	adj		
+non	vǫkva	noise	False	noun/verb		
+non	vǫkvi	noise	False	noun		
+non	vǫkóttr	noise	False	adj		
+non	vǫldugleikr	noise	False	noun		
+non	vǫldum	noise	False	verb		
+non	vǫllr	noise	False	noun		
+non	vǫlr	paired	False	noun	waluz	
+non	vǫlundr	noise	True	name		
+non	vǫluspá	noise	True	name		
+non	vǫlva	noise	False	noun		
+non	vǫmb	paired	False	noun	wambō	
+non	vǫr	noise	False	noun		
+non	vǫrn	noise	False	noun		
+non	vǫrðr	noise	False	noun		
+non	vǫttr	noise	False	noun		
+non	vǫxtr	paired	False	noun	wahstuz	
+non	vǫxum	noise	False	verb		
+non	vǫðvi	noise	False	noun		
+non	wīʀ	noise	False	pron		
+non	ydda	noise	False	verb		
+non	yfir	noise	False	prep		
+non	yfirdróttning	noise	False	noun		
+non	yfirengill	noise	False	noun		
+non	yfirgefa	noise	False	verb		
+non	yfirkoma	noise	False	verb		
+non	yfirsjón	noise	False	noun		
+non	yfirvinna	noise	False	verb		
+non	yggdrasill	noise	True	name		
+non	yggr	noise	True	name		
+non	ykkarr	noise	False	det		
+non	ylfa	noise	False	noun		
+non	ylfskr	noise	False	adj		
+non	ylgr	noise	False	noun		
+non	ylr	noise	False	noun		
+non	ymir	noise	True	name		
+non	ymni	noise	False	noun		
+non	yndi	noise	False	noun		
+non	yngra	noise	False	adj		
+non	yngri	noise	False	adj		
+non	yngrum	noise	False	adj		
+non	yngstum	noise	False	adj		
+non	yngvarr	noise	True	name		
+non	yngvi	noise	True	name		
+non	yngvildr	noise	True	name		
+non	yppa	noise	False	verb		
+non	yrja	noise	False	noun		
+non	yrki	noise	False	noun		
+non	yrkja	paired	False	verb	wurkijaną	
+non	yrði	paired	False		gawurdiją	
+non	yxna	noise	False	adj		
+non	ábreiða	noise	False	noun		
+non	áeggjan	noise	False	noun		
+non	ágætr	noise	False	adj		
+non	ákafleikr	noise	False	noun		
+non	ákall	noise	False	noun		
+non	áki	noise	True	name		
+non	ákr	paired	False		akraz	
+non	áland	noise	True	name		
+non	áleikr	noise	False	noun		
+non	álfheimr	noise	True	name		
+non	áll	noise	False	noun		
+non	álǫf	noise	True	name		
+non	ámr	noise	False	adj		
+non	ámáttigr	noise	False	adj		
+non	ánarr	noise	True	name		
+non	ánn	noise	True	name		
+non	árla	paired	False		airi	
+non	árna	paired	False		airinōną	
+non	árrisull	noise	False	adj		
+non	ártal	noise	False	noun		
+non	ása	noise	True	name		
+non	ásbjǫrn	noise	True	name		
+non	ásgarðr	noise	True	name		
+non	ásgeirr	noise	True	name		
+non	áshildr	noise	True	name		
+non	ásjón	noise	False	noun		
+non	áskell	noise	True	name		
+non	áslaug	noise	True	name		
+non	ást	paired	False	noun	anstiz	
+non	ástig	noise	False	noun		
+non	ástríðr	noise	True	name		
+non	ásynja	noise	False	noun		
+non	áta	noise	False	noun		
+non	átján	noise	False	num		
+non	átt	paired	False	noun	aihtiz	
+non	átta	paired	False	num	ahtōu	
+non	áttandi	paired	False		ahtudô	
+non	áttatigi	noise	False	num		
+non	áttatigir	noise	False	num		
+non	áttatíu	noise	False	num		
+non	átti	paired	False	adj	ahtudô	
+non	áttrǿðr	noise	False	adj		
+non	áttundi	paired	False		ahtudô	
+non	ávarðr	noise	False	adj		
+non	ávíta	noise	False	verb		
+non	ávǫxtr	noise	False	noun		
+non	áðr	paired	False	adv	airi	
+non	æfr	paired	False		abraz	
+non	ægir	noise	True	name/noun		
+non	æja	noise	False	verb		
+non	æla	noise	False	verb		
+non	æra	noise	False	noun/verb		
+non	ætni	noise	False	noun		
+non	ætr	noise	False	adj		
+non	ætt	paired	False	noun	aihtiz	
+non	ættaðr	noise	False	adj		
+non	ætterni	noise	False	noun		
+non	ætternisstapi	noise	False	noun		
+non	ættingi	noise	False	noun		
+non	æva	noise	False	adv		
+non	ævagi	noise	False	adv		
+non	ævi	noise	False	noun		
+non	ævikviða	noise	False	noun		
+non	æðr	noise	False	noun		
+non	ígull	noise	False	noun		
+non	íkorni	noise	False	noun		
+non	ílla	noise	False	adv		
+non	íllr	noise	False	adj		
+non	ímun	noise	False	noun		
+non	írar	noise	False	noun		
+non	írland	noise	True	name		
+non	írska	noise	False	noun		
+non	írskr	noise	False	adj		
+non	ísarnleikr	noise	False	noun		
+non	ísland	noise	True	name		
+non	íss	noise	False	noun		
+non	ístr	noise	False	noun		
+non	ívarr	noise	True	name		
+non	íviðja	noise	False	noun		
+non	òos	noise	False	noun		
+non	óbyrja	noise	False	noun		
+non	óframliga	noise	False	adv		
+non	ófǫr	noise	False	noun		
+non	óga	noise	False	verb		
+non	ógn	noise	False	noun		
+non	ógnarligr	noise	False	adj		
+non	ógurleikr	noise	False	noun		
+non	ógurligr	noise	False	adj		
+non	óhreinn	paired	False		unhrainiz	
+non	óinn	noise	True	name		
+non	ókyrra	noise	False	adj		
+non	ókyrrum	noise	False	adj		
+non	óleifr	noise	True	name		
+non	ólifnaðr	noise	False	noun		
+non	óláfr	noise	True	name		
+non	ómaka	noise	False	verb		
+non	óri	noise	True	name		
+non	ósk	noise	False	noun		
+non	ósló	noise	True	name		
+non	ósmynni	noise	False	noun		
+non	óss	noise	False	noun		
+non	óttarr	noise	True	name		
+non	ótti	noise	False	noun		
+non	óvinr	noise	False	noun		
+non	óðal	noise	False	noun		
+non	óðfúss	noise	False	adj		
+non	óðinn	noise	True	name		
+non	óðinsdagr	noise	False	noun		
+non	óðinsvé	noise	True	name		
+non	örr	noise	False	adj		
+non	ørbjarga	noise	False	adj		
+non	ørkn	noise	False	noun		
+non	ørlǫg	noise	False	noun		
+non	øruggleikr	noise	False	noun		
+non	úalinn	noise	False	adj		
+non	úbeinn	noise	False	adj		
+non	úbrigðr	noise	False	adj		
+non	úfriðarlaust	noise	False	adv		
+non	úfriðarmaðr	noise	False	noun		
+non	úfriðliga	noise	False	adv		
+non	úfriðligr	noise	False	adj		
+non	úfriðr	noise	False	noun		
+non	úfrjór	noise	False	adj		
+non	úfrær	noise	False	adj		
+non	úfríðleikr	noise	False	noun		
+non	úfríðr	noise	False	adj		
+non	úheilagr	noise	False	adj		
+non	úkyrr	noise	False	adj		
+non	úkyrra	noise	False	adj		
+non	úkyrrum	noise	False	adj		
+non	úlíkr	noise	False	adj		
+non	úmagaeyrir	noise	False	noun		
+non	úmagi	noise	False	noun		
+non	úrr	noise	False	noun		
+non	útan	paired	False	adv/conj/prep	ūtanē	
+non	útanlands	noise	False	adv		
+non	úti	paired	False		ūtai	
+non	útlenzkr	noise	False	adj		
+non	útmokstr	noise	False	noun		
+non	útnorðr	noise	False	noun		
+non	úviss	paired	False		unwissaz	
+non	úvíss	paired	False	adj	unwissaz	
+non	ýja	noise	False	verb		
+non	ýmisleikr	noise	False	noun		
+non	ýsa	noise	False	noun		
+non	ýskja	noise	False	verb		
+non	ýtar	noise	False	noun		
+non	ýtri	noise	False	adj		
+non	ýztr	noise	False	adj		
+non	þak	noise	False	noun		
+non	þakka	noise	False	verb		
+non	þar	paired	False	adv	þar	
+non	þarfagangr	noise	False	noun		
+non	þarfna	noise	False	verb		
+non	þarfnan	noise	False	noun		
+non	þarfr	paired	False	adj	þarbaz	
+non	þari	noise	False	noun		
+non	þarmr	noise	False	noun		
+non	þarna	noise	False	adv		
+non	þars	noise	False	adv		
+non	þau	noise	False	pron		
+non	þaðan	noise	False	adv		
+non	þefja	noise	False	verb		
+non	þegar	noise	False	conj		
+non	þegjum	noise	False	verb		
+non	þegn	noise	False	noun		
+non	þegngildi	noise	False	noun		
+non	þeisti	noise	False	noun		
+non	þekja	noise	False	verb		
+non	þekkjask	noise	False	verb		
+non	þekkr	noise	True	adj/name		
+non	þella	noise	False	noun		
+non	þengill	noise	False	noun		
+non	þenja	paired	False	verb	þanjaną	
+non	þerna	noise	False	noun		
+non	þerra	noise	False	noun/verb		
+non	þerrir	noise	False	noun		
+non	þerrum	noise	False	verb		
+non	þeygi	noise	False	adv		
+non	þeyr	noise	False	noun		
+non	þiggja	noise	False	verb		
+non	þiggjum	noise	False	verb		
+non	þilja	noise	False	noun/verb		
+non	þind	noise	False	noun		
+non	þing	noise	False	noun		
+non	þingbítr	noise	False	noun		
+non	þinull	noise	False	noun		
+non	þinurr	noise	False	noun		
+non	þistill	noise	False	noun		
+non	þiðinn	noise	False	adj		
+non	þiðna	noise	False	verb		
+non	þiðrekr	noise	True	name		
+non	þiðurr	noise	False	noun		
+non	þjalfi	noise	True	name		
+non	þjarfr	noise	False	adj		
+non	þjarka	noise	False	noun		
+non	þján	noise	False	noun		
+non	þjó	noise	False	noun		
+non	þjófr	paired	False	noun	þeubaz	
+non	þjóleggr	noise	False	noun		
+non	þjóna	noise	False	verb		
+non	þjónan	noise	False	noun		
+non	þjónkan	noise	False	noun		
+non	þjónusta	noise	False	noun		
+non	þjórr	noise	False	noun		
+non	þjóta	noise	False	verb		
+non	þjóðann	paired	False	noun	þeudanaz	
+non	þjóðlǫð	noise	False	noun		
+non	þoka	noise	False	noun		
+non	þolum	noise	False	verb		
+non	þora	noise	False	verb		
+non	þorbjǫrg	noise	True	name		
+non	þorbjǫrn	noise	True	name		
+non	þorgeirr	noise	True	name		
+non	þorgnýr	noise	True	name		
+non	þorinn	noise	True	name		
+non	þormóðr	noise	False	adj		
+non	þorn	noise	False	noun		
+non	þorný	noise	True	name		
+non	þorri	noise	False	noun		
+non	þorskr	noise	False	noun		
+non	þorsteinn	noise	True	name		
+non	þorsti	paired	False	noun	þurstuz	
+non	þremjar	noise	False	noun		
+non	þrettán	noise	False	num		
+non	þreyja	noise	False	verb		
+non	þreyttr	noise	False	adj		
+non	þriði	noise	False	adj		
+non	þriðjungr	noise	False	noun		
+non	þrjátigi	noise	False	num		
+non	þruma	noise	False	noun		
+non	þrunginn	noise	False	adj		
+non	þrymskviða	noise	True	name		
+non	þrá	noise	False	noun/verb		
+non	þrái	noise	False	noun		
+non	þráinn	noise	True	name		
+non	þráleikr	noise	False	noun		
+non	þrár	noise	True	adj/name		
+non	þráðr	noise	False	noun		
+non	þræll	noise	False	noun		
+non	þrívaldi	noise	True	name		
+non	þróa	noise	False	verb		
+non	þróndheimr	noise	True	name		
+non	þróndr	noise	True	name/noun		
+non	þróttr	noise	False	noun		
+non	þrønging	noise	False	noun		
+non	þrøngsl	noise	False	noun		
+non	þrøngva	noise	False	verb		
+non	þrøngving	noise	False	noun		
+non	þrøngð	noise	False	noun		
+non	þrǫng	noise	False	noun		
+non	þrǫngleikr	noise	False	noun		
+non	þrǫngr	noise	False	adj		
+non	þrǫstr	noise	False	noun		
+non	þrǿndalǫg	noise	True	name		
+non	þukla	noise	False	verb		
+non	þulr	noise	False	noun		
+non	þungasta	noise	False	adj		
+non	þungastra	noise	False	adj		
+non	þungi	noise	False	noun		
+non	þungleikr	noise	False	noun		
+non	þungr	noise	False	adj		
+non	þungustu	noise	False	adj		
+non	þungustum	noise	False	adj		
+non	þunnr	noise	False	adj		
+non	þunnvangi	noise	False	noun		
+non	þurfsamr	noise	False	adj		
+non	þurftugr	noise	False	adj		
+non	þurftuligr	noise	False	adj		
+non	þurfum	noise	False	verb		
+non	þurka	noise	False	noun/verb		
+non	þurkan	noise	False	noun		
+non	þurkum	noise	False	verb		
+non	þurr	paired	False	adj	þursuz	
+non	þurrleikr	noise	False	noun		
+non	þurs	noise	False	noun		
+non	þvara	noise	False	noun		
+non	þvari	noise	False	noun		
+non	þveit	noise	False	noun		
+non	þvengr	noise	False	noun		
+non	þverra	noise	False	verb		
+non	þvinga	noise	False	verb		
+non	þvá	paired	False	verb	þwahaną	
+non	þváttr	noise	False	noun		
+non	því	noise	False	adv		
+non	þvǫru	noise	False	noun		
+non	þykkleikr	noise	False	noun		
+non	þykkr	noise	False	adj		
+non	þykt	noise	False	noun		
+non	þyngja	noise	False	verb		
+non	þyngsta	noise	False	adj		
+non	þyngstra	noise	False	adj		
+non	þyngstum	noise	False	adj		
+non	þyrill	noise	False	noun		
+non	þyrnir	noise	False	noun		
+non	þyrr	paired	False		þursuz	
+non	þyrsklingr	noise	False	noun		
+non	þyrstr	noise	False	adj		
+non	þysja	noise	False	verb		
+non	þær	paired	False	pron	þar	
+non	þéna	noise	False	verb		
+non	þénari	noise	False	noun		
+non	þénasta	noise	False	noun		
+non	þéttr	noise	False	adj		
+non	þínsligr	noise	False	adj		
+non	þíða	noise	False	verb		
+non	þíðna	noise	False	verb		
+non	þíðr	noise	False	adj		
+non	þórfreðr	noise	True	name		
+non	þórir	noise	True	name		
+non	þóroddr	noise	True	name		
+non	þórr	noise	True	name		
+non	þórsdagr	noise	False	noun		
+non	þórshǫfn	noise	True	name		
+non	þúfa	noise	False	noun		
+non	þúsund	noise	False	num		
+non	þýft	noise	False	noun		
+non	þýða	noise	False	noun/verb		
+non	þýðing	noise	False	noun		
+non	þýðleikr	noise	False	noun		
+non	þýðr	paired	False	adj	þiudijaz	
+non	þýðverska	noise	False	noun		
+non	þǫgn	noise	False	noun		
+non	þǫgull	noise	False	adj		
+non	þǫll	noise	False	noun		
+non	þǫrfgi	noise	False	intj		
+non	œgiligr	noise	False	adj		
+non	œpa	paired	False		wōpijaną	
+non	œskja	noise	False	verb		
+non	œskjum	noise	False	noun		
+non	œðask	noise	False	verb		
+non	œðr	noise	False	adj		
+non	ǫflugr	noise	False	adj		
+non	ǫfund	noise	False	noun		
+non	ǫfunda	noise	False	verb		
+non	ǫfundarsýki	paired	False		siukį̄	
+non	ǫfundsýki	paired	False		siukį̄	
+non	ǫgmundr	noise	True	name		
+non	ǫgr	noise	False	noun		
+non	ǫkla	noise	False	noun		
+non	ǫkum	noise	False	verb		
+non	ǫkvisi	noise	False	noun		
+non	ǫllungis	noise	False	adv		
+non	ǫln	noise	False	noun		
+non	ǫlnbogi	noise	False	noun		
+non	ǫlr	noise	False	adj		
+non	ǫlun	noise	False	noun		
+non	ǫlvaðr	noise	False	adj		
+non	ǫnd	noise	False	noun		
+non	ǫndurr	noise	False	noun		
+non	ǫngrumsk	noise	False	verb		
+non	ǫngull	noise	False	noun		
+non	ǫnn	paired	False	noun	azaniz	
+non	ǫnundr	noise	True	name		
+non	ǫrkyml	noise	False	adv		
+non	ǫrleikr	noise	False	noun		
+non	ǫrn	noise	False	noun		
+non	ǫskubakaðr	noise	False	adj		
+non	ǫskudagr	noise	False	noun		
+non	ǫsp	noise	False	noun		
+non	ǫxl	noise	False	noun		
+non	ǫxull	noise	False	noun		
+non	ǫxultré	noise	False	noun		
+non	ǫzurr	noise	True	name		
+non	ǫðla	noise	False	verb		
+non	ǫðlask	noise	False	verb		
+non	ǫðli	noise	False	noun		
+non	ǫðlingr	noise	False	noun		
+non	ǽri	noise	False	noun		
+non	ǽring	noise	False	noun		
+non	ǿgir	noise	False	noun		
+non	ǿgr	noise	False	adj		
+non	ǿpa	paired	False	verb	wōpijaną	
+non	ǿri	noise	False	adj		
+non	ǿrr	noise	False	adj		
+non	ǿxla	noise	False	verb		
