@@ -1,0 +1,6 @@
+# name	url	commit	init_submodules	note   (tab separated, no empty fields; edit the commit to bump a pin)
+NeuroDecipher	https://github.com/j-luo93/NeuroDecipher.git	480bad2487820e3737fecfdd108214efa769e34b	yes	Luo_2019_code_and_Ugaritic-Hebrew_data
+xib-tacl	https://github.com/j-luo93/xib.git	50dd1d4133ad154d89f37c476ad7a4adff06e970	no	Luo_2021_training_code_snapshot_before_TACL_submission_(no_data)
+xib-dev	https://github.com/j-luo93/xib.git	92d282f257eacceea46af465139e33546624afff	no	Gothic_data_preparation_modules_(xib/gothic,_xib/data_prepare,_scripts/stemmer.py)
+DecipherUnsegmented	https://github.com/j-luo93/DecipherUnsegmented.git	3cdd0f42572a6af5f4c386a09f322d8fbf3b8347	no	Luo_2021_release_repo_(pretrained_embeddings_and_Iberian_data_only)
+CSA_OptMatcher	https://github.com/ftamburin/CSA_OptMatcher.git	c2cb1626cab24fcff084c0caa73094bb2bb5a020	no	Tamburini_2025_non-neural_matcher_(GPL-3.0)_candidate_baseline_unverified

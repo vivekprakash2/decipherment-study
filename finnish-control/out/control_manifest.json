@@ -1,0 +1,15 @@
+{
+  "gothic_words": 717,
+  "finnish_words": 717,
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "min_len": 3,
+  "candidate_lemmas_before_loan_filter": 9459,
+  "removed_as_germanic_loans": 862,
+  "loan_list_size": 4413,
+  "least_frequent_kept_count": 20,
+  "pairing": "random, one Finnish word per Gothic word, no gold"
+}

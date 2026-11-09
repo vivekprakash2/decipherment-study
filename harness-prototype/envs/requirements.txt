@@ -1,0 +1,18 @@
+# Everything except PyTorch. See docs/PACE.md.
+# Versions known to work together with NeuroDecipher (checked on macOS CPU and PACE-ICE A40):
+#   ortools 9.3.x is the last line that still ships ortools.graph.pywrapgraph, which min_cost_flow.py imports.
+#   protobuf 3.20.x and tensorboard 2.11.x go with that ortools.
+numpy==1.23.5
+pandas==1.5.3
+ortools==9.3.10497
+protobuf==3.20.3
+tensorboard==2.11.2
+cvxopt
+cython
+cachetools
+prettytable
+treelib
+enlighten
+pytrie
+colorlog
+pytest

@@ -1,0 +1,15 @@
+diff --git a/dev_misc/tb2df.py b/dev_misc/tb2df.py
+index f7b0e2a..1bcc602 100644
+--- a/dev_misc/tb2df.py
++++ b/dev_misc/tb2df.py
+@@ -1,9 +1,9 @@
+-import tensorflow as tf
+ import re
+ from pathlib import Path
+ import pandas as pd
+ 
+ def get_data_from_path(event_path):
++    import tensorflow as tf  # Lazy: only this plotting helper needs it.
+     dir_name = Path(event_path).parent
+     data = list()
+     match = re.search(r'^(\w*)-(\d)-(.+)$', dir_name.name[:-9])
