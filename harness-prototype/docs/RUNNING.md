@@ -6,21 +6,21 @@ the task numbers between us, each person runs their parts on their own PACE-ICE 
 
 | Part | Tasks | Runs | What it is | Who |
 |---|---|---|---|---|
-| Sign values | 9-29 | 21 | Bijective control; many-to-one and one-to-many at 25, 50, 75% of the signs | Letitia |
-| Damage, contiguous | 42-59 | 18 | Lacunae marked at 5, 15%; lacunae unmarked at 10, 20, 30, 50% | Letitia |
+| Sign values | 9-29 | 21 | Bijective control; many-to-one and one-to-many at 25, 50, 75% of the signs | Ting-Ya |
+| Damage, contiguous | 42-59 | 18 | Lacunae marked at 5, 15%; lacunae unmarked at 10, 20, 30, 50% | Ting-Ya |
 | Damage, uniform | 60-83 | 24 | Marked and unmarked, each at 10, 20, 30, 50% | Soham |
 | Damage, edge | 84-107 | 24 | Marked and unmarked, each at 10, 20, 30, 50% | Colin |
 
 Everyone owns whole curves (every level and every seed of their parts), so the points of one curve are run by one person on one commit (each result also records its GPU). If the
-curves were cut across people, differences between people's setups could look like differences between levels. Letitia's command is `--array=9-29,42-59`.
+curves were cut across people, differences between people's setups could look like differences between levels. Ting-Ya's command is `--array=9-29,42-59`.
 Contiguous marked damage at 10, 20, 30, 50% and the clean score are already in `results/damage_pilot/`.
 
 Only the Ugaritic–Hebrew data is needed, and `envs/pace_setup.sh` prepares it. The Gothic and Finnish runs are not part of this goal.
 
 ## 0. Order of work
 
-1. Do the one-time setup below while Letitia runs a smoke test (six tasks, about 30 minutes) on the new corruptions, which have not run with NeuroDecipher yet.
-2. Letitia posts in the group chat that the smoke test passed, with the commit to use. Only then submit your parts. If it fails, she fixes the code first, so nobody wastes GPU time.
+1. Do the one-time setup below while Ting-Ya runs a smoke test (six tasks, about 30 minutes) on the new corruptions, which have not run with NeuroDecipher yet.
+2. Ting-Ya posts in the group chat that the smoke test passed, with the commit to use. Only then submit your parts. If it fails, she fixes the code first, so nobody wastes GPU time.
 3. Everyone runs the **same commit**. Before you submit, `git pull` and check `git log -1 --format=%h` matches the one posted. Each result records its commit, GPU and run time, and
    `scripts/sweep_status.py` warns when results come from different versions.
 
@@ -46,7 +46,7 @@ If yours differ, add `--account=... --partition=... --qos=...` to the `sbatch` c
 
 ## 2. Run your parts
 
-From inside `harness-prototype/`, with your task numbers (Letitia's two parts are `--array=9-29,42-59`) (for example the uniform damage part):
+From inside `harness-prototype/`, with your task numbers (Ting-Ya's two parts are `--array=9-29,42-59`) (for example the uniform damage part):
 
 ```bash
 mkdir -p runs/slurm
@@ -66,7 +66,7 @@ python3 scripts/sweep_status.py --tasks 60-83
 ```
 
 It lists the missing tasks and prints the `sbatch` line to rerun just those (a task can fail on a node problem or a timeout; rerunning is safe,
-the run folder is rebuilt from scratch). If a task keeps failing, send the log file to Letitia.
+the run folder is rebuilt from scratch). If a task keeps failing, send the log file to Ting-Ya.
 
 ## 4. Put the results in the repo
 
@@ -80,17 +80,17 @@ git commit -m "Add sweep results for tasks 60-83"
 git push -u origin results-<your name>
 ```
 
-If `git push` is refused (no write access to the repo), pack the files instead and send them to Letitia, who unpacks them into `results/pilot_axes`:
+If `git push` is refused (no write access to the repo), pack the files instead and send them to Ting-Ya, who unpacks them into `results/pilot_axes`:
 
 ```bash
 tar czf results-<your name>.tgz -C results/pilot_axes .      # send this file
-# Letitia: mkdir -p results/pilot_axes && tar xzf results-<name>.tgz -C results/pilot_axes
+# Ting-Ya: mkdir -p results/pilot_axes && tar xzf results-<name>.tgz -C results/pilot_axes
 ```
 
 Otherwise open a pull request from your branch. Each run writes its own folder, so two people's results never touch the same file and the pull requests
 merge without conflicts. Do not edit other files in the same pull request.
 
-## 5. Aggregate (Letitia, after the pull requests are merged)
+## 5. Aggregate (Ting-Ya, after the pull requests are merged)
 
 ```bash
 git checkout main && git pull
