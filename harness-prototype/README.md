@@ -1,6 +1,4 @@
-# Corruption harness prototype (pilot runs only)
-
-> **Prototype. Not part of the final project delivery.** This folder is an early version of the corruption harness, written so the team could run the first pilot experiments: the Luo 2019 reproduction, a Gothic pilot and a damage-axis pilot sweep. It is separate from the team's own sweep framework, which may replace it or reuse parts of it. Nothing here is frozen: the scoring conventions, the severity levels and the zero-corruption protocol are still open decisions.
+# cs7650-decipher
 
 Code for CS 7650 Group 23, "What Actually Breaks Decipherment? A Controlled Corruption Study of Cognate-Based Decipherment Methods" ([proposal](docs/proposal.pdf)). We corrupt the lost-language side of already-read language pairs along independent axes and measure how decipherment accuracy degrades.
 
@@ -10,7 +8,7 @@ Code for CS 7650 Group 23, "What Actually Breaks Decipherment? A Controlled Corr
 
 | Path | What |
 |---|---|
-| `harness/` | Corruption axes (sign values, damage, size), run directories, and scoring (A@1, A@10, MRR, chance floor). Standard library only. |
+| `harness/` | Corruption axes (sign values, damage, size), run directories, and scoring (A@1, A@10, MRR, chance floor). Standard library only. Segmentation works on running text and has its own modules: `text.py` (dataset, the whitespace-ratio corruption, run directory), `evaluate_text.py` (Luo et al.'s span rule) and `text_baselines.py` (an edit-distance span matcher, a stand-in method). |
 | `adapters/` | Glue that runs a method on a harness run directory and writes ranked predictions. Currently NeuroDecipher. |
 | `scripts/` | `fetch_third_party.sh`, `prepare_data.sh`, `audit_data.py`, `sweep_demo.py`, `run_nd_unmodified_seeds.sh`, `summarize_nd_logs.py` |
 | `tests/` | `python -m pytest -q` (24 tests; the real-data test skips until the data is prepared) |
@@ -18,9 +16,8 @@ Code for CS 7650 Group 23, "What Actually Breaks Decipherment? A Controlled Corr
 | `patches/` | Our two small patches to upstream code, applied by the fetch script. |
 | `data/` | `CHECKSUMS.sha256` is tracked. The data itself is copied in by script. |
 | `envs/` | Environment pins and PACE-ICE setup. |
-| `slurm/` | Slurm job scripts for PACE-ICE: the 5-seed reproduction array, the Gothic pilot and the damage-axis pilot sweep. |
+| `slurm/` | Slurm job scripts for PACE-ICE (currently the 5-seed reproduction array). |
 | `docs/` | `STATUS.md`, `DATA.md`, `PACE.md`, `proposal.pdf` |
-| `results/` | Summaries of the pilot runs: `luo2019_repro_unmodified/` and `damage_pilot/`. |
 | `runs/` | Experiment outputs. Not committed. |
 
 ## Quick start (laptop, no GPU needed for the harness)

@@ -196,6 +196,61 @@ python3 scripts/summarize_sweep.py runs/damage_pilot
 
 The 2026-11-09 results are in `results/damage_pilot/`. torch 1.12.1+cu113 runs on A40, A100 and V100; the L40S needs a newer build.
 
+## All-axes pilot sweep (sign values, size, damage, relatedness)
+
+`slurm/pilot_axes.sbatch` runs 111 NeuroDecipher runs, one per array task, from the checked-in list `slurm/pilot_axes_grid.tsv`
+(made by `scripts/make_pilot_grid.py`; 3 seeds per cell, the seed sets both the corruption and the model):
+
+| Tasks | Axis and dataset | Cells |
+|---|---|---|
+| 0-8 | Relatedness, Gothic | Proto-Germanic, Old Norse, Old English (the same 717 Gothic words, one cognate each) |
+| 9-29 | Sign values, Ugaritic-Hebrew | bijective 100%; many-to-one and one-to-many at 25, 50, 75% of the signs |
+| 30-41 | Size, Ugaritic-Hebrew | keep 50, 25, 10, 5% of the words (the proposal's levels) |
+| 42-107 | Damage, Ugaritic-Hebrew | contiguous marked 5, 15%; contiguous unmarked, uniform marked, uniform unmarked, edge marked, edge unmarked at 10, 20, 30, 50% |
+| 108-110 | Relatedness control, Gothic | Finnish: the same 717 Gothic words paired at random with 717 Finnish words (no gold), one pairing per seed, so the expected score is chance |
+
+
+The clean Ugaritic cell and contiguous-marked damage at 10, 20, 30 and 50% come from the damage pilot. Segmentation is not in this grid (see below).
+Tasks 0-8 need three Gothic files from the `gothic-dataset` folder (`out/got-pgmc|non|ang.common.single.pairs_only.cog`), and tasks 108-110 need three
+Finnish control files from the `finnish-control` folder (`out/got-fin.control.seed1|2|3.cog`). In the team repo (`harness-prototype/` next to
+`gothic-dataset/` and `finnish-control/`), a script copies them into `data/raw/gothic/` and checks their checksums:
+
+```bash
+cd ~/scratch/decipherment-study && git fetch origin && git checkout harness-prototype && git pull
+cd harness-prototype && bash scripts/stage_pilot_inputs.sh
+```
+
+Then, from the repo root after `git pull`:
+
+```bash
+mkdir -p runs/slurm && sbatch --gres=gpu:v100:1 slurm/pilot_axes.sbatch
+```
+
+Use `--array=...` to submit only some tasks. Each task writes `runs/pilot_axes/<dataset>_<cell>_seed<N>/result.json`. Summarize together with the
+damage pilot:
+
+```bash
+python3 scripts/summarize_sweep.py runs/damage_pilot runs/pilot_axes
+```
+
+Gothic runs take about 10 minutes and Ugaritic runs about 20 minutes on one GPU, so the whole grid is about 36 GPU-hours (the 5% size cells score only 10 to 20 words and will be noisy).
+
+## Segmentation sweep (Ugaritic running text, reference method)
+
+Segmentation works on running text and has its own commands (`corrupt-text`, `baseline-text`, `evaluate-text`; code in `harness/text.py`,
+`harness/evaluate_text.py`, `harness/text_baselines.py`). The text dataset is built from the Copenhagen Ugaritic Corpus (CC BY-NC 4.0) and the
+Ugaritic-Hebrew cognate file by `ugaritic-corpus/scripts/build_text.py`: 7,465 lines in 334 tablet columns, 27,060 words, 11,409 scored words.
+The levels follow Luo et al. (2021): the fraction of word boundaries kept is 1 (zero corruption), 0.75, 0.5, 0.25 and 0, plus an extra level that also
+removes the line breaks. The method is an edit-distance span matcher, a stand-in, because NeuroDecipher cannot read unbroken text.
+
+```bash
+pip install rapidfuzz   # optional, much faster
+python3 scripts/segmentation_ref_sweep.py --text ../ugaritic-corpus/out/uga_text.jsonl --known ../ugaritic-corpus/out/uga_text.known.txt --out results/segmentation_ref --seeds 1 2 3
+python3 scripts/summarize_sweep.py results/segmentation_ref/runs.tsv
+```
+
+The two data files are in `ugaritic-corpus/out/` (`uga_text.jsonl`, `uga_text.known.txt`; in the team repo, next to this folder). Results of the first full run are in `results/segmentation_ref/`.
+
 ## Clean up the earlier ad-hoc setup on PACE (after the new setup works)
 
 The first session installed NeuroDecipher by hand into `~/scratch/nd/NeuroDecipher` and made an env at `~/scratch/nd/env`. The new setup reuses that env but reinstalls the packages from `third_party/`, so the old clone can go. Do these in order, and only after `bash envs/pace_setup.sh` and `python -m pytest -q` pass:

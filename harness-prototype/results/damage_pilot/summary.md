@@ -29,6 +29,23 @@ runs started by hand. Per-run numbers: `runs.tsv`. Mean (sample standard deviati
   The edit-distance reference declines gradually (A@10 0.89 to 0.54 over the same range).
 - The seed spread is small next to the gaps between levels, so 3 seeds are enough to see this cliff.
 
+**95% confidence intervals.** Same runs, as mean ± half-width of the 95% Student t interval over the 3 seeds, with the sample standard deviation in
+brackets (`python3 scripts/summarize_sweep.py results/damage_pilot/runs.tsv`). With 3 seeds the interval is 2.5 standard deviations either side, so it is wide.
+The drop of NeuroDecipher between 10% and 20% damage is clear (A@1 0.421 ± 0.049 against 0.056 ± 0.075); the differences between 20%, 30% and 50% are not.
+
+| cell | method | seeds | A@1 | A@10 | MRR | chance A@10 |
+|---|---|---|---|---|---|---|
+| clean | neurodecipher | 3 | 0.636 ± 0.094 (0.038) | 0.808 ± 0.017 (0.007) | 0.692 ± 0.065 (0.026) | 0.0034 |
+| clean | edit_distance | 3 | 0.679 ± 0.000 (0.000) | 0.891 ± 0.000 (0.000) | 0.748 ± 0.000 (0.000) | 0.0034 |
+| contiguous_marked_0.1 | neurodecipher | 3 | 0.421 ± 0.049 (0.020) | 0.633 ± 0.100 (0.040) | 0.484 ± 0.065 (0.026) | 0.0034 |
+| contiguous_marked_0.1 | edit_distance | 3 | 0.591 ± 0.036 (0.015) | 0.816 ± 0.058 (0.023) | 0.666 ± 0.017 (0.007) | 0.0034 |
+| contiguous_marked_0.2 | neurodecipher | 3 | 0.056 ± 0.075 (0.030) | 0.178 ± 0.148 (0.060) | 0.085 ± 0.092 (0.037) | 0.0034 |
+| contiguous_marked_0.2 | edit_distance | 3 | 0.520 ± 0.022 (0.009) | 0.744 ± 0.017 (0.007) | 0.595 ± 0.016 (0.006) | 0.0034 |
+| contiguous_marked_0.3 | neurodecipher | 3 | 0.008 ± 0.017 (0.007) | 0.048 ± 0.075 (0.030) | 0.016 ± 0.031 (0.012) | 0.0034 |
+| contiguous_marked_0.3 | edit_distance | 3 | 0.419 ± 0.040 (0.016) | 0.682 ± 0.026 (0.010) | 0.510 ± 0.026 (0.010) | 0.0034 |
+| contiguous_marked_0.5 | neurodecipher | 3 | 0.006 ± 0.013 (0.005) | 0.032 ± 0.045 (0.018) | 0.011 ± 0.005 (0.002) | 0.0034 |
+| contiguous_marked_0.5 | edit_distance | 3 | 0.208 ± 0.040 (0.016) | 0.540 ± 0.013 (0.005) | 0.308 ± 0.029 (0.012) | 0.0034 |
+
 **Caveats.**
 - One damage variant (contiguous, lacunae marked), one dataset, 3 seeds per cell.
 - The cause of the cliff is not investigated. It may be training failing to find the alignment, not a gradual loss of information.
