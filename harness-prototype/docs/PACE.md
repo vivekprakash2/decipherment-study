@@ -212,13 +212,25 @@ The 2026-11-09 results are in `results/damage_pilot/`. torch 1.12.1+cu113 runs o
 
 The clean Ugaritic cell and contiguous-marked damage at 10, 20, 30 and 50% come from the damage pilot. Segmentation is not in this grid (see below).
 Tasks 0-8 need three Gothic files from the `gothic-dataset` folder (`out/got-pgmc|non|ang.common.single.pairs_only.cog`), and tasks 108-110 need three
-Finnish control files from the `finnish-control` folder (`out/got-fin.control.seed1|2|3.cog`). In the team repo (`harness-prototype/` next to
-`gothic-dataset/` and `finnish-control/`), a script copies them into `data/raw/gothic/` and checks their checksums:
+Finnish control files from the `finnish-control` folder (`out/got-fin.control.seed1|2|3.cog`). A script copies them into `data/raw/gothic/` and
+checks their checksums. If this folder is a clone of the team repo (`harness-prototype/` next to `gothic-dataset/` and `finnish-control/`):
 
 ```bash
 cd ~/scratch/decipherment-study && git fetch origin && git checkout harness-prototype && git pull
 cd harness-prototype && bash scripts/stage_pilot_inputs.sh
 ```
+
+If you work in a separate clone of the harness (for example `~/scratch/cs7650-decipher`), also clone the team repo once and point the script at it:
+
+```bash
+git clone git@github.com:vivekprakash2/decipherment-study.git ~/scratch/decipherment-study   # the team repo is private
+cd ~/scratch/decipherment-study && git checkout harness-prototype
+cd ~/scratch/cs7650-decipher && git pull
+TEAM_REPO=~/scratch/decipherment-study bash scripts/stage_pilot_inputs.sh
+```
+
+If the clone is refused, upload the six files from your laptop in OnDemand (Files, `scratch/cs7650-decipher/data/raw`, New Directory `gothic`, Upload) and run
+`bash scripts/stage_pilot_inputs.sh --check`.
 
 Then, from the repo root after `git pull`:
 

@@ -2,26 +2,33 @@
 # Copy the cognate files that tasks 0-8 and 108-110 of the all-axes pilot grid need into data/raw/gothic/ and check their checksums.
 #
 #   cd harness-prototype && git fetch origin && bash scripts/stage_pilot_inputs.sh
+#   TEAM_REPO=~/scratch/decipherment-study bash scripts/stage_pilot_inputs.sh   # this folder is a separate clone of the harness
+#   bash scripts/stage_pilot_inputs.sh --check                                   # only check files already in data/raw/gothic
 #
-# Written for the team repo layout, where this folder sits next to gothic-dataset/ and finnish-control/. The Gothic files are read from
-# ../gothic-dataset/out when that folder exists, else from the origin/gothic-dataset branch.
+# TEAM_REPO is a clone of the team repo (default: the parent folder, where this folder sits next to gothic-dataset/ and
+# finnish-control/). The Gothic files are read from $TEAM_REPO/gothic-dataset/out when that folder exists, else from the
+# origin/gothic-dataset branch of that clone.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 DEST=data/raw/gothic
 mkdir -p "$DEST"
+TEAM="${TEAM_REPO:-..}"
 
-for f in got-pgmc.common.single.pairs_only.cog got-non.common.single.pairs_only.cog got-ang.common.single.pairs_only.cog; do
-  if [ -f "../gothic-dataset/out/$f" ]; then
-    cp "../gothic-dataset/out/$f" "$DEST/$f"
-  else
-    git show "origin/gothic-dataset:gothic-dataset/out/$f" > "$DEST/$f"
-  fi
-done
-for seed in 1 2 3; do
-  f="got-fin.control.seed$seed.cog"
-  [ -f "../finnish-control/out/$f" ] || { echo "missing ../finnish-control/out/$f (check out the branch that has finnish-control/)" >&2; exit 1; }
-  cp "../finnish-control/out/$f" "$DEST/$f"
-done
+copy_inputs() {
+  for f in got-pgmc.common.single.pairs_only.cog got-non.common.single.pairs_only.cog got-ang.common.single.pairs_only.cog; do
+    if [ -f "$TEAM/gothic-dataset/out/$f" ]; then
+      cp "$TEAM/gothic-dataset/out/$f" "$DEST/$f"
+    else
+      git -C "$TEAM" show "origin/gothic-dataset:gothic-dataset/out/$f" > "$DEST/$f"
+    fi
+  done
+  for seed in 1 2 3; do
+    f="got-fin.control.seed$seed.cog"
+    [ -f "$TEAM/finnish-control/out/$f" ] || { echo "missing $TEAM/finnish-control/out/$f (check out the harness-prototype branch of the team repo)" >&2; exit 1; }
+    cp "$TEAM/finnish-control/out/$f" "$DEST/$f"
+  done
+}
+[ "${1:-}" = "--check" ] || copy_inputs
 
 cd "$DEST"
 cat > SHA256SUMS.pilot <<'EOF'
