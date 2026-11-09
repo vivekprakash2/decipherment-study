@@ -1,0 +1,28 @@
+{
+  "parameters": {
+    "pairs": 250,
+    "seed": 0,
+    "min_len": 3,
+    "paired_fraction_lost": 0.3006802721088435,
+    "paired_fraction_known": 0.07384840360711674
+  },
+  "counts": {
+    "ud_tokens": 55336,
+    "ud_lemmas": 3294,
+    "ud_lemmas_rejected": 9,
+    "trees_with_both_languages": 998,
+    "pairs_available": 866,
+    "gothic_paired_missing_from_ud": 135,
+    "noisy_pairs": 250,
+    "noisy_gothic_words": 831,
+    "noisy_old_norse_words": 3886,
+    "noisy_old_norse_paired": 342,
+    "gothic_noise_pool": 2381,
+    "old_norse_noise_pool": 3544,
+    "names_among_paired_old_norse": 12
+  },
+  "inputs_sha256": {
+    "kaikki-ProtoGermanic.jsonl": "e668b7d28cd26fb2a18daa175391209f7666388a748ba3af7e8fabdb2d16ffc6",
+    "kaikki-OldNorse.jsonl": "ae321810b0daf994440f326be4869d35e5c35e6039c78f53c8078af7695c08c8"
+  }
+}

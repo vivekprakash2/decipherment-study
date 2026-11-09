@@ -1,0 +1,43 @@
+{
+  "parameters": {
+    "seed": 0,
+    "min_len": 3,
+    "strip_marks": false
+  },
+  "counts": {
+    "ud_tokens": 55336,
+    "ud_lemmas": 3294,
+    "trees_with_corpus_gothic": 1409,
+    "gothic_words_with_any_cognate": 1417,
+    "common_gothic_words": 717,
+    "per_language": {
+      "non": {
+        "all_pairs_for_this_language": 866,
+        "known_words_in_common_file": 924,
+        "known_symbols": 41,
+        "mean_cognates_per_gothic_word": 1.351,
+        "gothic_words_with_several_cognates": 183,
+        "known_words_in_single_file": 688
+      },
+      "ang": {
+        "all_pairs_for_this_language": 1068,
+        "known_words_in_common_file": 1487,
+        "known_symbols": 36,
+        "mean_cognates_per_gothic_word": 2.126,
+        "gothic_words_with_several_cognates": 334,
+        "known_words_in_single_file": 697
+      },
+      "pgmc": {
+        "all_pairs_for_this_language": 1378,
+        "known_words_in_common_file": 724,
+        "known_symbols": 30,
+        "mean_cognates_per_gothic_word": 1.028,
+        "gothic_words_with_several_cognates": 20,
+        "known_words_in_single_file": 705
+      }
+    }
+  },
+  "inputs_sha256": {
+    "kaikki-ProtoGermanic.jsonl": "e668b7d28cd26fb2a18daa175391209f7666388a748ba3af7e8fabdb2d16ffc6"
+  }
+}

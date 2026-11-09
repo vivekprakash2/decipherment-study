@@ -1,0 +1,53 @@
+{
+  "seed": 0,
+  "gothic_endings": [
+    "jan",
+    "nan",
+    "eis",
+    "ei",
+    "us",
+    "is",
+    "an",
+    "on",
+    "a",
+    "i",
+    "u",
+    "s"
+  ],
+  "norse_endings": [
+    "ill",
+    "ja",
+    "a",
+    "i",
+    "u",
+    "r"
+  ],
+  "files": {
+    "noisy": {
+      "paired_lemma_rows": 250,
+      "paired_stem_rows": 238,
+      "gothic_lemmas": 831,
+      "gothic_stems": 798,
+      "gothic_noise_dropped_collision": 12,
+      "gothic_noise_dropped_repeat": 9,
+      "old_norse_paired_stems": 321,
+      "old_norse_stems": 3537,
+      "old_norse_noise_dropped_collision": 73,
+      "old_norse_noise_dropped_repeat": 255,
+      "gothic_unchanged_by_stemming": 34
+    },
+    "pairs_only": {
+      "paired_lemma_rows": 866,
+      "paired_stem_rows": 787,
+      "gothic_lemmas": 866,
+      "gothic_stems": 787,
+      "gothic_noise_dropped_collision": 0,
+      "gothic_noise_dropped_repeat": 0,
+      "old_norse_paired_stems": 1010,
+      "old_norse_stems": 1010,
+      "old_norse_noise_dropped_collision": 0,
+      "old_norse_noise_dropped_repeat": 0,
+      "gothic_unchanged_by_stemming": 136
+    }
+  }
+}
