@@ -16,21 +16,24 @@
         "known_words_in_common_file": 924,
         "known_symbols": 41,
         "mean_cognates_per_gothic_word": 1.351,
-        "gothic_words_with_several_cognates": 183
+        "gothic_words_with_several_cognates": 183,
+        "known_words_in_single_file": 688
       },
       "ang": {
         "all_pairs_for_this_language": 1068,
         "known_words_in_common_file": 1487,
         "known_symbols": 36,
         "mean_cognates_per_gothic_word": 2.126,
-        "gothic_words_with_several_cognates": 334
+        "gothic_words_with_several_cognates": 334,
+        "known_words_in_single_file": 697
       },
       "pgmc": {
         "all_pairs_for_this_language": 1378,
         "known_words_in_common_file": 724,
         "known_symbols": 30,
         "mean_cognates_per_gothic_word": 1.028,
-        "gothic_words_with_several_cognates": 20
+        "gothic_words_with_several_cognates": 20,
+        "known_words_in_single_file": 705
       }
     }
   },

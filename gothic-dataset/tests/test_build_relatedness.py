@@ -64,3 +64,19 @@ def test_build_writes_aligned_files(tmp_path):
     assert gothic['non'] == gothic['ang'] == gothic['pgmc'] and sorted(gothic['non']) == ['dags', 'gards']
     assert dict(row.split('\t') for row in files['ang'][1:])['dags'] == 'dæg|dæġ'
     assert (out / 'got-common.spotcheck.tsv').exists() and (out / 'got-common.manifest.json').exists()
+
+
+def test_single_files_have_one_cognate_per_word(tmp_path):
+    raw = write_raw(tmp_path)
+    out = tmp_path / 'out'
+    manifest = br.build(raw, out, seed=0, min_len=3, strip_marks=False, spotcheck=50)
+    full = {c: dict(r.split('\t') for r in (out / f'got-{c}.common.pairs_only.cog').read_text(encoding='utf8').splitlines()[1:]) for c in br.LANGS}
+    for c in br.LANGS:
+        rows = (out / f'got-{c}.common.single.pairs_only.cog').read_text(encoding='utf8').splitlines()
+        assert rows[0] == f'got\t{c}'
+        single = dict(r.split('\t') for r in rows[1:])
+        assert set(single) == set(full[c])                       # same Gothic words
+        assert all('|' not in v and v in full[c][g].split('|') for g, v in single.items())   # one of the listed cognates
+        assert manifest['counts']['per_language'][c]['known_words_in_single_file'] == len(set(single.values()))
+    again = br.build(raw, tmp_path / 'out2', seed=0, min_len=3, strip_marks=False, spotcheck=50)
+    assert (out / 'got-ang.common.single.pairs_only.cog').read_text(encoding='utf8') == (tmp_path / 'out2' / 'got-ang.common.single.pairs_only.cog').read_text(encoding='utf8')

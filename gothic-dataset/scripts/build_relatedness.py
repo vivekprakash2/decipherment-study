@@ -18,6 +18,9 @@ Choices (same as build_lemma.py unless noted):
 
 Outputs in out/:
   got-non.common.pairs_only.cog, got-ang.common.pairs_only.cog, got-pgmc.common.pairs_only.cog
+  got-{non,ang,pgmc}.common.single.pairs_only.cog   the same rows with ONE randomly chosen cognate per Gothic word (seeded),
+      which equalizes the known vocabularies in the way Luo 2021 did (about 700 known words for each language). A hit then
+      means that one cognate, not any listed one, so this is stricter than the other files.
   got-common.provenance.tsv   per Gothic word: part of speech, corpus count, number of cognates in each language
   got-common.spotcheck.tsv    random Gothic words with their cognates in all three languages, to check by hand
   got-common.manifest.json    parameters, counts, input checksums
@@ -121,6 +124,13 @@ def build(raw: Path, out: Path, seed: int, min_len: int, strip_marks: bool, spot
         write_cog(out / f'got-{code}.common.pairs_only.cog', code,
                   ((g, '|'.join(sorted(gold[g][code]))) for g in order))
 
+    single_pool = {}
+    for code in LANGS:
+        rng = random.Random(f'single:{code}:{seed}')
+        rows = [(g, rng.choice(sorted(gold[g][code]))) for g in order]
+        single_pool[code] = len({w for _, w in rows})
+        write_cog(out / f'got-{code}.common.single.pairs_only.cog', code, rows)
+
     with open(out / 'got-common.provenance.tsv', 'w', encoding='utf8') as f:
         f.write('gothic\tpos\tcorpus_tokens\tn_non\tn_ang\tn_pgmc\n')
         for g in sorted(common):
@@ -148,6 +158,7 @@ def build(raw: Path, out: Path, seed: int, min_len: int, strip_marks: bool, spot
             'known_symbols': len(symbols),
             'mean_cognates_per_gothic_word': round(sum(per_word) / len(per_word), 3),
             'gothic_words_with_several_cognates': sum(1 for n in per_word if n > 1),
+            'known_words_in_single_file': single_pool[code],
         }
     manifest = {
         'parameters': {'seed': seed, 'min_len': min_len, 'strip_marks': strip_marks},
