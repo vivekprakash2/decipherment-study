@@ -20,7 +20,7 @@ and the average and the 95% interval of each cell come from the three people's r
 Contiguous marked damage at 10, 20, 30, 50% and the clean score are already in `results/damage_pilot/`.
 
 Segmentation is part of the 11/11 goal too, but not part of these GPU runs: NeuroDecipher reads lists of words and cannot read text with the spaces removed, so there is nothing for it to run.
-The segmentation sweep was run with an edit-distance span matcher on Ugaritic running text (18 CPU runs, about 5 minutes; results and the script are in `results/segmentation_ref/`), and the report states that NeuroDecipher cannot take that input.
+The segmentation sweep was run with an edit-distance span matcher on Ugaritic running text (18 CPU runs, about 10 minutes in total; results and the script are in `results/segmentation_ref/`), and the report states that NeuroDecipher cannot take that input.
 Only the Ugaritic–Hebrew data is needed for the runs below, and `envs/pace_setup.sh` prepares it. The size, relatedness (Gothic) and Finnish runs are not part of this goal.
 
 ## 0. Order of work
