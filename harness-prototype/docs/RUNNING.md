@@ -94,6 +94,28 @@ tar czf results-<your name>.tgz -C results/pilot_axes .      # send this file
 Otherwise open a pull request from your branch. Each run writes its own folder, so two people's results never touch the same file and the pull requests
 merge without conflicts. Do not edit other files in the same pull request.
 
+## Handing over unfinished runs
+
+Every task is one independent run of about 20 minutes. A run is not resumed halfway: the job starts again from scratch, so nothing is lost or needed from the person who stops. What counts as done is a `result.json`
+in `results/pilot_axes/`. To hand over what is left, the person who stops:
+
+```bash
+scancel -u $USER                                   # stop their queued and running tasks, so nobody runs the same task twice
+python3 scripts/collect_results.py                 # then commit and push the finished results as in step 4
+python3 scripts/sweep_status.py --seed 1           # use your own seed; it prints the missing tasks and an sbatch line
+```
+
+and sends the `resubmit:` line to the teammate. The teammate needs the repo and the environment (setup above), the same commit, and then:
+
+```bash
+git pull
+python3 scripts/sweep_status.py --seed 1           # the same seed as the person who stopped; check the list matches
+sbatch --array=<the missing tasks> slurm/pilot_axes.sbatch
+```
+
+The seed and the cell fully define a run, so the result is the same kind of result whoever runs it (each result records the GPU and the commit). The teammate collects and commits these results on their own branch.
+Do not run a task that someone else is still running: both would write the same result file and the pull requests would conflict.
+
 ## 5. Aggregate (Ting-Ya, after the pull requests are merged)
 
 ```bash
