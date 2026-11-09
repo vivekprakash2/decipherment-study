@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cs7650-decipher"
+version = "0.1.0"
+description = "Controlled corruption harness for cognate-based decipherment (CS 7650, Group 23)"
+requires-python = ">=3.8"
+
+[tool.setuptools]
+packages = ["harness"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
