@@ -210,7 +210,7 @@ The 2026-11-09 results are in `results/damage_pilot/`. torch 1.12.1+cu113 runs o
 | 108-110 | Relatedness control, Gothic | Finnish: the same 717 Gothic words paired at random with 717 Finnish words (no gold), one pairing per seed, so the expected score is chance |
 
 
-The clean Ugaritic cell and contiguous-marked damage at 10, 20, 30 and 50% come from the damage pilot. Segmentation is not in this grid (see below).
+To run the sign-value and damage tasks (9-29, 42-107) as a team, see `docs/RUNNING.md`. The clean Ugaritic cell and contiguous-marked damage at 10, 20, 30 and 50% come from the damage pilot. Segmentation is not in this grid (see below).
 Tasks 0-8 need three Gothic files from the `gothic-dataset` folder (`out/got-pgmc|non|ang.common.single.pairs_only.cog`), and tasks 108-110 need three
 Finnish control files from the `finnish-control` folder (`out/got-fin.control.seed1|2|3.cog`). A script copies them into `data/raw/gothic/` and
 checks their checksums. If this folder is a clone of the team repo (`harness-prototype/` next to `gothic-dataset/` and `finnish-control/`):
