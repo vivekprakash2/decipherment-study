@@ -60,6 +60,11 @@ sbatch --array=10-29:3,43-107:3 slurm/pilot_axes.sbatch
 To check the array without submitting anything, add `--test-only` to the `sbatch` command (it should list 29 tasks). The default GPU is an A40. If none is free, ask for another that works with our PyTorch (A100 or V100): `sbatch --gres=gpu:v100:1 --array=10-29:3,43-107:3 slurm/pilot_axes.sbatch`.
 Do not use an L40S or H100. Check a first task before you queue the rest if you like (for seed 2, `--array=10`).
 
+Time limits: every array task is its own job with its own allocation (3 hours in the script, a run takes about 20 minutes), so your share of 29 runs is not one long session and no
+single limit applies to all of it. Do not run the tasks in a loop inside an OnDemand session: that session is killed at its own limit (2 hours by default) and takes everything started in it. How many tasks run at once depends on
+how many GPUs you are allowed at the same time (`sacctmgr show qos coc-ice format=Name,MaxTRESPU,MaxJobsPU -P`); the rest wait in the queue. With 4 GPUs at once, 29 runs take about 2.5 hours; with 1, about 10 hours.
+Do not start several runs on the same GPU: they slow each other down (four at once took about 100 minutes each in the damage pilot).
+
 Watch it with `squeue -u $USER`. Each task writes its log to `runs/slurm/nd-axes-pilot_<jobid>_<task>.out` and its result to
 `runs/pilot_axes/ugaritic_<cell>_seed<N>/result.json`.
 
