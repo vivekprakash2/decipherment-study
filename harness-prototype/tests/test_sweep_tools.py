@@ -35,6 +35,16 @@ def test_task_ranges_round_trip():
     assert status.parse_tasks(status.compress([1, 2, 4, 7, 8])) == [1, 2, 4, 7, 8]
 
 
+def test_task_steps_and_seed_shares_cover_the_scope_exactly_once():
+    assert status.parse_tasks('9-29:3') == [9, 12, 15, 18, 21, 24, 27]
+    rows = status.read_grid(ROOT / 'slurm/pilot_axes_grid.tsv')
+    shares = [status.parse_tasks(spec) for spec in ('9-29:3,42-107:3', '10-29:3,43-107:3', '11-29:3,44-107:3')]
+    assert sorted(t for share in shares for t in share) == status.parse_tasks(status.DEFAULT_TASKS)
+    assert [len(share) for share in shares] == [29, 29, 29]
+    for seed, share in zip('123', shares):
+        assert {rows[t]['seed'] for t in share} == {seed}
+
+
 def test_default_scope_is_the_87_ugaritic_sign_and_damage_runs():
     rows = status.read_grid(ROOT / 'slurm/pilot_axes_grid.tsv')
     tasks = set(status.parse_tasks(status.DEFAULT_TASKS))
@@ -84,3 +94,20 @@ def test_figures_are_written_from_result_folders(tmp_path):
     assert (out / 'damage_a1.png').exists() and (out / 'sign_a1.pdf').exists()
     mean, half = plot.mean_ci([0.5, 0.5, 0.5])
     assert mean == 0.5 and half == 0.0
+
+
+def test_status_reports_code_commits_and_gpus(tmp_path, capsys):
+    rows = status.read_grid(ROOT / 'slurm/pilot_axes_grid.tsv')
+    for task, commit in ((9, 'aaa1111'), (10, 'bbb2222')):
+        row = rows[task]
+        name = f"{row['dataset']}_{row['cell']}_seed{row['seed']}"
+        write_result(tmp_path / 'results', name)
+        path = tmp_path / 'results' / name / 'result.json'
+        result = json.loads(path.read_text())
+        result.update({'code_commit': commit, 'gpu': 'NVIDIA A40'})
+        path.write_text(json.dumps(result))
+    code = status.main(['--tasks', '9-11', '--results', str(tmp_path / 'results'), '--runs', str(tmp_path / 'none')])
+    out = capsys.readouterr().out
+    assert code == 1 and '2 of 3 tasks finished' in out
+    assert 'aaa1111 (1 runs)' in out and 'NVIDIA A40 (2 runs)' in out and 'more than one code version' in out
+    assert 'sbatch --array=11 ' in out

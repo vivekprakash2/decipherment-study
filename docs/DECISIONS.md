@@ -1,6 +1,6 @@
 # Design decisions for the corruption study
 
-Written 2026-11-09 by Letitia, for the whole team. These are the decisions needed to freeze the experimental design, with the reasoning behind each. If you disagree with one, comment on the pull request that adds this file, before the sweep results are produced: a changed decision invalidates the runs that depend on it.
+Written 2026-11-09 by Ting-Ya, for the whole team. These are the decisions needed to freeze the experimental design, with the reasoning behind each. If you disagree with one, comment on the pull request that adds this file, before the sweep results are produced: a changed decision invalidates the runs that depend on it.
 
 Each decision is labelled with its basis:
 

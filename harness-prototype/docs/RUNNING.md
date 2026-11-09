@@ -1,20 +1,32 @@
 # Running the sign-value and damage sweeps as a team
 
 Goal for 11/11: NeuroDecipher on Ugaritic–Hebrew, sign values and damage, 3 seeds per cell. That is **87 runs**: tasks 9 to 29 (sign values) and
-tasks 42 to 107 (damage) of `slurm/pilot_axes_grid.tsv`. Each run takes about 20 minutes alone on one GPU. The runs are independent, so we split
-the task numbers between us, each person runs a slice on their own PACE-ICE account, and everyone commits the small result files to this repo.
+tasks 42 to 107 (damage) of `slurm/pilot_axes_grid.tsv`. Each run takes about 20 minutes alone on one GPU. The runs are independent, so we split them three ways by **seed**: every person runs one seed of every cell, on their own PACE-ICE account, and everyone commits the small
+result files to this repo.
 
-| Slice | Tasks | Runs | What it is | Who |
-|---|---|---|---|---|
-| 1 | 9-29 | 21 | Sign values: bijective control; many-to-one and one-to-many at 25, 50, 75% of the signs | |
-| 2 | 42-63 | 22 | Damage: contiguous marked 5, 15%; contiguous unmarked; uniform marked (first part) | |
-| 3 | 64-85 | 22 | Damage: uniform marked (rest); uniform unmarked; edge marked (first part) | |
-| 4 | 86-107 | 22 | Damage: edge marked (rest); edge unmarked | |
+| Person | Seed | Runs | Slurm array |
+|---|---|---|---|
+| Ting-Ya | 1 | 29 | `9-29:3,42-107:3` |
+| Colin | 2 | 29 | `10-29:3,43-107:3` |
+| Soham | 3 | 29 | `11-29:3,44-107:3` |
 
-The slices are equal in size, so one cell's three seeds may be split between two people; that does not matter, every run is independent.
+Each share has 7 sign-value runs and 22 damage runs. The seed sets both the corruption and the model, so the three shares are three independent repeats of the whole sweep,
+and the average and the 95% interval of each cell come from the three people's runs. Why by seed and not by axis:
+
+- Any difference between people's setups (GPU type, node) lands on every cell equally, so it adds a little to the spread between seeds and can never look like a difference between levels.
+- If one person is late or a run fails, every curve still has the other two seeds. Splitting by axis would leave a whole curve empty.
+- Everyone sees all the cells early, so a problem with one kind of corruption shows up in all three shares at once.
+
 Contiguous marked damage at 10, 20, 30, 50% and the clean score are already in `results/damage_pilot/`.
 
 Only the Ugaritic–Hebrew data is needed, and `envs/pace_setup.sh` prepares it. The Gothic and Finnish runs are not part of this goal.
+
+## 0. Order of work
+
+1. Do the one-time setup below while Ting-Ya runs a smoke test (six tasks, about 30 minutes) on the new corruptions, which have not run with NeuroDecipher yet.
+2. Ting-Ya posts in the group chat that the smoke test passed, with the commit to use. Only then submit your seed. If it fails, she fixes the code first, so nobody wastes GPU time.
+3. Everyone runs the **same commit**. Before you submit, `git pull` and check `git log -1 --format=%h` matches the one posted. Each result records its commit, GPU and run time, and
+   `scripts/sweep_status.py` warns when results come from different versions.
 
 ## 1. One-time setup (about 30 to 60 minutes, on a login node)
 
@@ -36,17 +48,22 @@ sacctmgr show assoc user=$USER format=account,partition,qos -P
 
 If yours differ, add `--account=... --partition=... --qos=...` to the `sbatch` commands below (flags on the command line override the script).
 
-## 2. Run your slice
+## 2. Run your seed
 
-From inside `harness-prototype/`, with your task numbers (for example slice 3):
+From inside `harness-prototype/`, with the Slurm array of your seed from the table above (for example Colin, seed 2):
 
 ```bash
 mkdir -p runs/slurm
-sbatch --array=64-85 slurm/pilot_axes.sbatch
+sbatch --array=10-29:3,43-107:3 slurm/pilot_axes.sbatch
 ```
 
-The default GPU is an A40. If none is free, ask for another that works with our PyTorch (A100 or V100): `sbatch --gres=gpu:v100:1 --array=64-85 slurm/pilot_axes.sbatch`.
-Do not use an L40S or H100. Check a first task before you queue the rest if you like (`--array=64`).
+To check the array without submitting anything, add `--test-only` to the `sbatch` command (it should list 29 tasks). The default GPU is an A40. If none is free, ask for another that works with our PyTorch (A100 or V100): `sbatch --gres=gpu:v100:1 --array=10-29:3,43-107:3 slurm/pilot_axes.sbatch`.
+Do not use an L40S or H100. Check a first task before you queue the rest if you like (for seed 2, `--array=10`).
+
+Time limits: every array task is its own job with its own allocation (3 hours in the script, a run takes about 20 minutes), so your share of 29 runs is not one long session and no
+single limit applies to all of it. Do not run the tasks in a loop inside an OnDemand session: that session is killed at its own limit (2 hours by default) and takes everything started in it. How many tasks run at once depends on
+how many GPUs you are allowed at the same time (`sacctmgr show qos coc-ice format=Name,MaxTRESPU,MaxJobsPU -P`); the rest wait in the queue. With 4 GPUs at once, 29 runs take about 2.5 hours; with 1, about 10 hours.
+Do not start several runs on the same GPU: they slow each other down (four at once took about 100 minutes each in the damage pilot).
 
 Watch it with `squeue -u $USER`. Each task writes its log to `runs/slurm/nd-axes-pilot_<jobid>_<task>.out` and its result to
 `runs/pilot_axes/ugaritic_<cell>_seed<N>/result.json`.
@@ -54,11 +71,11 @@ Watch it with `squeue -u $USER`. Each task writes its log to `runs/slurm/nd-axes
 ## 3. Check what finished
 
 ```bash
-python3 scripts/sweep_status.py --tasks 64-85
+python3 scripts/sweep_status.py --seed 2          # use your own seed
 ```
 
 It lists the missing tasks and prints the `sbatch` line to rerun just those (a task can fail on a node problem or a timeout; rerunning is safe,
-the run folder is rebuilt from scratch). If a task keeps failing, send the log file to Letitia.
+the run folder is rebuilt from scratch). If a task keeps failing, send the log file to Ting-Ya.
 
 ## 4. Put the results in the repo
 
@@ -68,14 +85,43 @@ Only the small `result.json` files go in the repo (about 1 KB each); checkpoints
 git checkout -b results-<your name>
 python3 scripts/collect_results.py
 git add results/pilot_axes
-git commit -m "Add sweep results for tasks 64-85"
+git commit -m "Add sweep results for seed 2"
 git push -u origin results-<your name>
 ```
 
-Then open a pull request from your branch. Each run writes its own folder, so two people's results never touch the same file and the pull requests
+If `git push` is refused (no write access to the repo), pack the files instead and send them to Ting-Ya, who unpacks them into `results/pilot_axes`:
+
+```bash
+tar czf results-<your name>.tgz -C results/pilot_axes .      # send this file
+# Ting-Ya: mkdir -p results/pilot_axes && tar xzf results-<name>.tgz -C results/pilot_axes
+```
+
+Otherwise open a pull request from your branch. Each run writes its own folder, so two people's results never touch the same file and the pull requests
 merge without conflicts. Do not edit other files in the same pull request.
 
-## 5. Aggregate (Letitia, after the pull requests are merged)
+## Handing over unfinished runs
+
+Every task is one independent run of about 20 minutes. A run is not resumed halfway: the job starts again from scratch, so nothing is lost or needed from the person who stops. What counts as done is a `result.json`
+in `results/pilot_axes/`. To hand over what is left, the person who stops:
+
+```bash
+scancel -u $USER                                   # stop their queued and running tasks, so nobody runs the same task twice
+python3 scripts/collect_results.py                 # then commit and push the finished results as in step 4
+python3 scripts/sweep_status.py --seed 1           # use your own seed; it prints the missing tasks and an sbatch line
+```
+
+and sends the `resubmit:` line to the teammate. The teammate needs the repo and the environment (setup above), the same commit, and then:
+
+```bash
+git pull
+python3 scripts/sweep_status.py --seed 1           # the same seed as the person who stopped; check the list matches
+sbatch --array=<the missing tasks> slurm/pilot_axes.sbatch
+```
+
+The seed and the cell fully define a run, so the result is the same kind of result whoever runs it (each result records the GPU and the commit). The teammate collects and commits these results on their own branch.
+Do not run a task that someone else is still running: both would write the same result file and the pull requests would conflict.
+
+## 5. Aggregate (Ting-Ya, after the pull requests are merged)
 
 ```bash
 git checkout main && git pull

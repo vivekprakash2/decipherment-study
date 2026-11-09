@@ -76,14 +76,16 @@ fi
 $PY -m harness.cli baseline --run-dir "$RUN" --method edit --pred-out "$RUN/edit_preds.tsv"
 $PY -m harness.cli evaluate --run-dir "$RUN" --pred "$RUN/edit_preds.tsv" --json > "$RUN/edit_eval.json"
 
-$PY - "$DATASET" "$CELL" "$AXIS" "$PARAMS" "$LEVEL" "$SEED" "$RUN" "$SECONDS" <<'PY'
+GPU_NAME=$(nvidia-smi --query-gpu=name --format=csv,noheader 2>/dev/null | head -1 || true)
+CODE_COMMIT=$(git rev-parse --short HEAD 2>/dev/null || echo unknown)
+$PY - "$DATASET" "$CELL" "$AXIS" "$PARAMS" "$LEVEL" "$SEED" "$RUN" "$SECONDS" "${GPU_NAME:-none}" "$CODE_COMMIT" <<'PY'
 import json, sys
 from pathlib import Path
-dataset, cell, axis, params, level, seed, run, seconds = sys.argv[1:]
+dataset, cell, axis, params, level, seed, run, seconds, gpu, commit = sys.argv[1:]
 run = Path(run)
 manifest = json.loads((run / 'manifest.json').read_text())
 result = {'dataset': dataset, 'cell': cell, 'axis': axis, 'params': params, 'level': float(level), 'seed': int(seed),
-          'seconds': int(seconds), 'corruption': manifest.get('axes', []), 'methods': {}}
+          'seconds': int(seconds), 'gpu': gpu, 'code_commit': commit, 'corruption': manifest.get('axes', []), 'methods': {}}
 for method, name in (('neurodecipher', 'nd_eval.json'), ('edit_distance', 'edit_eval.json')):
     p = run / name
     if p.exists():
