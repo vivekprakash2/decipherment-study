@@ -1,18 +1,22 @@
 # Running the sign-value and damage sweeps as a team
 
 Goal for 11/11: NeuroDecipher on Ugaritic–Hebrew, sign values and damage, 3 seeds per cell. That is **87 runs**: tasks 9 to 29 (sign values) and
-tasks 42 to 107 (damage) of `slurm/pilot_axes_grid.tsv`. Each run takes about 20 minutes alone on one GPU. The runs are independent, so we split
-the task numbers between us, each person runs their parts on their own PACE-ICE account, and everyone commits the small result files to this repo.
+tasks 42 to 107 (damage) of `slurm/pilot_axes_grid.tsv`. Each run takes about 20 minutes alone on one GPU. The runs are independent, so we split them three ways by **seed**: every person runs one seed of every cell, on their own PACE-ICE account, and everyone commits the small
+result files to this repo.
 
-| Part | Tasks | Runs | What it is | Who |
-|---|---|---|---|---|
-| Sign values | 9-29 | 21 | Bijective control; many-to-one and one-to-many at 25, 50, 75% of the signs | Ting-Ya |
-| Damage, contiguous | 42-59 | 18 | Lacunae marked at 5, 15%; lacunae unmarked at 10, 20, 30, 50% | Ting-Ya |
-| Damage, uniform | 60-83 | 24 | Marked and unmarked, each at 10, 20, 30, 50% | Soham |
-| Damage, edge | 84-107 | 24 | Marked and unmarked, each at 10, 20, 30, 50% | Colin |
+| Person | Seed | Runs | Slurm array |
+|---|---|---|---|
+| Ting-Ya | 1 | 29 | `9-29:3,42-107:3` |
+| Colin | 2 | 29 | `10-29:3,43-107:3` |
+| Soham | 3 | 29 | `11-29:3,44-107:3` |
 
-Everyone owns whole curves (every level and every seed of their parts), so the points of one curve are run by one person on one commit (each result also records its GPU). If the
-curves were cut across people, differences between people's setups could look like differences between levels. Ting-Ya's command is `--array=9-29,42-59`.
+Each share has 7 sign-value runs and 22 damage runs. The seed sets both the corruption and the model, so the three shares are three independent repeats of the whole sweep,
+and the average and the 95% interval of each cell come from the three people's runs. Why by seed and not by axis:
+
+- Any difference between people's setups (GPU type, node) lands on every cell equally, so it adds a little to the spread between seeds and can never look like a difference between levels.
+- If one person is late or a run fails, every curve still has the other two seeds. Splitting by axis would leave a whole curve empty.
+- Everyone sees all the cells early, so a problem with one kind of corruption shows up in all three shares at once.
+
 Contiguous marked damage at 10, 20, 30, 50% and the clean score are already in `results/damage_pilot/`.
 
 Only the Ugaritic–Hebrew data is needed, and `envs/pace_setup.sh` prepares it. The Gothic and Finnish runs are not part of this goal.
@@ -20,7 +24,7 @@ Only the Ugaritic–Hebrew data is needed, and `envs/pace_setup.sh` prepares it.
 ## 0. Order of work
 
 1. Do the one-time setup below while Ting-Ya runs a smoke test (six tasks, about 30 minutes) on the new corruptions, which have not run with NeuroDecipher yet.
-2. Ting-Ya posts in the group chat that the smoke test passed, with the commit to use. Only then submit your parts. If it fails, she fixes the code first, so nobody wastes GPU time.
+2. Ting-Ya posts in the group chat that the smoke test passed, with the commit to use. Only then submit your seed. If it fails, she fixes the code first, so nobody wastes GPU time.
 3. Everyone runs the **same commit**. Before you submit, `git pull` and check `git log -1 --format=%h` matches the one posted. Each result records its commit, GPU and run time, and
    `scripts/sweep_status.py` warns when results come from different versions.
 
@@ -44,17 +48,17 @@ sacctmgr show assoc user=$USER format=account,partition,qos -P
 
 If yours differ, add `--account=... --partition=... --qos=...` to the `sbatch` commands below (flags on the command line override the script).
 
-## 2. Run your parts
+## 2. Run your seed
 
-From inside `harness-prototype/`, with your task numbers (Ting-Ya's two parts are `--array=9-29,42-59`) (for example the uniform damage part):
+From inside `harness-prototype/`, with the Slurm array of your seed from the table above (for example Colin, seed 2):
 
 ```bash
 mkdir -p runs/slurm
-sbatch --array=60-83 slurm/pilot_axes.sbatch
+sbatch --array=10-29:3,43-107:3 slurm/pilot_axes.sbatch
 ```
 
-The default GPU is an A40. If none is free, ask for another that works with our PyTorch (A100 or V100): `sbatch --gres=gpu:v100:1 --array=60-83 slurm/pilot_axes.sbatch`.
-Do not use an L40S or H100. Check a first task before you queue the rest if you like (`--array=64`).
+To check the array without submitting anything, add `--test-only` to the `sbatch` command (it should list 29 tasks). The default GPU is an A40. If none is free, ask for another that works with our PyTorch (A100 or V100): `sbatch --gres=gpu:v100:1 --array=10-29:3,43-107:3 slurm/pilot_axes.sbatch`.
+Do not use an L40S or H100. Check a first task before you queue the rest if you like (for seed 2, `--array=10`).
 
 Watch it with `squeue -u $USER`. Each task writes its log to `runs/slurm/nd-axes-pilot_<jobid>_<task>.out` and its result to
 `runs/pilot_axes/ugaritic_<cell>_seed<N>/result.json`.
@@ -62,7 +66,7 @@ Watch it with `squeue -u $USER`. Each task writes its log to `runs/slurm/nd-axes
 ## 3. Check what finished
 
 ```bash
-python3 scripts/sweep_status.py --tasks 60-83
+python3 scripts/sweep_status.py --seed 2          # use your own seed
 ```
 
 It lists the missing tasks and prints the `sbatch` line to rerun just those (a task can fail on a node problem or a timeout; rerunning is safe,
@@ -76,7 +80,7 @@ Only the small `result.json` files go in the repo (about 1 KB each); checkpoints
 git checkout -b results-<your name>
 python3 scripts/collect_results.py
 git add results/pilot_axes
-git commit -m "Add sweep results for tasks 60-83"
+git commit -m "Add sweep results for seed 2"
 git push -u origin results-<your name>
 ```
 

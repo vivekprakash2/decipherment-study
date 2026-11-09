@@ -35,6 +35,16 @@ def test_task_ranges_round_trip():
     assert status.parse_tasks(status.compress([1, 2, 4, 7, 8])) == [1, 2, 4, 7, 8]
 
 
+def test_task_steps_and_seed_shares_cover_the_scope_exactly_once():
+    assert status.parse_tasks('9-29:3') == [9, 12, 15, 18, 21, 24, 27]
+    rows = status.read_grid(ROOT / 'slurm/pilot_axes_grid.tsv')
+    shares = [status.parse_tasks(spec) for spec in ('9-29:3,42-107:3', '10-29:3,43-107:3', '11-29:3,44-107:3')]
+    assert sorted(t for share in shares for t in share) == status.parse_tasks(status.DEFAULT_TASKS)
+    assert [len(share) for share in shares] == [29, 29, 29]
+    for seed, share in zip('123', shares):
+        assert {rows[t]['seed'] for t in share} == {seed}
+
+
 def test_default_scope_is_the_87_ugaritic_sign_and_damage_runs():
     rows = status.read_grid(ROOT / 'slurm/pilot_axes_grid.tsv')
     tasks = set(status.parse_tasks(status.DEFAULT_TASKS))
