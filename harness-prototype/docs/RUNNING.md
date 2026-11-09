@@ -6,15 +6,22 @@ the task numbers between us, each person runs a slice on their own PACE-ICE acco
 
 | Slice | Tasks | Runs | What it is | Who |
 |---|---|---|---|---|
-| 1 | 9-29 | 21 | Sign values: bijective control; many-to-one and one-to-many at 25, 50, 75% of the signs | |
-| 2 | 42-63 | 22 | Damage: contiguous marked 5, 15%; contiguous unmarked; uniform marked (first part) | |
-| 3 | 64-85 | 22 | Damage: uniform marked (rest); uniform unmarked; edge marked (first part) | |
-| 4 | 86-107 | 22 | Damage: edge marked (rest); edge unmarked | |
+| 1 | 9-29 | 21 | Sign values: bijective control; many-to-one and one-to-many at 25, 50, 75% of the signs | Letitia |
+| 2 | 42-63 | 22 | Damage: contiguous marked 5, 15%; contiguous unmarked; uniform marked (first part) | Soham |
+| 3 | 64-85 | 22 | Damage: uniform marked (rest); uniform unmarked; edge marked (first part) | Letitia |
+| 4 | 86-107 | 22 | Damage: edge marked (rest); edge unmarked | Colin |
 
 The slices are equal in size, so one cell's three seeds may be split between two people; that does not matter, every run is independent.
 Contiguous marked damage at 10, 20, 30, 50% and the clean score are already in `results/damage_pilot/`.
 
 Only the Ugaritic–Hebrew data is needed, and `envs/pace_setup.sh` prepares it. The Gothic and Finnish runs are not part of this goal.
+
+## 0. Order of work
+
+1. Do the one-time setup below while Letitia runs a smoke test (six tasks, about 30 minutes) on the new corruptions, which have not run with NeuroDecipher yet.
+2. Letitia posts in the group chat that the smoke test passed, with the commit to use. Only then submit your slice. If it fails, she fixes the code first, so nobody wastes GPU time.
+3. Everyone runs the **same commit**. Before you submit, `git pull` and check `git log -1 --format=%h` matches the one posted. Each result records its commit, GPU and run time, and
+   `scripts/sweep_status.py` warns when results come from different versions.
 
 ## 1. One-time setup (about 30 to 60 minutes, on a login node)
 
@@ -72,7 +79,14 @@ git commit -m "Add sweep results for tasks 64-85"
 git push -u origin results-<your name>
 ```
 
-Then open a pull request from your branch. Each run writes its own folder, so two people's results never touch the same file and the pull requests
+If `git push` is refused (no write access to the repo), pack the files instead and send them to Letitia, who unpacks them into `results/pilot_axes`:
+
+```bash
+tar czf results-<your name>.tgz -C results/pilot_axes .      # send this file
+# Letitia: mkdir -p results/pilot_axes && tar xzf results-<name>.tgz -C results/pilot_axes
+```
+
+Otherwise open a pull request from your branch. Each run writes its own folder, so two people's results never touch the same file and the pull requests
 merge without conflicts. Do not edit other files in the same pull request.
 
 ## 5. Aggregate (Letitia, after the pull requests are merged)
