@@ -109,13 +109,14 @@ def main(argv=None):
     commits, gpus = {}, {}
     for row in done:
         result = find_result([args.results, args.runs], run_name(row))
-        commits[result.get('code_commit', 'not recorded')] = commits.get(result.get('code_commit', 'not recorded'), 0) + 1
+        version = result.get('code_version') or result.get('code_commit', 'not recorded')   # content-based when recorded
+        commits[version] = commits.get(version, 0) + 1
         gpus[result.get('gpu', 'not recorded')] = gpus.get(result.get('gpu', 'not recorded'), 0) + 1
     if done:
-        print('code commits: ' + ', '.join(f'{c} ({n} runs)' for c, n in sorted(commits.items())))
+        print('code versions: ' + ', '.join(f'{c} ({n} runs)' for c, n in sorted(commits.items())))
         print('GPUs: ' + ', '.join(f'{g} ({n} runs)' for g, n in sorted(gpus.items())))
         if len(commits) > 1:
-            print('warning: results come from more than one code version; everyone should run the same commit (docs/RUNNING.md)')
+            print('warning: results come from more than one code version; everyone should run the same code version (docs/RUNNING.md)')
     if missing:
         print('missing tasks: ' + compress(int(r['task']) for r in missing))
         print('resubmit:  sbatch --array=' + compress(int(r['task']) for r in missing) + ' slurm/pilot_axes.sbatch')

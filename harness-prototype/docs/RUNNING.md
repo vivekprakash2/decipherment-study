@@ -25,8 +25,8 @@ Only the Ugaritic–Hebrew data is needed, and `envs/pace_setup.sh` prepares it.
 
 1. Do the one-time setup below while Ting-Ya runs a smoke test (six tasks, about 30 minutes) on the new corruptions, which have not run with NeuroDecipher yet.
 2. Ting-Ya posts in the group chat that the smoke test passed, with the commit to use. Only then submit your seed. If it fails, she fixes the code first, so nobody wastes GPU time.
-3. Everyone runs the **same commit**. Before you submit, `git pull` and check `git log -1 --format=%h` matches the one posted. Each result records its commit, GPU and run time, and
-   `scripts/sweep_status.py` warns when results come from different versions.
+3. Everyone runs the **same code**. Before you submit, `git pull`, so you have the latest `main` (Ting-Ya posts the merge commit). Each result records a code version (a hash of the harness, the adapter, the job script, the grid and the
+   patches, so it is the same in any copy of the repo), the commit, the GPU and the run time. `scripts/sweep_status.py` warns when results come from different code versions.
 
 ## 1. One-time setup (about 30 to 60 minutes, on a login node)
 
@@ -110,7 +110,7 @@ python3 scripts/collect_results.py                 # then commit and push the fi
 python3 scripts/sweep_status.py --seed 1           # use your own seed; it prints the missing tasks and an sbatch line
 ```
 
-and sends the `resubmit:` line to the teammate. The teammate needs the repo and the environment (setup above), the same commit, and then:
+and sends the `resubmit:` line to the teammate. The teammate needs the repo and the environment (setup above), the same code version (see the order of work), and then:
 
 ```bash
 git pull
