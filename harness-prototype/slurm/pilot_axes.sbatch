@@ -45,6 +45,15 @@ ROW=$(awk -F'\t' -v t="$TASK" 'NR > 1 && $1 == t' "$GRID")
 [[ -n "$ROW" ]] || { echo "task $TASK is not in $GRID" >&2; exit 1; }
 IFS=$'\t' read -r _ DATASET CELL AXIS PARAMS LEVEL SEED COGFILE LOST KNOWN INC <<< "$ROW"
 
+BASE="${SWEEP_BASE:-runs/pilot_axes}"
+RUN="$BASE/${DATASET}_${CELL}_seed${SEED}"
+# Submitting the same array again is safe: a run that already has a NeuroDecipher result is skipped (set FORCE=1 to redo it).
+# A run that was cut off has no result.json and starts again from scratch. Do not resubmit while the same tasks are still queued or running.
+if [[ "${FORCE:-0}" != "1" && "${SKIP_NEUROD:-0}" != "1" && -f "$RUN/result.json" ]] && grep -q '"neurodecipher"' "$RUN/result.json"; then
+  echo "task $TASK: $DATASET $CELL seed $SEED is already done, skipping"
+  exit 0
+fi
+
 case "$DATASET" in
   ugaritic) COG="${UGARITIC_DIR:-data/raw/ugaritic_hebrew}/$COGFILE" ;;
   gothic)   COG="${GOTHIC_DIR:-data/raw/gothic}/$COGFILE" ;;
@@ -61,8 +70,6 @@ esac
 INC_ARGS=()
 if [[ "$INC" != "50" ]]; then INC_ARGS=(--inc "$INC"); fi
 
-BASE="${SWEEP_BASE:-runs/pilot_axes}"
-RUN="$BASE/${DATASET}_${CELL}_seed${SEED}"
 mkdir -p "$BASE"
 rm -rf "$RUN"
 echo "task $TASK: $DATASET $CELL ($AXIS $PARAMS), seed $SEED, on $(hostname), GPU: $(nvidia-smi --query-gpu=name --format=csv,noheader 2>/dev/null | head -1 || echo none)"
@@ -78,14 +85,19 @@ $PY -m harness.cli evaluate --run-dir "$RUN" --pred "$RUN/edit_preds.tsv" --json
 
 GPU_NAME=$(nvidia-smi --query-gpu=name --format=csv,noheader 2>/dev/null | head -1 || true)
 CODE_COMMIT=$(git rev-parse --short HEAD 2>/dev/null || echo unknown)
-$PY - "$DATASET" "$CELL" "$AXIS" "$PARAMS" "$LEVEL" "$SEED" "$RUN" "$SECONDS" "${GPU_NAME:-none}" "$CODE_COMMIT" <<'PY'
+# A version of the code that depends on its content, not on the commit, so a copy of the code in another repo gives the same value.
+# It covers the harness, the adapter, this script and the grid, the patches and the pinned third-party commits; "-edited" means local changes.
+CODE_VERSION=$( (git rev-parse HEAD:./harness HEAD:./adapters HEAD:./patches HEAD:./slurm/pilot_axes.sbatch HEAD:./slurm/pilot_axes_grid.tsv \
+  HEAD:./third_party/MANIFEST.tsv 2>/dev/null | git hash-object --stdin | cut -c1-8) || echo unknown)
+if ! git diff --quiet HEAD -- harness adapters patches slurm third_party/MANIFEST.tsv 2>/dev/null; then CODE_VERSION="${CODE_VERSION}-edited"; fi
+$PY - "$DATASET" "$CELL" "$AXIS" "$PARAMS" "$LEVEL" "$SEED" "$RUN" "$SECONDS" "${GPU_NAME:-none}" "$CODE_COMMIT" "$CODE_VERSION" <<'PY'
 import json, sys
 from pathlib import Path
-dataset, cell, axis, params, level, seed, run, seconds, gpu, commit = sys.argv[1:]
+dataset, cell, axis, params, level, seed, run, seconds, gpu, commit, version = sys.argv[1:]
 run = Path(run)
 manifest = json.loads((run / 'manifest.json').read_text())
 result = {'dataset': dataset, 'cell': cell, 'axis': axis, 'params': params, 'level': float(level), 'seed': int(seed),
-          'seconds': int(seconds), 'gpu': gpu, 'code_commit': commit, 'corruption': manifest.get('axes', []), 'methods': {}}
+          'seconds': int(seconds), 'gpu': gpu, 'code_commit': commit, 'code_version': version, 'corruption': manifest.get('axes', []), 'methods': {}}
 for method, name in (('neurodecipher', 'nd_eval.json'), ('edit_distance', 'edit_eval.json')):
     p = run / name
     if p.exists():

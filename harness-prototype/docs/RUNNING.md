@@ -1,6 +1,6 @@
 # Running the sign-value and damage sweeps as a team
 
-Goal for 11/11: NeuroDecipher on Ugaritic–Hebrew, sign values and damage, 3 seeds per cell. That is **87 runs**: tasks 9 to 29 (sign values) and
+Goal for 11/11: the sign-value and damage sweeps with NeuroDecipher on Ugaritic–Hebrew (3 seeds per cell), and the segmentation sweep (explained below). That is **87 runs**: tasks 9 to 29 (sign values) and
 tasks 42 to 107 (damage) of `slurm/pilot_axes_grid.tsv`. Each run takes about 20 minutes alone on one GPU. The runs are independent, so we split them three ways by **seed**: every person runs one seed of every cell, on their own PACE-ICE account, and everyone commits the small
 result files to this repo.
 
@@ -19,14 +19,15 @@ and the average and the 95% interval of each cell come from the three people's r
 
 Contiguous marked damage at 10, 20, 30, 50% and the clean score are already in `results/damage_pilot/`.
 
-Only the Ugaritic–Hebrew data is needed, and `envs/pace_setup.sh` prepares it. The Gothic and Finnish runs are not part of this goal.
+Segmentation is part of the 11/11 goal too, but not part of these GPU runs: NeuroDecipher reads lists of words and cannot read text with the spaces removed, so there is nothing for it to run.
+The segmentation sweep was run with an edit-distance span matcher on Ugaritic running text (18 CPU runs, about 5 minutes; results and the script are in `results/segmentation_ref/`), and the report states that NeuroDecipher cannot take that input.
+Only the Ugaritic–Hebrew data is needed for the runs below, and `envs/pace_setup.sh` prepares it. The size, relatedness (Gothic) and Finnish runs are not part of this goal.
 
 ## 0. Order of work
 
-1. Do the one-time setup below while Ting-Ya runs a smoke test (six tasks, about 30 minutes) on the new corruptions, which have not run with NeuroDecipher yet.
-2. Ting-Ya posts in the group chat that the smoke test passed, with the commit to use. Only then submit your seed. If it fails, she fixes the code first, so nobody wastes GPU time.
-3. Everyone runs the **same commit**. Before you submit, `git pull` and check `git log -1 --format=%h` matches the one posted. Each result records its commit, GPU and run time, and
-   `scripts/sweep_status.py` warns when results come from different versions.
+1. The smoke test (six tasks covering sign values and every damage pattern) passed on 2026-11-09, so you can submit as soon as your setup is done.
+2. Everyone runs the **same code**. Before you submit, `git pull`, so you have the latest `main`. Each result records a code version (a hash of the harness, the adapter, the job script, the grid and the
+   patches, so it is the same in any copy of the repo), the commit, the GPU and the run time. `scripts/sweep_status.py` warns when results come from different code versions.
 
 ## 1. One-time setup (about 30 to 60 minutes, on a login node)
 
@@ -74,8 +75,12 @@ Watch it with `squeue -u $USER`. Each task writes its log to `runs/slurm/nd-axes
 python3 scripts/sweep_status.py --seed 2          # use your own seed
 ```
 
-It lists the missing tasks and prints the `sbatch` line to rerun just those (a task can fail on a node problem or a timeout; rerunning is safe,
-the run folder is rebuilt from scratch). If a task keeps failing, send the log file to Ting-Ya.
+It lists the missing tasks and prints the `sbatch` line to rerun just those (a task can fail on a node problem or a timeout).
+
+**If tasks were cut off:** a queued job keeps running when you close your terminal or browser; only a time limit or a node failure kills a task. A killed task has no result and
+starts again from scratch (a run is not resumed halfway). Check that none of your tasks are still queued or running (`squeue -u $USER`), then submit the same command again:
+runs that already have a result are skipped (the log says "already done, skipping"), and only the missing ones run. Never submit while the same tasks are still queued or running: two jobs would write the same run folder.
+Set `FORCE=1` in front of the command to redo finished runs on purpose. If a task keeps failing, send the log file to Ting-Ya.
 
 ## 4. Put the results in the repo
 
@@ -110,7 +115,7 @@ python3 scripts/collect_results.py                 # then commit and push the fi
 python3 scripts/sweep_status.py --seed 1           # use your own seed; it prints the missing tasks and an sbatch line
 ```
 
-and sends the `resubmit:` line to the teammate. The teammate needs the repo and the environment (setup above), the same commit, and then:
+and sends the `resubmit:` line to the teammate. The teammate needs the repo and the environment (setup above), the same code version (see the order of work), and then:
 
 ```bash
 git pull
