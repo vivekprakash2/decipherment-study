@@ -2,16 +2,17 @@
 
 Goal for 11/11: NeuroDecipher on Ugaritic–Hebrew, sign values and damage, 3 seeds per cell. That is **87 runs**: tasks 9 to 29 (sign values) and
 tasks 42 to 107 (damage) of `slurm/pilot_axes_grid.tsv`. Each run takes about 20 minutes alone on one GPU. The runs are independent, so we split
-the task numbers between us, each person runs a slice on their own PACE-ICE account, and everyone commits the small result files to this repo.
+the task numbers between us, each person runs their parts on their own PACE-ICE account, and everyone commits the small result files to this repo.
 
-| Slice | Tasks | Runs | What it is | Who |
+| Part | Tasks | Runs | What it is | Who |
 |---|---|---|---|---|
-| 1 | 9-29 | 21 | Sign values: bijective control; many-to-one and one-to-many at 25, 50, 75% of the signs | Letitia |
-| 2 | 42-63 | 22 | Damage: contiguous marked 5, 15%; contiguous unmarked; uniform marked (first part) | Soham |
-| 3 | 64-85 | 22 | Damage: uniform marked (rest); uniform unmarked; edge marked (first part) | Letitia |
-| 4 | 86-107 | 22 | Damage: edge marked (rest); edge unmarked | Colin |
+| Sign values | 9-29 | 21 | Bijective control; many-to-one and one-to-many at 25, 50, 75% of the signs | Letitia |
+| Damage, contiguous | 42-59 | 18 | Lacunae marked at 5, 15%; lacunae unmarked at 10, 20, 30, 50% | Letitia |
+| Damage, uniform | 60-83 | 24 | Marked and unmarked, each at 10, 20, 30, 50% | Soham |
+| Damage, edge | 84-107 | 24 | Marked and unmarked, each at 10, 20, 30, 50% | Colin |
 
-The slices are equal in size, so one cell's three seeds may be split between two people; that does not matter, every run is independent.
+Everyone owns whole curves (every level and every seed of their parts), so the points of one curve are run by one person on one commit (each result also records its GPU). If the
+curves were cut across people, differences between people's setups could look like differences between levels. Letitia's command is `--array=9-29,42-59`.
 Contiguous marked damage at 10, 20, 30, 50% and the clean score are already in `results/damage_pilot/`.
 
 Only the Ugaritic–Hebrew data is needed, and `envs/pace_setup.sh` prepares it. The Gothic and Finnish runs are not part of this goal.
@@ -19,7 +20,7 @@ Only the Ugaritic–Hebrew data is needed, and `envs/pace_setup.sh` prepares it.
 ## 0. Order of work
 
 1. Do the one-time setup below while Letitia runs a smoke test (six tasks, about 30 minutes) on the new corruptions, which have not run with NeuroDecipher yet.
-2. Letitia posts in the group chat that the smoke test passed, with the commit to use. Only then submit your slice. If it fails, she fixes the code first, so nobody wastes GPU time.
+2. Letitia posts in the group chat that the smoke test passed, with the commit to use. Only then submit your parts. If it fails, she fixes the code first, so nobody wastes GPU time.
 3. Everyone runs the **same commit**. Before you submit, `git pull` and check `git log -1 --format=%h` matches the one posted. Each result records its commit, GPU and run time, and
    `scripts/sweep_status.py` warns when results come from different versions.
 
@@ -43,16 +44,16 @@ sacctmgr show assoc user=$USER format=account,partition,qos -P
 
 If yours differ, add `--account=... --partition=... --qos=...` to the `sbatch` commands below (flags on the command line override the script).
 
-## 2. Run your slice
+## 2. Run your parts
 
-From inside `harness-prototype/`, with your task numbers (for example slice 3):
+From inside `harness-prototype/`, with your task numbers (Letitia's two parts are `--array=9-29,42-59`) (for example the uniform damage part):
 
 ```bash
 mkdir -p runs/slurm
-sbatch --array=64-85 slurm/pilot_axes.sbatch
+sbatch --array=60-83 slurm/pilot_axes.sbatch
 ```
 
-The default GPU is an A40. If none is free, ask for another that works with our PyTorch (A100 or V100): `sbatch --gres=gpu:v100:1 --array=64-85 slurm/pilot_axes.sbatch`.
+The default GPU is an A40. If none is free, ask for another that works with our PyTorch (A100 or V100): `sbatch --gres=gpu:v100:1 --array=60-83 slurm/pilot_axes.sbatch`.
 Do not use an L40S or H100. Check a first task before you queue the rest if you like (`--array=64`).
 
 Watch it with `squeue -u $USER`. Each task writes its log to `runs/slurm/nd-axes-pilot_<jobid>_<task>.out` and its result to
@@ -61,7 +62,7 @@ Watch it with `squeue -u $USER`. Each task writes its log to `runs/slurm/nd-axes
 ## 3. Check what finished
 
 ```bash
-python3 scripts/sweep_status.py --tasks 64-85
+python3 scripts/sweep_status.py --tasks 60-83
 ```
 
 It lists the missing tasks and prints the `sbatch` line to rerun just those (a task can fail on a node problem or a timeout; rerunning is safe,
@@ -75,7 +76,7 @@ Only the small `result.json` files go in the repo (about 1 KB each); checkpoints
 git checkout -b results-<your name>
 python3 scripts/collect_results.py
 git add results/pilot_axes
-git commit -m "Add sweep results for tasks 64-85"
+git commit -m "Add sweep results for tasks 60-83"
 git push -u origin results-<your name>
 ```
 
