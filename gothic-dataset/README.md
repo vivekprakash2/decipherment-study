@@ -16,12 +16,6 @@ python3 -m pytest -q tests                      # needs pytest
 
 Standard library only (except pytest for the tests). Parameters: `--pairs` (pairs in the noisy file), `--seed`, `--min-len`, and the paired fractions used for the noise (default: those of the small Ugaritic file, so a bigger file can be regenerated later by changing `--pairs`).
 
-## Using the files (team repo)
-
-The `.cog` files in `out/` are the datasets; `out/SHA256SUMS` has their checksums (`cd out && shasum -a 256 -c SHA256SUMS`). The `.cog` files are small, so they are committed here, while `raw/` (about 290 MB of downloads) is not and is recreated by `scripts/fetch_raw.sh`. The root `.gitignore` of this repo ignores `data/*`, which is why the files live under `gothic-dataset/out/` and not under `data/`.
-
-Which file the sweeps use is still open. The current recommendation is `got-non.lemma.pairs_only.cog` (866 pairs, no unpaired words); the relatedness files are the `*.common.pairs_only.cog` and `*.common.single.pairs_only.cog` ones. With more than about 450 cognates, the NeuroDecipher adapter needs `--inc auto`. Fill in the last column of `out/got-non.lemma.spotcheck.tsv` (y/n) for the pairs assigned to you.
-
 ## What it builds (`out/`)
 
 | File | Contents |
@@ -38,9 +32,19 @@ Which file the sweeps use is still open. The current recommendation is `got-non.
 | `AUDIT_*.md` | Output of `audit_cog.py` |
 | `got-{non,ang,pgmc}.common.pairs_only.cog` | The relatedness files: the same 717 Gothic words against Old Norse, Old English and Proto-Germanic (noiseless) |
 | `got-{non,ang,pgmc}.common.single.pairs_only.cog` | The same rows with one randomly chosen cognate per Gothic word, so the known vocabularies are about equal (688, 697 and 705 words) |
+| `spotcheck/<name>.tsv` | One person's share of the 50-word gold check, to fill in (see below) |
 | `got-common.provenance.tsv`, `got-common.spotcheck.tsv`, `got-common.manifest.json` | Part of speech and cognate counts per Gothic word; 50 random words with their cognates in all three languages, to check by hand; parameters, counts and the input checksum |
 
 Use it with the harness as `--lost got --known non`.
+
+## Checking the gold by hand
+
+The cognates were built automatically, so the study's claim that evaluation is exact rests on them being right. `out/got-common.spotcheck.tsv` has 50 random
+Gothic words with their Old Norse, Old English and Proto-Germanic cognates. `scripts/spotcheck.py split` shares the rows out in blocks, one file per person in
+`out/spotcheck/` (Letitia, Colin, Soham, Vivek: 13, 13, 12, 12 rows). Open your file and fill in `correct (y/n/?)` and `note` for every row, following the steps in
+`python3 scripts/spotcheck.py --help` (search the word on en.wiktionary.org, read the etymology, put y if every listed form comes from the same root). Commit only your
+own file, on your own branch, and open a pull request. `python3 scripts/spotcheck.py summarize` adds up everyone's answers. If more than 10% of the checked words are wrong,
+the filters are tightened and the files rebuilt. The sample is drawn from the 717 words of the relatedness files, so it does not cover the other 149 words of the 866-pair Old Norse file.
 
 ## Rules (decided 2026-10-23)
 
