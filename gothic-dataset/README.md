@@ -9,6 +9,7 @@ bash scripts/fetch_raw.sh                       # downloads about 300 MB into ra
 python3 scripts/build_lemma.py --pairs 250 --seed 0     # lemma-level files
 python3 scripts/build_stem.py --seed 0                   # stem-level files, from the same words
 python3 scripts/evaluate_stemmers.py                     # checks the stemmers against attested inflected forms
+python3 scripts/build_relatedness.py --seed 0         # Old Norse, Old English and Proto-Germanic files on one common set of Gothic words
 python3 scripts/audit_cog.py out/got-non.lemma.noisy.cog --provenance out/got-non.lemma.provenance.tsv
 python3 -m pytest -q tests                      # needs pytest
 ```
@@ -17,9 +18,9 @@ Standard library only (except pytest for the tests). Parameters: `--pairs` (pair
 
 ## Using the files (team repo)
 
-The four `.cog` files in `out/` are the datasets; `out/SHA256SUMS` has their checksums (`cd out && shasum -a 256 -c SHA256SUMS`). The `.cog` files are small, so they are committed here, while `raw/` (about 290 MB of downloads) is not and is recreated by `scripts/fetch_raw.sh`. The root `.gitignore` of this repo ignores `data/*`, which is why the files live under `gothic-dataset/out/` and not under `data/`.
+The `.cog` files in `out/` are the datasets; `out/SHA256SUMS` has their checksums (`cd out && shasum -a 256 -c SHA256SUMS`). The `.cog` files are small, so they are committed here, while `raw/` (about 290 MB of downloads) is not and is recreated by `scripts/fetch_raw.sh`. The root `.gitignore` of this repo ignores `data/*`, which is why the files live under `gothic-dataset/out/` and not under `data/`.
 
-Which file the sweeps use is still open. The current recommendation is `got-non.lemma.pairs_only.cog` (866 pairs, no unpaired words). With more than about 450 cognates, the NeuroDecipher adapter needs `--inc auto`. Fill in the last column of `out/got-non.lemma.spotcheck.tsv` (y/n) for the pairs assigned to you.
+Which file the sweeps use is still open. The current recommendation is `got-non.lemma.pairs_only.cog` (866 pairs, no unpaired words); the relatedness files are the `*.common.pairs_only.cog` ones. With more than about 450 cognates, the NeuroDecipher adapter needs `--inc auto`. Fill in the last column of `out/got-non.lemma.spotcheck.tsv` (y/n) for the pairs assigned to you.
 
 ## What it builds (`out/`)
 
@@ -35,6 +36,8 @@ Which file the sweeps use is still open. The current recommendation is `got-non.
 | `got-non.stem.provenance.tsv`, `got-non.stem.manifest.json` | For each stem, the lemmas it came from; counts and the stemmer rules |
 | `stemmer_eval.md` | How well the stemmers match attested inflected forms |
 | `AUDIT_*.md` | Output of `audit_cog.py` |
+| `got-{non,ang,pgmc}.common.pairs_only.cog` | The relatedness files: the same 717 Gothic words against Old Norse, Old English and Proto-Germanic (noiseless) |
+| `got-common.provenance.tsv`, `got-common.spotcheck.tsv`, `got-common.manifest.json` | Part of speech and cognate counts per Gothic word; 50 random words with their cognates in all three languages, to check by hand; parameters, counts and the input checksum |
 
 Use it with the harness as `--lost got --known non`.
 
@@ -56,6 +59,22 @@ matches for about 77% of Gothic and 80% of Old Norse nouns and adjectives, again
 covers nouns and adjectives only (strong verbs change their vowels, so the verb endings are untested), and it counts a
 vowel as part of the stem whenever every case form keeps it. Treat the stems as a rough approximation, not as linguistics.
 Luo's stemmer code was read as a reference only (it has no license), and no code is copied.
+
+## Relatedness files
+
+`scripts/build_relatedness.py` changes the known language and keeps the Gothic side fixed, for the relatedness axis. Only Gothic words with a cognate in all three known languages are used (717 words), so every file has the same Gothic words in the same row order, and only the known language differs. The cognates come from the same Proto-Germanic descendants trees as before; for Proto-Germanic as the known language the cognate is the tree's headword. The files are noiseless only, and the script reads only the Proto-Germanic extract and the UD corpus.
+
+| File | Known words | Symbols | Cognates per Gothic word (mean) |
+|---|---|---|---|
+| `got-non.common.pairs_only.cog` (Old Norse) | 924 | 41 | 1.35 |
+| `got-ang.common.pairs_only.cog` (Old English) | 1,487 | 36 | 2.13 |
+| `got-pgmc.common.pairs_only.cog` (Proto-Germanic) | 724 | 30 | 1.03 |
+
+Things to state when using them:
+- The three known vocabularies differ in size and in how many spellings each Gothic word has. Luo 2021 chose roughly equal numbers of known stems for its closeness experiments; these files are not equalized, so a difference between languages also reflects vocabulary size and ambiguity.
+- Spelling follows Wiktionary, lowercased: Old English keeps macrons and dotted consonants (57% of its words contain a letter outside a-z), Proto-Germanic keeps its macrons. `--strip-marks` removes all combining marks on every language.
+- The Old Norse file is a subset of `got-non.lemma.pairs_only.cog` (866 pairs) with identical cognates.
+- Latin (needs the Proto-Indo-European extract, a new download) and the unrelated Finnish control (no cognates, so it needs its own scoring rule) are not built.
 
 ## Sources and licenses
 
