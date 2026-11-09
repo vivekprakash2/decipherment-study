@@ -41,7 +41,7 @@ Use it with the harness as `--lost got --known non`.
 
 The cognates were built automatically, so the study's claim that evaluation is exact rests on them being right. `out/got-common.spotcheck.tsv` has 50 random
 Gothic words with their Old Norse, Old English and Proto-Germanic cognates. `scripts/spotcheck.py split` shares the rows out in blocks, one file per person in
-`out/spotcheck/` (Ting-Ya, Colin, Soham: 17, 17, 16 rows). Open your file and fill in `correct (y/n/?)` and `note` for every row, following the steps in
+`out/spotcheck/` (Vivek: all 50 rows). Open your file and fill in `correct (y/n/?)` and `note` for every row, following the steps in
 `python3 scripts/spotcheck.py --help` (search the word on en.wiktionary.org, read the etymology, put y if every listed form comes from the same root). Commit only your
 own file, on your own branch, and open a pull request. `python3 scripts/spotcheck.py summarize` adds up everyone's answers. If more than 10% of the checked words are wrong,
 the filters are tightened and the files rebuilt. The sample is drawn from the 717 words of the relatedness files, so it does not cover the other 149 words of the 866-pair Old Norse file.

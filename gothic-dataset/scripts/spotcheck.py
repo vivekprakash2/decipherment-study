@@ -1,6 +1,6 @@
 """Share out the 50-word gold check between people, and add up their answers.
 
-    python3 scripts/spotcheck.py split --names Ting-Ya Colin Soham # writes out/spotcheck/<name>.tsv, one block of rows each
+    python3 scripts/spotcheck.py split --names Vivek # writes out/spotcheck/<name>.tsv, one block of rows each
     python3 scripts/spotcheck.py summarize [--write]                         # reads every out/spotcheck/*.tsv
 
 The sheet is out/got-common.spotcheck.tsv: 50 random Gothic words of the relatedness files, each with its cognates in Old Norse, Old English
