@@ -1,0 +1,47 @@
+{
+  "dataset": "ugaritic",
+  "cell": "edge_unmarked_0.5",
+  "axis": "damage",
+  "params": "rate=0.5,pattern=edge,marked=false",
+  "level": 0.5,
+  "seed": 5,
+  "seconds": 961,
+  "gpu": "Tesla V100-PCIE-16GB",
+  "code_commit": "0b798cc",
+  "code_version": "613fa728",
+  "corruption": [
+    {
+      "axis": "damage",
+      "rate": 0.5,
+      "pattern": "edge",
+      "marked": false,
+      "seed": 5,
+      "realized_rate": 0.5057073676928399,
+      "words_before": 735,
+      "words_after": 733,
+      "scored_before": 221,
+      "scored_after": 220,
+      "collisions": 469
+    }
+  ],
+  "methods": {
+    "neurodecipher": {
+      "n_scored": 221,
+      "n_dropped": 1,
+      "n_pool": 4103,
+      "A@1": 0.0,
+      "A@10": 0.00904977375565611,
+      "MRR": 0.0022624434389140274,
+      "floor_A@10": 0.0033499248089319702
+    },
+    "edit_distance": {
+      "n_scored": 221,
+      "n_dropped": 1,
+      "n_pool": 4103,
+      "A@1": 0.013574660633484163,
+      "A@10": 0.14027149321266968,
+      "MRR": 0.0448448610213316,
+      "floor_A@10": 0.0033499248089319702
+    }
+  }
+}

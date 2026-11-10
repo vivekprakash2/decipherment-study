@@ -5,7 +5,9 @@
 
 Reads <folder>/*/result.json (written by the sweep tasks) or a runs.tsv table of per-run results. Prints one markdown table per
 dataset and axis, one row per cell and method, with the number of seeds, and A@1, A@10 and MRR as "mean +- half-width of the 95%
-confidence interval (sample standard deviation)", and the chance floor for A@10. The interval is the Student t interval of the
+confidence interval (sample standard deviation)", the chance floor for A@10, the median A@1 and how many seeds reached A@1 above
+CONVERGED (0.2). NeuroDecipher either finds the alignment or does not, so a mean over seeds hides a split between the two; the
+median and the count show it. The interval is the Student t interval of the
 mean over seeds, so with few seeds it is wide (3 seeds: 2.5 standard deviations either side; 5 seeds: 1.2). A cell with one seed has
 no interval. Cells are ordered by severity level. The clean Ugaritic cell, when present, is repeated at the top of every Ugaritic
 table as the reference. Results from the damage pilot have no dataset or axis fields, so they are read as Ugaritic damage (or clean).
@@ -16,6 +18,7 @@ import statistics
 import sys
 from pathlib import Path
 
+CONVERGED = 0.2  # A@1 above this counts as a seed that found the alignment
 METHODS = ('neurodecipher', 'edit_distance', 'edit_span')  # shown in this order; any other method follows, alphabetically
 
 
@@ -75,7 +78,7 @@ def fmt(values):
 
 
 def table(cell_rows):
-    lines = ['| cell | method | seeds | A@1 | A@10 | MRR | chance A@10 |', '|---|---|---|---|---|---|---|']
+    lines = ['| cell | method | seeds | A@1 | A@10 | MRR | chance A@10 | median A@1 | A@1 > 0.2 |', '|---|---|---|---|---|---|---|---|---|']
     present = {m for _, runs in cell_rows for r in runs for m in r['methods']}
     methods = [m for m in METHODS if m in present] + sorted(present - set(METHODS))
     for (cell, level), runs in cell_rows:
@@ -83,7 +86,8 @@ def table(cell_rows):
             rows = [r['methods'][method] for r in runs if method in r['methods']]
             if rows:
                 lines.append(f'| {cell} | {method} | {len(rows)} | ' + ' | '.join(fmt([x[k] for x in rows]) for k in ('A@1', 'A@10', 'MRR'))
-                             + f" | {rows[0]['floor_A@10']:.4f} |")
+                             + f" | {rows[0]['floor_A@10']:.4f} | {statistics.median(x['A@1'] for x in rows):.3f} | "
+                             + f"{sum(x['A@1'] > CONVERGED for x in rows)} of {len(rows)} |")
     return '\n'.join(lines)
 
 
