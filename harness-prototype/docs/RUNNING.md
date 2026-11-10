@@ -58,7 +58,9 @@ mkdir -p runs/slurm
 sbatch --array=10-29:3,43-107:3 slurm/pilot_axes.sbatch
 ```
 
-To check the array without submitting anything, add `--test-only` to the `sbatch` command (it should list 29 tasks). The default GPU is an A40. If none is free, ask for another that works with our PyTorch (A100 or V100): `sbatch --gres=gpu:v100:1 --array=10-29:3,43-107:3 slurm/pilot_axes.sbatch`.
+To check the array without submitting anything, add `--test-only` to the `sbatch` command (it should list 29 tasks). If your array stays pending (`squeue -u $USER` shows `PD`, reason `Priority`), see which GPU types are free with `sinfo -p coc-gpu -o "%N %G %t"` (`idle` nodes are free). On 2026-11-09 the A40s were busy while ten V100s were idle, so
+`scancel` the pending array and submit it again with `--gres=gpu:v100:1`. Nothing is lost by cancelling an array that has not started.
+The default GPU is an A40. If none is free, ask for another that works with our PyTorch (A100 or V100): `sbatch --gres=gpu:v100:1 --array=10-29:3,43-107:3 slurm/pilot_axes.sbatch`.
 Do not use an L40S or H100. Check a first task before you queue the rest if you like (for seed 2, `--array=10`).
 
 Time limits: every array task is its own job with its own allocation (3 hours in the script, a run takes about 20 minutes), so your share of 29 runs is not one long session and no
