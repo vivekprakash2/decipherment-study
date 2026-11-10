@@ -153,5 +153,5 @@ python3 scripts/summarize_sweep.py results/damage_pilot/runs.tsv results/pilot_a
 python3 scripts/plot_sweep.py                          # figures into results/figures (needs matplotlib)
 ```
 
-`summarize_sweep.py` prints one table per axis with the mean, the 95% confidence interval and the standard deviation over the 3 seeds, and
+`summarize_sweep.py` prints one table per axis with the mean, the 95% confidence interval and the standard deviation over the seeds, and
 `plot_sweep.py` writes the damage and sign-value figures (PNG and PDF) for the report.
