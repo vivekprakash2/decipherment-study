@@ -128,6 +128,22 @@ sbatch --array=<the missing tasks> slurm/pilot_axes.sbatch
 The seed and the cell fully define a run, so the result is the same kind of result whoever runs it (each result records the GPU and the commit). The teammate collects and commits these results on their own branch.
 Do not run a task that someone else is still running: both would write the same result file and the pull requests would conflict.
 
+## Seeds 4 and 5 (extra repeats of the same sweep)
+
+After the first three seeds, the cells whose 3-seed intervals are wide get two more repeats. `slurm/pilot_axes_seeds45_grid.tsv` has every sign-value and damage cell with seeds 4 and 5: **66 runs**, tasks 0 to 65, and it includes the contiguous marked cells at 10, 20, 30 and 50% that the damage pilot ran, so every cell ends with five seeds. It is a separate file, so the task numbers and run names of the first sweep stay as they are. Select it with `GRID`:
+
+```bash
+GRID=slurm/pilot_axes_seeds45_grid.tsv sbatch --gres=gpu:v100:1 --array=0-39 slurm/pilot_axes.sbatch
+```
+
+PACE-ICE allows 50 submitted jobs at once (each array task counts), so the 66 tasks go in two parts: `0-39` now, then `40-65` when the queue has room (`squeue -u $USER -h -r | wc -l` at most 24). Check progress and missing tasks with the same grid:
+
+```bash
+python3 scripts/sweep_status.py --grid slurm/pilot_axes_seeds45_grid.tsv --tasks 0-65
+```
+
+Collect and commit the results as in step 4. Do not edit the first grid: its checked-in copy is tested.
+
 ## 5. Aggregate (Ting-Ya, after the pull requests are merged)
 
 ```bash
