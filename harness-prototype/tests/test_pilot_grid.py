@@ -59,6 +59,19 @@ def test_grid_cells_by_axis():
     assert 'contiguous_marked_0.1' not in cells['damage']                              # already in the damage pilot
 
 
+def test_seeds45_grid_is_up_to_date_and_adds_new_runs_only():
+    text = (ROOT / 'slurm/pilot_axes_seeds45_grid.tsv').read_text(encoding='utf8')
+    assert text == grid.render_extra()
+    rows = [dict(zip(grid.COLUMNS, line.split('\t'))) for line in text.splitlines()[1:]]
+    assert [int(r['task']) for r in rows] == list(range(66)) and {r['seed'] for r in rows} == {'4', '5'}
+    assert {r['axis'] for r in rows} == {'sign_values', 'damage'} and len({r['cell'] for r in rows}) == 33
+    assert {'contiguous_marked_0.1', 'contiguous_marked_0.5', 'contiguous_marked_0.05', 'edge_marked_0.1'} <= {r['cell'] for r in rows}
+    first = {(r['dataset'], r['cell'], r['seed']) for r in parsed_rows()}
+    assert not first & {(r['dataset'], r['cell'], r['seed']) for r in rows}      # new run folders, nothing to overwrite
+    for r in rows:
+        parse_apply(r['axis'], r['params'])
+
+
 def test_sbatch_script_syntax():
     for script in ('slurm/pilot_axes.sbatch', 'slurm/pilot_damage.sbatch'):
         assert subprocess.run(['bash', '-n', str(ROOT / script)]).returncode == 0
