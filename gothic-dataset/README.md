@@ -10,6 +10,7 @@ python3 scripts/build_lemma.py --pairs 250 --seed 0     # lemma-level files
 python3 scripts/build_stem.py --seed 0                   # stem-level files, from the same words
 python3 scripts/evaluate_stemmers.py                     # checks the stemmers against attested inflected forms
 python3 scripts/build_relatedness.py --seed 0         # Old Norse, Old English and Proto-Germanic files on one common set of Gothic words
+python3 scripts/build_relatedness_noisy.py --seed 0   # the same relatedness files with unpaired (noise) words added
 python3 scripts/build_text.py --raw raw                 # running text for the segmentation axis
 python3 scripts/audit_cog.py out/got-non.lemma.noisy.cog --provenance out/got-non.lemma.provenance.tsv
 python3 -m pytest -q tests                      # needs pytest
@@ -33,6 +34,7 @@ Standard library only (except pytest for the tests). Parameters: `--pairs` (pair
 | `AUDIT_*.md` | Output of `audit_cog.py` |
 | `got-{non,ang,pgmc}.common.pairs_only.cog` | The relatedness files: the same 717 Gothic words against Old Norse, Old English and Proto-Germanic (noiseless) |
 | `got-{non,ang,pgmc}.common.single.pairs_only.cog` | The same rows with one randomly chosen cognate per Gothic word, so the known vocabularies are about equal (688, 697 and 705 words) |
+| `got-{non,ang,pgmc}.common.noisy.cog`, `got-common.noisy.manifest.json` | The noisy relatedness files (see below) |
 | `got_text.jsonl`, `got_text.known.txt`, `got_text.manifest.json`, `text_report.md` | The running-text dataset for the segmentation axis (see below) |
 | `spotcheck/<name>.tsv` | One person's share of the 50-word gold check, to fill in (see below) |
 | `got-common.provenance.tsv`, `got-common.spotcheck.tsv`, `got-common.manifest.json` | Part of speech and cognate counts per Gothic word; 50 random words with their cognates in all three languages, to check by hand; parameters, counts and the input checksum |
@@ -83,6 +85,22 @@ Things to state when using them:
 - Equalized files: Luo 2021 matched the number of known stems across languages so that vocabulary size does not drive the difference. The `*.common.single.pairs_only.cog` files do the same by keeping one randomly chosen cognate per Gothic word (seeded), which gives known vocabularies of 688 (Old Norse), 697 (Old English) and 705 (Proto-Germanic) words. The chance floor for A@10 is about 0.0145 in both versions, so the unequalized files are already comparable on chance, but they differ in how many spellings count as a hit. A hit in the single files means that one cognate, which is stricter than the other files.
 - The Old Norse file is a subset of `got-non.lemma.pairs_only.cog` (866 pairs) with identical cognates.
 - Latin (needs the Proto-Indo-European extract, a new download) and the unrelated Finnish control (no cognates, so it needs its own scoring rule) are not built.
+
+### Noisy relatedness files
+
+`scripts/build_relatedness_noisy.py` adds the unpaired words of a noisy setting to the relatedness files, so that a noisy relatedness curve can sit next to the noiseless one. Every file has the same 250 Gothic words with cognates (a seeded sample of the 717 common words) and the same 581 Gothic noise words, so the Gothic side is identical and only the known language differs. Known-language noise is dictionary entries of that language (not inflected forms or alternative spellings) that sit in no tree with a Gothic word; for Proto-Germanic these are reconstructed headwords without a Gothic descendant. The paired share of each side is that of the small Ugaritic file (221 of 735 lost words, 303 of 4,103 known words).
+
+| File | Rows | Paired | Gothic only | Known only | Known words paired |
+|---|---|---|---|---|---|
+| `got-non.common.noisy.cog` (Old Norse) | 4,375 | 250 | 581 | 3,544 | 330 |
+| `got-ang.common.noisy.cog` (Old English) | 7,829 | 250 | 581 | 6,998 | 558 |
+| `got-pgmc.common.noisy.cog` (Proto-Germanic) | 4,054 | 250 | 581 | 3,223 | 257 |
+
+Things to state when using them:
+- Known vocabularies are not equalized, as in the noiseless files: the same paired share gives Old English about twice as many known words as Proto-Germanic. A difference between languages therefore also reflects vocabulary size.
+- Old Norse hits the end of its noise pool (4,139 wanted, 3,544 exist), so its paired share is 8.5% instead of 7.4%. `got-common.noisy.manifest.json` records wanted and used counts.
+- These are not the same rows as `got-non.lemma.noisy.cog`: that file samples its 250 pairs from all 866 pairs, these from the 717 words that have a cognate in all three languages.
+- The Finnish control has no noisy version (it has no gold, so it is scored at chance).
 
 ## Running text (segmentation axis)
 
