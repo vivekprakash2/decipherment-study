@@ -84,7 +84,11 @@ Things to state when using them:
 - Spelling follows Wiktionary, lowercased: Old English keeps macrons and dotted consonants (57% of its words contain a letter outside a-z), Proto-Germanic keeps its macrons. `--strip-marks` removes all combining marks on every language.
 - Equalized files: Luo 2021 matched the number of known stems across languages so that vocabulary size does not drive the difference. The `*.common.single.pairs_only.cog` files do the same by keeping one randomly chosen cognate per Gothic word (seeded), which gives known vocabularies of 688 (Old Norse), 697 (Old English) and 705 (Proto-Germanic) words. The chance floor for A@10 is about 0.0145 in both versions, so the unequalized files are already comparable on chance, but they differ in how many spellings count as a hit. A hit in the single files means that one cognate, which is stricter than the other files.
 - The Old Norse file is a subset of `got-non.lemma.pairs_only.cog` (866 pairs) with identical cognates.
-- Latin (needs the Proto-Indo-European extract, a new download) and the unrelated Finnish control (no cognates, so it needs its own scoring rule) are not built.
+- Latin is not built. `scripts/measure_latin.py` (reads the Proto-Indo-European extract) measured what it would cost; see "Latin" below. The unrelated Finnish control (no cognates, so it needs its own scoring rule) is built separately in `finnish-control/`.
+
+### Latin (measured, not built)
+
+`scripts/measure_latin.py` links a Gothic word to Latin words through the Proto-Indo-European extract (kaikki-ProtoIndoEuropean.jsonl, 12.6 MB; a PIE entry that lists a Proto-Germanic headword of the Gothic word's tree and a Latin descendant). Result in `out/latin_shrink.md`: **177 of the 717 common words (25%) have a Latin cognate**, so adding Latin to the common set would shrink every relatedness file to 177 words, too few for the 250-pair noisy files. Latin cognates are root-level (mean 2.6 and up to 11 per word, for example `aljan` gets `alimentum, almus, altus, alvus`), so the gold is looser than in the other languages. An alternative that keeps 717 words for the three Germanic files: run Latin only on its 177-word subset, with the other languages restricted to the same 177 words for the comparison.
 
 ### Noisy relatedness files
 

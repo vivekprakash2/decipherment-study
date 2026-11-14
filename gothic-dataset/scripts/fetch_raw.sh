@@ -21,6 +21,8 @@ download kaikki-Gothic.jsonl        "https://kaikki.org/dictionary/Gothic/kaikki
 download kaikki-ProtoGermanic.jsonl "https://kaikki.org/dictionary/Proto-Germanic/kaikki.org-dictionary-ProtoGermanic.jsonl"
 download kaikki-OldNorse.jsonl      "https://kaikki.org/dictionary/Old%20Norse/kaikki.org-dictionary-OldNorse.jsonl"
 download kaikki-OldEnglish.jsonl    "https://kaikki.org/dictionary/Old%20English/kaikki.org-dictionary-OldEnglish.jsonl"
+# Only measure_latin.py reads the Proto-Indo-European extract (12.6 MB, downloaded 2026-11-14).
+download kaikki-ProtoIndoEuropean.jsonl "https://kaikki.org/dictionary/Proto-Indo-European/kaikki.org-dictionary-ProtoIndoEuropean.jsonl"
 
 if [[ ! -d "$RAW/UD_Gothic-PROIEL/.git" ]]; then
   git init -q "$RAW/UD_Gothic-PROIEL"
