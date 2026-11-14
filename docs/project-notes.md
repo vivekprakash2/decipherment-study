@@ -12,6 +12,8 @@
 - **Protocol: train on the small file (10%), score on the full file, for all axes.** Training on the full file is not planned: the flow matrix is about 95 times larger (2,182 x 39,451 against 221 x 4,103), run time and checkpoint size grow with it, the schedule was tuned on the small file, and the paper reports that the 10% subset was beneficial. Not built yet. The adapter scores only the training file; scoring the full file needs a new scoring path (trie, vocabulary and character sets are built from the training file), and the existing 153 runs were scored on the small file. A "train on the full file" cell is a possible extra size-axis level.
 - **Run counts, corrected.** The sign-value and damage sweeps cover **33 cells with 5 seeds each**: 29 cells ran seeds 1 to 3 (87 runs, `slurm/pilot_axes_grid.tsv`) and all 33 ran seeds 4 and 5 (66 runs, `slurm/pilot_axes_seeds45_grid.tsv`). The other 4 cells (contiguous marked damage at 10, 20, 30, 50%) have seeds 1 to 3 from the damage pilot (12 runs). That is 153 sweep runs, 165 with the pilot. The clean cell has 3 seeds. Not run: size (12 runs) and relatedness with the Finnish control (12 runs). An earlier line of this page gave the cell count as 29, which is wrong: 29 x 5 is 145, not 153.
 - **Gothic pilots, corrected.** Both Gothic pilots are clean runs (no corruption axis) with 3 seeds each (see [gothic-build-log.md](gothic-build-log.md)).
+- **Owners (2026-11-14):** Vivek takes the 50-pair Gothic gold check, the LLM arm and the non-neural baseline. Colin is researching the segmentation method (reported by Ting Ya).
+- **Built 2026-11-14 (PR 16 in the team repo):** the Gothic running text (`gothic-dataset/out/got_text.jsonl`: 5,401 sentences, 55,336 words, 20,363 scored tokens, 3,207 scored types, known pool 1,093 Old Norse words) and the noisy relatedness files (`got-{non,ang,pgmc}.common.noisy.cog`: 250 pairs and 581 Gothic noise words in each; 4,375, 7,829 and 4,054 rows). Neither has been run with any method. How they are built and what to state when using them is in `gothic-dataset/README.md`.
 
 ## Project in one paragraph
 
@@ -22,7 +24,7 @@ Cognate-based decipherment methods report accuracy on single, favorable language
 - **Done:** corruption harness with all five axes (sign values, segmentation, damage, size, relatedness), scoring script, NeuroDecipher adapter, Ugaritic–Hebrew data audit, dependency audit, clean repo on GitHub, PACE-ICE environment working (49 tests passing in the repo).
 - **Done (2026-11-09 and 11-10):** the sign-value and damage sweeps on Ugaritic–Hebrew with NeuroDecipher and the edit-distance reference: 33 cells with 5 seeds each (87 runs in seeds 1 to 3 on 29 cells, 66 more in seeds 4 and 5 on all 33; the other 4 cells have seeds 1 to 3 from the damage pilot), all on Tesla V100, all from code version 613fa728. The segmentation sweep ran with a stand-in method (18 CPU runs). Results are in Findings below and in the Progress Report page.
 - **Done:** the Luo 2019 baseline reproduces within seed variation under the released protocol (5 seeds: flow True mean 0.681, mle mean 0.642, against the published 65.9%). Still to do: the paper's train-small, test-full protocol.
-- **Still missing:** size, relatedness on Gothic and the Finnish control have not been run with NeuroDecipher (24 runs, built); a non-neural baseline (Tier 2); a method that reads unbroken text for a real segmentation result. The Gothic gold pairs are built automatically and not yet checked by hand (50 pairs shared out). The Slurm job scripts and the grid are done.
+- **Still missing:** size, relatedness on Gothic and the Finnish control have not been run with NeuroDecipher (24 runs, built); a non-neural baseline (Tier 2, owner Vivek); a method that reads unbroken text for a real segmentation result. The Gothic gold pairs are built automatically and not yet checked by hand (50 pairs shared out). The Slurm job scripts and the grid are done.
 - **Week 6 deliverables** (data in hand, one published method reproduced): Ugaritic–Hebrew in hand and the reproduction confirmed under the released protocol. Gothic–Old Norse was rebuilt because Luo 2021's data was never released.
 
 ## Plan and timeline
@@ -378,6 +380,18 @@ A **cell** is one setting of the experiment, for example damage at 20% with Neur
 5. Move the segmentation and relatedness axes to Tier 2 on Gothic?
 6. Cap damage so very short words are not erased (affects the uniform versus contiguous comparison)?
 
+Added 2026-11-14. These are questions, not decisions; the recommendation after each is Claude's and the team has not agreed to it.
+
+7. **Gothic running text: what is scored.** Gold follows the lemma, so an inflected token such as `qam` is scored against the cognates of `qiman`; only 25% of the 20,363 scored tokens are written exactly as their lemma. Recommendation: score only tokens written as their lemma (`--score lemma`, 5,099 tokens, 455 types) for the segmentation curve, so that segmentation is the only thing that changes, and report the all-token score as a harder secondary result. A stem version only if stems are chosen under item 8. Caveat: the lemma-only subset favors forms that look like dictionary forms (such as nominative singular).
+8. **One representation across language pairs (lemma or stem).** Rule wanted by Ting Ya: whatever representation one pair runs, the other runs too. Recommendation: lemma (the level of the released Ugaritic–Hebrew data, which has no stem version) everywhere for the sweeps. Run stems only as a secondary experiment and only for both pairs, which needs a Ugaritic and Hebrew stemmer that does not exist yet. A threshold written down before the pilot decides whether a representation gets sweeps: for example, zero-corruption A@1 at least 3 times the chance floor for that pair. If one pair clears it and the other does not, run both representations on both pairs in a reduced grid. The Gothic stem files exist; the pilot had lemma ahead of stem (0.529 against 0.398), but that tests our rough stemmers.
+9. **Noise by language pair.** Fair comparison needs four versions: Ugaritic noisy (have), Ugaritic noiseless (the 221 true pairs; not built), Gothic noiseless (have), Gothic noisy (have the file; the pilot is at the floor, A@1 0.065). Recommendation: zero-corruption runs of all four, 5 seeds, then the sweeps on every version above the floor, and a reduced sweep (one or two axes) on Gothic noisy to show where it sits. A full grid costs about 50 GPU-hours (the 153 sweep runs at about 20 minutes each, our estimate), so all four versions on all axes would be about 200.
+10. **The same protocol for Gothic.** Ugaritic trains on a small file and is scored on the full file (D27). The Gothic noisy file (250 pairs) is a subset of the pairs-only file (866 pairs, checked 2026-11-14), the same relation as small and full. Gothic could follow the Ugaritic protocol: train on the noisy 250, score all 866. Not built.
+11. **What the size axis thins.** Built: lost-side word types of the training file, uniformly at random. The proposal says corpus size, from PROIEL/UD treebanks (only Gothic has one here). Thinning Gothic running text keeps frequent words: measured on our text, keeping 50, 25, 10 and 5% of the sentences keeps about 66, 42, 22 and 13% of the word types, and 70, 48, 27 and 17% of the scored types. Choose one definition, or run both on Gothic.
+12. **Latin on the relatedness ladder.** Dropped under D25 (needs the Proto-Indo-European extract, 12.6 MB). Latin cognates would come from Proto-Indo-European trees, and a Gothic word is in the common set only if it has a cognate in every language, so adding Latin can only shrink the 717 words, by an amount we cannot know without downloading the extract. Decide whether to download and measure.
+13. **Segmentation method** (Colin's research): NeuroDecipher cannot read unbroken text and Luo 2021's code is not released. Options: keep the stand-in; segment first and then run NeuroDecipher on the guessed words, on Gothic text; get the code from the authors.
+14. **What is rerun under D27**, and whether the 153 small-file runs stay as a secondary protocol. Gothic axes and segmentation need no rerun (no separate full file; no NeuroDecipher run).
+15. **Ceiling in the report:** D9 (zero corruption on the small file) conflicts with D27; a superseding row is needed once the clean-cell check has run.
+
 ## Next steps
 
 - [x] Run the sign-value and damage sweeps with 3 seeds, then seeds 4 and 5 (done 2026-11-09 and 11-10, 153 runs)
@@ -385,6 +399,7 @@ A **cell** is one setting of the experiment, for example damage at 20% with Neur
 - [ ] Finish the progress report (due 2026-11-13; printed copies 11/11): trim the Progress Report page to 1 to 2 ACL pages, fill in contribution rows, assemble the PDF, submit on Gradescope
 - [ ] Run size, relatedness on Gothic and the Finnish control with NeuroDecipher (24 runs, built), then calibrate severity levels
 - [ ] Optional: finer damage levels around the cliff (for example 12.5% contiguous marked), a convergence-rate analysis, check 50 Gothic gold pairs by hand
+- [x] Build the Gothic running text and the noisy relatedness files (done 2026-11-14, PR 16)
 - [ ] A real segmentation result with a method that reads unbroken text (Luo 2021 model on Gothic running text, or the LLM arm)
 - [ ] Send the PACE package-version file (`pip freeze`) back to be committed
 - [ ] Clean up the old manual setup on PACE
@@ -404,7 +419,8 @@ Decided in the Oct 23 discussion. To be confirmed at the team meeting. Update 20
 
 - **Colin:** build the test framework on top of the existing harness in the repo (sweep runner, per-run results format, scoring, aggregation and graphs), and assign each member batches of the sweep to run. The framework stays method-agnostic: a method reads a corrupted run directory and writes ranked predictions, so Gothic data, the non-neural baseline and the LLM arm plug in without changing it.
 - **Ting Ya:** build the Gothic dataset (Gothic–Old Norse, plus Old English and Proto-Germanic if feasible, a Gothic running-text corpus, and wordlists for the relatedness axis).
-- **Not yet assigned:** the non-neural baseline and the LLM arm.
+- **Vivek (2026-11-14):** the 50-pair Gothic gold check, the LLM arm and the non-neural baseline.
+- **Colin (2026-11-14, reported by Ting Ya):** researching the segmentation method.
 - **Reproduction:** done for the released protocol (see Findings), so it does not need repeating. Still open: the paper's train-small, test-full evaluation (owner to be decided).
 
 ## Conclusions (to date)
