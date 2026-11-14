@@ -203,3 +203,13 @@ def test_subsampled_out_items_are_not_misses_but_damage_erased_items_are(toy, tm
     empty.write_text('')
     r = evaluate(run2, empty)
     assert r['n_scored'] == len(sub.scored) and r['n_dropped'] == len(sub.scored)  # Erased items stay in.
+
+
+def test_fast_and_plain_levenshtein_agree():
+    pytest.importorskip('editdistance')
+    from harness.baselines import levenshtein, levenshtein_py
+    rng = random.Random(1)
+    for _ in range(300):
+        a = ''.join(rng.choice('abc░') for _ in range(rng.randint(0, 8)))
+        b = ''.join(rng.choice('abc░') for _ in range(rng.randint(0, 8)))
+        assert levenshtein(a, b) == levenshtein_py(a, b)

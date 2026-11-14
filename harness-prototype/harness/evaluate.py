@@ -25,6 +25,7 @@ from pathlib import Path
 from typing import Dict, List, Optional
 
 from .dataset import Item
+from .fullfile import SPLITS, read_splits
 from .rundir import read_items, read_vocab
 
 KS = (1, 10)
@@ -83,11 +84,15 @@ def chance_floor(n_pool: int, golds: List[int], max_rank: int) -> Dict[str, floa
     return {k: sum(cache[min(g, n_pool)][k] for g in golds) / len(golds) for k in keys}
 
 
-def evaluate(run_dir, pred_path, key: str = 'id', denominator: str = 'all') -> Dict:
+def evaluate(run_dir, pred_path, key: str = 'id', denominator: str = 'all', split: Optional[str] = None) -> Dict:
     items = read_items(run_dir)
     pool = read_vocab(run_dir)
     kept = [it for it in items['kept'] if it.gold]
     dropped = items['dropped']
+    if split is not None:  # Only the words of one split of a full-file scoring run (harness/fullfile.py).
+        ids = {i for i, s in read_splits(run_dir).items() if s == split}
+        kept = [it for it in kept if it.id in ids]
+        dropped = [it for it in dropped if it.id in ids]
     preds = read_predictions(pred_path, kept, key)
 
     hits = {k: 0 for k in KS}
@@ -122,14 +127,19 @@ def main(argv=None):
     ap.add_argument('--key', choices=['id', 'form'], default='id')
     ap.add_argument('--denominator', choices=['all', 'surviving'], default='all')
     ap.add_argument('--json', action='store_true')
+    ap.add_argument('--by-split', action='store_true',
+                    help='also score each split in split.tsv (train_cognate, train_other, unseen) of a full-file scoring run directory')
     args = ap.parse_args(argv)
     res = evaluate(args.run_dir, args.pred, args.key, args.denominator)
+    if args.by_split:
+        res['splits'] = {s: evaluate(args.run_dir, args.pred, args.key, args.denominator, split=s) for s in SPLITS}
     if args.json:
         print(json.dumps(res, indent=2))
     else:
-        print(f"scored={res['n_scored']} (dropped by corruption: {res['n_dropped']}) pool={res['n_pool']}")
-        for k in ('A@1', 'A@10', 'MRR'):
-            print(f"{k:5s} {res[k]:.4f}   chance floor {res['floor'][k]:.5f}")
+        for name, r in [('all', res)] + list(res.get('splits', {}).items()):
+            print(f"{name}: scored={r['n_scored']} (dropped by corruption: {r['n_dropped']}) pool={r['n_pool']}")
+            for k in ('A@1', 'A@10', 'MRR'):
+                print(f"  {k:5s} {r[k]:.4f}   chance floor {r['floor'][k]:.5f}")
 
 
 if __name__ == '__main__':

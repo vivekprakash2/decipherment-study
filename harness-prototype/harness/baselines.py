@@ -8,14 +8,26 @@
 """
 from __future__ import annotations
 
+import heapq
 import random
 from pathlib import Path
-from typing import List
 
 from .rundir import read_items, read_vocab
 
 
+try:  # The C implementation is about 50 times faster, and a full-file pool has about 40,000 words.
+    from editdistance import eval as _fast_levenshtein
+except ImportError:
+    _fast_levenshtein = None
+
+
 def levenshtein(a: str, b: str) -> int:
+    if _fast_levenshtein is not None:
+        return _fast_levenshtein(a, b)
+    return levenshtein_py(a, b)
+
+
+def levenshtein_py(a: str, b: str) -> int:
     if a == b:
         return 0
     if len(a) < len(b):
@@ -40,10 +52,6 @@ def run(run_dir, method: str, pred_out, seed: int = 0, top: int = 10):
             if method == 'random':
                 ranked = rng.sample(pool, min(top, len(pool)))
             else:
-                best: List = []  # Ties break on length difference, then alphabetically, so output is deterministic.
-                for w in pool:
-                    d = levenshtein(it.form, w)
-                    best.append((d, abs(len(w) - len(it.form)), w))
-                best.sort()
-                ranked = [w for _, _, w in best[:top]]
+                # Ties break on length difference, then alphabetically, so output is deterministic.
+                ranked = [w for _, _, w in heapq.nsmallest(top, ((levenshtein(it.form, w), abs(len(w) - len(it.form)), w) for w in pool))]
             f.write(str(it.id) + '\t' + '\t'.join(ranked) + '\n')

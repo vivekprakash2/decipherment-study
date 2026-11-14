@@ -16,9 +16,10 @@ from __future__ import annotations
 
 import argparse
 import sys
+from pathlib import Path
 from typing import Dict, List
 
-from . import baselines, evaluate as ev, evaluate_text as evt, text, text_baselines
+from . import baselines, evaluate as ev, evaluate_text as evt, fullfile, text, text_baselines
 from .corruption import AXES
 from .dataset import read_cog
 from .rundir import write_run
@@ -45,6 +46,8 @@ def parse_apply(axis: str, spec: str) -> Dict:
 
 def cmd_corrupt(args):
     original = read_cog(args.cog, args.lost, args.known)
+    if args.score_cog:
+        return corrupt_full_file(args, original)
     ds, stats = original, []
     for axis, spec in args.apply or []:
         ds, st = AXES[axis](ds, seed=args.seed, **parse_apply(axis, spec))
@@ -55,9 +58,25 @@ def cmd_corrupt(args):
         print('  ', {k: (round(v, 4) if isinstance(v, float) else v) for k, v in st.items()})
 
 
+def corrupt_full_file(args, small):
+    """Train on `--cog`, score on `--score-cog` (see harness/fullfile.py). The evaluation run is `<out>/eval`."""
+    full = read_cog(args.score_cog, args.lost, args.known)
+    axes = [(axis, parse_apply(axis, spec)) for axis, spec in args.apply or []]
+    run = fullfile.build(small, full, axes, args.seed)
+    out = write_run(run.train, run.train_original, run.stats, args.out)
+    eval_dir = write_run(run.evaluation, run.evaluation_original, run.stats, Path(args.out) / 'eval')
+    fullfile.write_splits(run.splits, eval_dir)
+    fullfile.note_in_manifest(out, run)
+    counts = {s: sum(v == s for v in run.splits.values()) for s in fullfile.SPLITS}
+    print(f'wrote {out}  training: kept={len(run.train.items)} scored={len(run.train.scored)} of {len(small.scored)}')
+    print(f'wrote {eval_dir}  scoring: scored={len(run.evaluation.scored)} of {len(full.scored)} pool={len(full.known_vocab)} splits={counts}')
+    for st in run.stats:
+        print('  ', {k: (round(v, 4) if isinstance(v, float) else v) for k, v in st.items()})
+
+
 def cmd_evaluate(args):
     ev.main(['--run-dir', args.run_dir, '--pred', args.pred, '--key', args.key,
-             '--denominator', args.denominator] + (['--json'] if args.json else []))
+             '--denominator', args.denominator] + (['--json'] if args.json else []) + (['--by-split'] if args.by_split else []))
 
 
 def cmd_baseline(args):
@@ -92,6 +111,8 @@ def main(argv=None):
     c.add_argument('--apply', nargs=2, action='append', metavar=('AXIS', 'PARAMS'))
     c.add_argument('--seed', type=int, default=0)
     c.add_argument('--out', required=True)
+    c.add_argument('--score-cog', default=None, help='full .cog file to score on while training on --cog '
+                   '(its words must all be in this file). The scoring run directory is <out>/eval.')
     c.set_defaults(fn=cmd_corrupt)
 
     e = sub.add_parser('evaluate')
@@ -100,6 +121,7 @@ def main(argv=None):
     e.add_argument('--key', choices=['id', 'form'], default='id')
     e.add_argument('--denominator', choices=['all', 'surviving'], default='all')
     e.add_argument('--json', action='store_true')
+    e.add_argument('--by-split', action='store_true', help='also score each split in split.tsv (a full-file scoring run directory)')
     e.set_defaults(fn=cmd_evaluate)
 
     b = sub.add_parser('baseline')
