@@ -10,6 +10,7 @@ python3 scripts/build_lemma.py --pairs 250 --seed 0     # lemma-level files
 python3 scripts/build_stem.py --seed 0                   # stem-level files, from the same words
 python3 scripts/evaluate_stemmers.py                     # checks the stemmers against attested inflected forms
 python3 scripts/build_relatedness.py --seed 0         # Old Norse, Old English and Proto-Germanic files on one common set of Gothic words
+python3 scripts/build_text.py --raw raw                 # running text for the segmentation axis
 python3 scripts/audit_cog.py out/got-non.lemma.noisy.cog --provenance out/got-non.lemma.provenance.tsv
 python3 -m pytest -q tests                      # needs pytest
 ```
@@ -32,6 +33,7 @@ Standard library only (except pytest for the tests). Parameters: `--pairs` (pair
 | `AUDIT_*.md` | Output of `audit_cog.py` |
 | `got-{non,ang,pgmc}.common.pairs_only.cog` | The relatedness files: the same 717 Gothic words against Old Norse, Old English and Proto-Germanic (noiseless) |
 | `got-{non,ang,pgmc}.common.single.pairs_only.cog` | The same rows with one randomly chosen cognate per Gothic word, so the known vocabularies are about equal (688, 697 and 705 words) |
+| `got_text.jsonl`, `got_text.known.txt`, `got_text.manifest.json`, `text_report.md` | The running-text dataset for the segmentation axis (see below) |
 | `spotcheck/<name>.tsv` | One person's share of the 50-word gold check, to fill in (see below) |
 | `got-common.provenance.tsv`, `got-common.spotcheck.tsv`, `got-common.manifest.json` | Part of speech and cognate counts per Gothic word; 50 random words with their cognates in all three languages, to check by hand; parameters, counts and the input checksum |
 
@@ -81,6 +83,16 @@ Things to state when using them:
 - Equalized files: Luo 2021 matched the number of known stems across languages so that vocabulary size does not drive the difference. The `*.common.single.pairs_only.cog` files do the same by keeping one randomly chosen cognate per Gothic word (seeded), which gives known vocabularies of 688 (Old Norse), 697 (Old English) and 705 (Proto-Germanic) words. The chance floor for A@10 is about 0.0145 in both versions, so the unequalized files are already comparable on chance, but they differ in how many spellings count as a hit. A hit in the single files means that one cognate, which is stricter than the other files.
 - The Old Norse file is a subset of `got-non.lemma.pairs_only.cog` (866 pairs) with identical cognates.
 - Latin (needs the Proto-Indo-European extract, a new download) and the unrelated Finnish control (no cognates, so it needs its own scoring rule) are not built.
+
+## Running text (segmentation axis)
+
+`scripts/build_text.py` turns UD Gothic-PROIEL into the format that `harness/text.py` reads (the same as `ugaritic-corpus/out/uga_text.jsonl`): 5,401 sentences in 154 chapters, 55,336 words, written in the plain letters of the cognate files. Each word with a Gothic lemma in `got-non.lemma.pairs_only.cog` carries that lemma's Old Norse cognates as gold (20,363 tokens, 3,207 word types, 866 lemmas). The known pool is the 1,093 Old Norse words of the pairs file.
+
+Things to state when using it:
+- **Inflected forms.** Gold follows the lemma, so a token such as `qam` is scored against the Old Norse cognates of `qiman`. Only 25% of the scored tokens are written exactly as their lemma. `--score lemma` scores only those (5,099 tokens, 455 types); the default is `all`. Neither matches Luo et al. (2021), who work with stems of inflected running text; the stemmers in `scripts/stemmers.py` are not applied here.
+- **Not Luo's data.** It is the same kind of data (Gothic Bible text against a cognate vocabulary), built from public sources.
+- **Numerals and abbreviations.** A few tokens are letters standing for numbers (for example `·ib·`, twelve); they keep their letters and have no gold. The corpus has no punctuation tokens.
+- **Noiseless pool.** The known side holds only true cognates, like the Ugaritic text dataset, so a score is not comparable with the noisy word-list pilots.
 
 ## Sources and licenses
 

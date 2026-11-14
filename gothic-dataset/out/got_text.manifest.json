@@ -1,0 +1,20 @@
+{
+  "score": "all",
+  "min_len": 3,
+  "pairs_file": "got-non.lemma.pairs_only.cog",
+  "counts": {
+    "tokens_in_corpus": 55336,
+    "words": 55336,
+    "scored_tokens": 20363,
+    "scored_tokens_form_is_lemma": 5099,
+    "scored_types": 3207,
+    "scored_lemmas": 866
+  },
+  "known_pool": 1093,
+  "sha256": {
+    "got-non.lemma.pairs_only.cog": "dbb55572415e8cb9c70953aae75584f224e5a60ea7e1927585fb391a84610ee1",
+    "got_proiel-ud-train.conllu": "7e89579fb8df281e31ce5bead0540dd283b75cf053f548d421ad13401736920b",
+    "got_proiel-ud-dev.conllu": "66b20f167a7d7668b72f506caeded7e09d46a3e524894dd29f080a78b3bf934c",
+    "got_proiel-ud-test.conllu": "12fb4d7377c413db6f913ef03c9c90a0e893f816225c3e86fee5367f3655f682"
+  }
+}
