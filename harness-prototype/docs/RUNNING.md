@@ -205,3 +205,22 @@ scored on the full file (section 6; for Gothic, `got-non.lemma.full_noisy.cog`),
 language are scored on the same file. The reference trains on all 866 Gothic pairs and is scored on the same file, as in the earlier pilots. Check the
 first finished task of each version before trusting the rest. Run section 6's clean-cell check first: the Ugaritic noisy version here is the same run with
 the same settings (seeds 1 to 5), so it repeats that check, and it uses the same code path.
+
+## 8. Gothic size sweep (both definitions of size)
+
+80 runs: noisy and noiseless, thinning the word list or the corpus text, keep 50, 25, 10 and 5%, seeds 1 to 5 (`slurm/gothic_size_grid.tsv`, made by
+`scripts/make_gothic_size_grid.py`). Every run trains on a thinned small file and is scored on the full noisy file (866 words), as in section 7.
+Upload to `data/raw/gothic/` from `gothic-dataset/out`: `got-non.lemma.noisy.cog`, `got-non.lemma.small_pairs_only.cog`,
+`got-non.lemma.full_noisy.cog` and the folder `size_text/` (40 files for the text tasks; no UD corpus is needed on PACE).
+
+```bash
+mkdir -p runs/slurm && MAX_SEED=3 sbatch slurm/gothic_size.sbatch     # seeds 1 to 3 first
+MAX_SEED=5 sbatch slurm/gothic_size.sbatch                            # then seeds 4 and 5 (finished runs are skipped)
+python3 scripts/summarize_gothic_size.py runs/gothic_size --zero runs/zero_corruption
+```
+
+Tasks 0 to 19 are noisy with the word list thinned, 20 to 39 noisy with the text thinned, 40 to 59 and 60 to 79 the same for noiseless; within a cell the
+seed changes fastest. The zero-corruption runs of section 7 (`got_noisy`, `got_noiseless`) are the 100% row. For a given seed and level the noisy and
+noiseless text files keep the same sentences; the word-list version thins uniformly at random, so it keeps fewer pairs at the same level (about 125, 62,
+25 and 12 of 250 at 50, 25, 10 and 5%, against about 201, 155, 101 and 71 for text). The Ugaritic–Hebrew size runs under D27 (train small, score full) are not
+in this grid.
