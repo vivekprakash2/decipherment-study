@@ -10,6 +10,7 @@ python3 scripts/build_lemma.py --pairs 250 --seed 0     # lemma-level files
 python3 scripts/build_stem.py --seed 0                   # stem-level files, from the same words
 python3 scripts/evaluate_stemmers.py                     # checks the stemmers against attested inflected forms
 python3 scripts/build_relatedness.py --seed 0         # Old Norse, Old English and Proto-Germanic files on one common set of Gothic words
+python3 scripts/build_full_noisy.py --raw raw         # the full noisy file and the small pairs-only file (train small, score full)
 python3 scripts/build_relatedness_noisy.py --seed 0   # the same relatedness files with unpaired (noise) words added
 python3 scripts/build_text.py --raw raw                 # running text for the segmentation axis
 python3 scripts/audit_cog.py out/got-non.lemma.noisy.cog --provenance out/got-non.lemma.provenance.tsv
@@ -34,6 +35,7 @@ Standard library only (except pytest for the tests). Parameters: `--pairs` (pair
 | `AUDIT_*.md` | Output of `audit_cog.py` |
 | `got-{non,ang,pgmc}.common.pairs_only.cog` | The relatedness files: the same 717 Gothic words against Old Norse, Old English and Proto-Germanic (noiseless) |
 | `got-{non,ang,pgmc}.common.single.pairs_only.cog` | The same rows with one randomly chosen cognate per Gothic word, so the known vocabularies are about equal (688, 697 and 705 words) |
+| `got-non.lemma.full_noisy.cog`, `got-non.lemma.small_pairs_only.cog`, `got-non.lemma.full_noisy.manifest.json` | The scoring file and the noiseless training file for the train-small, score-full protocol (see below) |
 | `got-{non,ang,pgmc}.common.noisy.cog`, `got-common.noisy.manifest.json` | The noisy relatedness files (see below) |
 | `got_text.jsonl`, `got_text.known.txt`, `got_text.manifest.json`, `text_report.md` | The running-text dataset for the segmentation axis (see below) |
 | `spotcheck/<name>.tsv` | One person's share of the 50-word gold check, to fill in (see below) |
@@ -85,6 +87,26 @@ Things to state when using them:
 - Equalized files: Luo 2021 matched the number of known stems across languages so that vocabulary size does not drive the difference. The `*.common.single.pairs_only.cog` files do the same by keeping one randomly chosen cognate per Gothic word (seeded), which gives known vocabularies of 688 (Old Norse), 697 (Old English) and 705 (Proto-Germanic) words. The chance floor for A@10 is about 0.0145 in both versions, so the unequalized files are already comparable on chance, but they differ in how many spellings count as a hit. A hit in the single files means that one cognate, which is stricter than the other files.
 - The Old Norse file is a subset of `got-non.lemma.pairs_only.cog` (866 pairs) with identical cognates.
 - Latin is not built. `scripts/measure_latin.py` (reads the Proto-Indo-European extract) measured what it would cost; see "Latin" below. The unrelated Finnish control (no cognates, so it needs its own scoring rule) is built separately in `finnish-control/`.
+
+### Train small, score full (decided 2026-11-14)
+
+Ugaritic-Hebrew trains on a small file and is scored on the full file (D27). Gothic follows the same protocol with the files `scripts/build_full_noisy.py` writes next to the earlier ones:
+
+| Role | File | Contents |
+|---|---|---|
+| Training, noisy | `got-non.lemma.noisy.cog` | 250 pairs, 581 Gothic and 3,544 Old Norse unpaired words |
+| Training, noiseless | `got-non.lemma.small_pairs_only.cog` | the same 250 pairs, nothing else (342 Old Norse words) |
+| Scoring (both) | `got-non.lemma.full_noisy.cog` | all 866 pairs, 2,014 Gothic and 3,544 Old Norse unpaired words (6,424 rows) |
+
+The full file holds every row of the small file, with the same cognates. The paired share of its Gothic side is 30.1%, that of the small Ugaritic file. Both noise versions are scored on the same file, so only the training noise differs. Things to state when using it:
+- **Old Norse noise is capped.** The small file already uses all 3,544 dictionary entries that no tree links to Gothic, so the full file adds none: 1,093 paired of 4,637 known words (24%), against 7% for Ugaritic. The scoring pool is 4,637 words against 3,886 in training (1.2 times), where Ugaritic's is about 10 times.
+- **29% of the scored words are in the training file with their cognate** (250 of 866; Ugaritic: 221 of 2,182, 10%). The splits are 250 `train_cognate` and 616 `unseen`; there is no `train_other`, because the noise words are truly unpaired.
+- **The 250 pairs are one fixed random draw**, as the Ugaritic small file is.
+- **Noiseless training on 250 pairs scores lower than the 866-pair pilot** (A@1 0.53). Training size, not noise, is the difference; `got-non.lemma.pairs_only.cog` stays as that reference.
+
+### Thinning by corpus size
+
+`scripts/thin_by_text.py` is the proposal's size axis: keep a fraction of the UD sentences and only the training words whose lemma occurs in them. Frequent words survive and rare ones vanish, so it is gentler than the harness's word-list size axis (`--apply size keep_fraction=...`), which drops word types uniformly. Measured on the noisy training file, seed 1: keeping 50, 25, 10 and 5% of the sentences keeps 191, 148, 101 and 64 of the 250 pairs (word-list thinning at the same levels keeps about 125, 62, 25 and 12). The Old Norse vocabulary stays complete, as in the word-list version, so a pair that loses its Gothic word leaves its Old Norse words as unpaired known words. Only the training file is thinned; the scoring file stays the full file. Use it as `corrupt --cog <thinned> --score-cog out/got-non.lemma.full_noisy.cog`.
 
 ### Latin (measured, not built)
 
