@@ -1,23 +1,26 @@
 #!/usr/bin/env bash
 # Zero-corruption runs of the four versions (language pair x noise), 5 seeds each: the starting point of every curve.
 #
-#   task / 5   version                                   training file                            scored on
-#   0          uga_noisy      Ugaritic-Hebrew, noisy     uga-heb.small.no_spe.cog (221 pairs)     the full file (2,182 words, 39,451 candidates)
-#   1          uga_noiseless  Ugaritic-Hebrew, noiseless uga-heb.small.pairs_only.cog (221 pairs) the full file, as above
-#   2          got_noisy      Gothic-Old Norse, noisy     got-non.lemma.noisy.cog (250 pairs)      the same file
-#   3          got_noiseless  Gothic-Old Norse, noiseless got-non.lemma.pairs_only.cog (866 pairs) the same file
-#   task % 5 + 1 is the seed. 20 tasks. Lemma level for both pairs (decided 2026-11-14).
+#   task / 5   version        training file                                scored on
+#   0          uga_noisy      uga-heb.small.no_spe.cog (221 pairs + noise)   the full file (2,182 words, 39,451 candidates)
+#   1          uga_noiseless  uga-heb.small.pairs_only.cog (221 pairs)       the full file
+#   2          got_noisy      got-non.lemma.noisy.cog (250 pairs + noise)    got-non.lemma.full_noisy.cog (866 words, 4,637 candidates)
+#   3          got_noiseless  got-non.lemma.small_pairs_only.cog (250 pairs) the full noisy file
+#   4          got_pairs866   got-non.lemma.pairs_only.cog (866 pairs)       the same file (reference, not part of the default array)
+#   task % 5 + 1 is the seed. The default array is tasks 0-19; the reference is `--array=20-24`. Lemma level for both pairs.
 #
-# The two Ugaritic versions follow D27 (train small, score full; the scoring run is <run>/eval with the splits train_cognate,
-# train_other and unseen) and also score the model the old way (the 221 words, 4,103 candidates), so the old five-seed reproduction
-# (0.642, sd 0.058) can be compared. Gothic has no separate full file, so its versions are scored on their own file, as in the pilots
-# (open question 10 in docs/project-notes.md: whether Gothic should train on the noisy file and score on all 866 pairs).
+# All four versions train on a small file and are scored on the full file (D27 for Ugaritic, decided 2026-11-14 for Gothic), with the
+# splits train_cognate, train_other and unseen in <run>/eval, and both noise versions of a language share one scoring file, so only the
+# training noise differs. Each also reports the score the old way (the training words, the training pool) so the earlier five-seed
+# Ugaritic reproduction (0.642, sd 0.058) can be compared. got_pairs866 is the earlier Gothic setup (train on all 866 pairs and score the
+# same file): it shows what the larger training set is worth, since the noiseless 250-pair version scores lower than it.
 #
 # Every task also scores the edit-distance reference. On the Ugaritic full file that needs the C package `editdistance` (pure Python
 # takes hours on a 39,451-word pool); set SKIP_EDIT=1 to leave it out.
 #
-# Needs data/raw/ugaritic_hebrew/ (scripts/prepare_data.sh, which also writes the pairs-only file) and, in data/raw/gothic/,
-# got-non.lemma.noisy.cog and got-non.lemma.pairs_only.cog (upload from gothic-dataset/out; data/raw/ is gitignored).
+# Needs data/raw/ugaritic_hebrew/ (scripts/prepare_data.sh, which also writes the pairs-only file) and, in data/raw/gothic/, from
+# gothic-dataset/out (data/raw/ is gitignored): got-non.lemma.noisy.cog, got-non.lemma.small_pairs_only.cog, got-non.lemma.full_noisy.cog
+# and, for the reference, got-non.lemma.pairs_only.cog.
 # Submit from the repo root, after scripts/prepare_data.sh:
 #     mkdir -p runs/slurm && sbatch slurm/zero_corruption.sbatch
 #     sbatch --array=2,3,7,8 slurm/zero_corruption.sbatch        # some tasks only (version index * 5 + seed - 1)
@@ -35,7 +38,7 @@
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=16G
 #SBATCH --time=03:00:00
-#SBATCH --array=0-19
+#SBATCH --array=0-19   # 20-24 is the got_pairs866 reference
 #SBATCH --output=runs/slurm/%x_%A_%a.out
 set -euo pipefail
 cd "${SLURM_SUBMIT_DIR:?submit this script with sbatch from the repo root}"
@@ -43,9 +46,9 @@ if [[ -f envs/activate.sh ]]; then source envs/activate.sh; fi
 export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1   # the flow solver is single-threaded
 PY="${PYTHON:-python}"
 
-VERSIONS=(uga_noisy uga_noiseless got_noisy got_noiseless)
+VERSIONS=(uga_noisy uga_noiseless got_noisy got_noiseless got_pairs866)
 TASK="${SLURM_ARRAY_TASK_ID:?}"
-VERSION="${VERSIONS[$((TASK / 5))]:?task out of range (0-19)}"
+VERSION="${VERSIONS[$((TASK / 5))]:?task out of range (0-24)}"
 SEED=$((TASK % 5 + 1))
 UGA="${UGARITIC_DIR:-data/raw/ugaritic_hebrew}"
 GOT="${GOTHIC_DIR:-data/raw/gothic}"
@@ -56,8 +59,9 @@ INC_ARGS=()
 case "$VERSION" in
   uga_noisy)     TRAIN="$UGA/uga-heb.small.no_spe.cog";      FULL="$UGA/uga-heb.no_spe.cog"; LOST=uga-no_spe; KNOWN=heb-no_spe ;;
   uga_noiseless) TRAIN="$UGA/uga-heb.small.pairs_only.cog";  FULL="$UGA/uga-heb.no_spe.cog"; LOST=uga-no_spe; KNOWN=heb-no_spe ;;
-  got_noisy)     TRAIN="$GOT/got-non.lemma.noisy.cog";       FULL=""; LOST=got; KNOWN=non ;;
-  got_noiseless) TRAIN="$GOT/got-non.lemma.pairs_only.cog";  FULL=""; LOST=got; KNOWN=non; INC_ARGS=(--inc auto) ;;  # all 866 pairs must be trusted
+  got_noisy)     TRAIN="$GOT/got-non.lemma.noisy.cog";            FULL="$GOT/got-non.lemma.full_noisy.cog"; LOST=got; KNOWN=non ;;
+  got_noiseless) TRAIN="$GOT/got-non.lemma.small_pairs_only.cog"; FULL="$GOT/got-non.lemma.full_noisy.cog"; LOST=got; KNOWN=non ;;
+  got_pairs866)  TRAIN="$GOT/got-non.lemma.pairs_only.cog";       FULL=""; LOST=got; KNOWN=non; INC_ARGS=(--inc auto) ;;  # all 866 pairs must be trusted
 esac
 need "$TRAIN"; [[ -z "$FULL" ]] || need "$FULL"
 if [[ "${FORCE:-0}" != "1" && -f "$RUN/result.json" ]]; then echo "$VERSION seed $SEED is already done, skipping"; exit 0; fi
@@ -65,7 +69,7 @@ if [[ "${FORCE:-0}" != "1" && -f "$RUN/result.json" ]]; then echo "$VERSION seed
 rm -rf "$RUN"
 echo "task $TASK: $VERSION, seed $SEED, on $(hostname), GPU: $(nvidia-smi --query-gpu=name --format=csv,noheader 2>/dev/null | head -1 || echo none)"
 if [[ -n "$FULL" ]]; then
-  # Train on the small file, score on the full file. Seed 0 would also do: no axis is applied, so the seed only fixes the model.
+  # Train on the small file, score on the full file. No axis is applied, so the seed only fixes the model.
   $PY -m harness.cli corrupt --cog "$TRAIN" --score-cog "$FULL" --lost "$LOST" --known "$KNOWN" --seed "$SEED" --out "$RUN"
   EVAL="$RUN/eval"
   if [[ "${SKIP_NEUROD:-0}" != "1" ]]; then

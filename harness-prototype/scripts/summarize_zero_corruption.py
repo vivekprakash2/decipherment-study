@@ -2,9 +2,9 @@
 
     python3 scripts/summarize_zero_corruption.py runs/zero_corruption
 
-Prints one table with the mean and standard deviation over the finished seeds of A@1, A@10 and MRR for the four versions (NeuroDecipher
-ranked by its own likelihood), the chance floor, and the edit-distance reference. For the Ugaritic versions the scores are on the full
-file; a second table splits them by training status and gives the old-protocol score of the same models (221 words, 4,103 candidates).
+Prints one table with the mean and standard deviation over the finished seeds of A@1, A@10 and MRR for the versions (NeuroDecipher
+ranked by its own likelihood), the chance floor, and the edit-distance reference. For the versions scored on a full file the second table splits
+the scores by training status and gives the score of the same models the old way (the training words and pool).
 """
 import argparse
 import json
@@ -12,7 +12,8 @@ import statistics
 from pathlib import Path
 
 VERSIONS = (('uga_noisy', 'Ugaritic-Hebrew, noisy'), ('uga_noiseless', 'Ugaritic-Hebrew, noiseless'),
-            ('got_noisy', 'Gothic-Old Norse, noisy'), ('got_noiseless', 'Gothic-Old Norse, noiseless'))
+            ('got_noisy', 'Gothic-Old Norse, noisy'), ('got_noiseless', 'Gothic-Old Norse, noiseless'),
+            ('got_pairs866', 'Gothic-Old Norse, 866 pairs (reference, scored on its own file)'))
 METRICS = ('A@1', 'A@10', 'MRR')
 
 
@@ -48,7 +49,7 @@ def main(argv=None):
         print(f"| {title} | {len(nd)} | {ref['n_scored']} | {ref.get('n_pool', '')} | "
               + ' | '.join(cell([j[m] for j in nd]) for m in METRICS) + f" | {ref['floor']['A@10']:.4f} | "
               + f"{cell([j['A@1'] for j in ed])} | {cell([j['A@10'] for j in ed])} |")
-        if key.startswith('uga') and nd:
+        if nd and 'splits' in nd[0]:
             detail.append((title, nd, [j for j in (load(r, 'nd_eval_train.json') for r in runs) if j]))
     for title, nd, old in detail:
         print(f'\n{title}: by training status (full-file scoring)')
@@ -59,7 +60,7 @@ def main(argv=None):
             parts = [j if g == 'all' else j['splits'][g] for j in nd]
             print(f"| {g} | {parts[0]['n_scored']} | " + ' | '.join(cell([p[m] for p in parts]) for m in METRICS) + ' |')
         if old:
-            print(f"| old protocol (221 words, small file) | {old[0]['n_scored']} | "
+            print(f"| old protocol (training words and pool) | {old[0]['n_scored']} | "
                   + ' | '.join(cell([p[m] for p in old]) for m in METRICS) + ' |')
 
 

@@ -33,4 +33,4 @@ def test_summary_covers_finished_runs_and_splits(tmp_path, capsys):
     assert '| Ugaritic-Hebrew, noisy | 2 | 2182 | 39451 | 0.600 (sd 0.141)' in out
     assert '| Gothic-Old Norse, noiseless | 1 | 866 | 1093 | 0.500 |' in out
     assert '| Gothic-Old Norse, noisy | 0 |' in out and '| Ugaritic-Hebrew, noiseless | 0 |' in out
-    assert '| train_cognate | 221 | 0.800 (sd 0.141)' in out and '| old protocol (221 words, small file) | 221 |' in out
+    assert '| train_cognate | 221 | 0.800 (sd 0.141)' in out and '| old protocol (training words and pool) | 221 |' in out

@@ -189,16 +189,19 @@ training file only. The edit-distance reference needs the `editdistance` package
 ## 7. Zero-corruption runs of the four versions
 
 The starting point of every curve: Ugaritic–Hebrew and Gothic–Old Norse, each noisy and noiseless, 5 seeds each (20 tasks, about 20 to 25 minutes
-each on an A40; the 866-pair Gothic file may take longer). Run `scripts/prepare_data.sh` first (it also writes the Ugaritic pairs-only file), and
-upload `got-non.lemma.noisy.cog` and `got-non.lemma.pairs_only.cog` from `gothic-dataset/out` to `data/raw/gothic/`.
+each on an A40). Run `scripts/prepare_data.sh` first (it also writes the Ugaritic pairs-only file), and upload these files from `gothic-dataset/out`
+to `data/raw/gothic/`: `got-non.lemma.noisy.cog`, `got-non.lemma.small_pairs_only.cog`, `got-non.lemma.full_noisy.cog` and, for the reference,
+`got-non.lemma.pairs_only.cog`.
 
 ```bash
 mkdir -p runs/slurm && sbatch slurm/zero_corruption.sbatch
+sbatch --array=20-24 slurm/zero_corruption.sbatch      # the 866-pair Gothic reference
 python3 scripts/summarize_zero_corruption.py runs/zero_corruption
 ```
 
-Task numbers are `version * 5 + seed - 1` with the versions in the order Ugaritic noisy (0 to 4), Ugaritic noiseless (5 to 9), Gothic noisy (10 to 14), Gothic
-noiseless (15 to 19); `sbatch --array=10,15 ...` runs a subset. The Ugaritic versions train on the small file and score on the full file (section 6), and also
-report the old-protocol score of the same models. Gothic has no separate full file, so it is scored on its own file, as in the pilots. Check the first
-finished task of each version before trusting the rest. Run section 6's clean-cell check first: the Ugaritic noisy version here is the same run with the
-same settings (seeds 1 to 5), so it repeats that check, and it uses the same code path.
+Task numbers are `version * 5 + seed - 1` with the versions in the order Ugaritic noisy (0 to 4), Ugaritic noiseless (5 to 9), Gothic noisy (10 to 14),
+Gothic noiseless (15 to 19) and the Gothic reference (20 to 24); `sbatch --array=10,15 ...` runs a subset. All four versions train on a small file and are
+scored on the full file (section 6; for Gothic, `got-non.lemma.full_noisy.cog`), and also report the score the old way. Both noise versions of a
+language are scored on the same file. The reference trains on all 866 Gothic pairs and is scored on the same file, as in the earlier pilots. Check the
+first finished task of each version before trusting the rest. Run section 6's clean-cell check first: the Ugaritic noisy version here is the same run with
+the same settings (seeds 1 to 5), so it repeats that check, and it uses the same code path.
