@@ -101,6 +101,7 @@ Ugaritic-Hebrew trains on a small file and is scored on the full file (D27). Got
 | Scoring (both) | `got-non.lemma.full_noisy.cog` | all 866 pairs, 2,014 Gothic and 3,544 Old Norse unpaired words (6,424 rows) |
 
 The full file holds every row of the small file, with the same cognates. The paired share of its Gothic side is 30.1%, that of the small Ugaritic file. Both noise versions are scored on the same file, so only the training noise differs. Things to state when using it:
+- **Only the known-side noise matters for the score.** The queries are the 866 words with a cognate; the unpaired Gothic words of the scoring file are never scored, so adding Gothic noise there (raising the paired share to 30%) only makes the file look like the small Ugaritic file. What changes the score is the number of distractor candidates on the Old Norse side.
 - **Old Norse noise is capped.** The small file already uses all 3,544 dictionary entries that no tree links to Gothic, so the full file adds none: 1,093 paired of 4,637 known words (24%), against 7% for Ugaritic. The scoring pool is 4,637 words against 3,886 in training (1.2 times), where Ugaritic's is about 10 times.
 - **29% of the scored words are in the training file with their cognate** (250 of 866; Ugaritic: 221 of 2,182, 10%). The splits are 250 `train_cognate` and 616 `unseen`; there is no `train_other`, because the noise words are truly unpaired.
 - **The 250 pairs are one fixed random draw**, as the Ugaritic small file is.
@@ -148,8 +149,10 @@ Things to state when using them:
 
 `scripts/build_text.py` turns UD Gothic-PROIEL into the format that `harness/text.py` reads (the same as `ugaritic-corpus/out/uga_text.jsonl`): 5,401 sentences in 154 chapters, 55,336 words, written in the plain letters of the cognate files. Each word with a Gothic lemma in `got-non.lemma.pairs_only.cog` carries that lemma's Old Norse cognates as gold (20,363 tokens, 3,207 word types, 866 lemmas). The known pool is the 1,093 Old Norse words of the pairs file.
 
+**Which file to use (decided 2026-11-14):** `got_text.lemma.jsonl` (with `got_text.lemma.known.txt`) is the primary file for the segmentation curve: only tokens written exactly as their lemma are scored (5,099 tokens, 455 types), so segmentation is the only thing that changes. `got_text.jsonl` scores every token whose lemma has cognates and is the harder secondary result. Both hold the same text and differ only in which words carry gold. `python3 scripts/build_text.py --raw raw --score lemma --name got_text.lemma` rebuilds the first.
+
 Things to state when using it:
-- **Inflected forms.** Gold follows the lemma, so a token such as `qam` is scored against the Old Norse cognates of `qiman`. Only 25% of the scored tokens are written exactly as their lemma. `--score lemma` scores only those (5,099 tokens, 455 types); the default is `all`. Neither matches Luo et al. (2021), who work with stems of inflected running text; the stemmers in `scripts/stemmers.py` are not applied here.
+- **Inflected forms.** Gold follows the lemma, so a token such as `qam` is scored against the Old Norse cognates of `qiman`. Only 25% of the scored tokens are written exactly as their lemma. `--score lemma` scores only those (5,099 tokens, 455 types) and is the primary variant (see above); the default is `all`. Neither matches Luo et al. (2021), who work with stems of inflected running text; the stemmers in `scripts/stemmers.py` are not applied here.
 - **Not Luo's data.** It is the same kind of data (Gothic Bible text against a cognate vocabulary), built from public sources.
 - **Numerals and abbreviations.** A few tokens are letters standing for numbers (for example `·ib·`, twelve); they keep their letters and have no gold. The corpus has no punctuation tokens.
 - **Noiseless pool.** The known side holds only true cognates, like the Ugaritic text dataset, so a score is not comparable with the noisy word-list pilots.

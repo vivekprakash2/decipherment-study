@@ -9,7 +9,8 @@ inflected form is scored against the Old Norse cognates of its lemma. That is a 
 text but not scored. Punctuation tokens are dropped.
 The known pool is every Old Norse word of the cognate file (noiseless, like the Ugaritic text dataset).
 
-Writes out/got_text.jsonl, out/got_text.known.txt, out/got_text.manifest.json and out/text_report.md. The format is read by
+Writes out/got_text.jsonl, out/got_text.known.txt, out/got_text.manifest.json and out/text_report.md (`--name got_text.lemma` writes
+the same four files under another name, for the lemma-only variant). The format is read by
 harness/text.py in the harness repo, the same as ugaritic-corpus/out/uga_text.jsonl.
 """
 from __future__ import annotations
@@ -139,6 +140,7 @@ def main():
     ap.add_argument('--out', default=str(HERE / 'out'))
     ap.add_argument('--min-len', type=int, default=3)
     ap.add_argument('--score', choices=('all', 'lemma'), default='all')
+    ap.add_argument('--name', default='got_text', help='base name of the output files')
     args = ap.parse_args()
 
     ud_dir = Path(args.raw) / 'UD_Gothic-PROIEL'
@@ -148,16 +150,16 @@ def main():
 
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    (out / 'got_text.jsonl').write_text('\n'.join(json.dumps(r, ensure_ascii=False) for r in records) + '\n', encoding='utf8')
-    (out / 'got_text.known.txt').write_text('\n'.join(known) + '\n', encoding='utf8')
+    (out / f'{args.name}.jsonl').write_text('\n'.join(json.dumps(r, ensure_ascii=False) for r in records) + '\n', encoding='utf8')
+    (out / f'{args.name}.known.txt').write_text('\n'.join(known) + '\n', encoding='utf8')
     manifest = {
         'score': args.score, 'min_len': args.min_len, 'pairs_file': Path(args.pairs).name, 'counts': counts,
         'known_pool': len(known), 'sha256': {Path(args.pairs).name: sha256(Path(args.pairs)),
                                              **{n: sha256(ud_dir / n) for n in UD_FILES}},
     }
-    (out / 'got_text.manifest.json').write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + '\n', encoding='utf8')
+    (out / f'{args.name}.manifest.json').write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + '\n', encoding='utf8')
     report = report_lines(records, counts, known, args)
-    (out / 'text_report.md').write_text('\n'.join(report) + '\n', encoding='utf8')
+    (out / ('text_report.md' if args.name == 'got_text' else f'{args.name}.report.md')).write_text('\n'.join(report) + '\n', encoding='utf8')
     print('\n'.join(report))
 
 
