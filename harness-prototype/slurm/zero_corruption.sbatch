@@ -91,5 +91,6 @@ if [[ "${SKIP_EDIT:-0}" != "1" ]]; then
   $PY -m harness.cli baseline --run-dir "$EVAL" --method edit --pred-out "$RUN/edit_preds.tsv"
   $PY -m harness.cli evaluate --run-dir "$EVAL" --pred "$RUN/edit_preds.tsv" ${EVAL_ARGS[@]+"${EVAL_ARGS[@]}"} --json > "$RUN/edit_eval.json"
 fi
-echo "{\"version\": \"$VERSION\", \"seed\": $SEED, \"seconds\": $SECONDS}" > "$RUN/result.json"
+# result.json in the format of scripts/summarize_sweep.py: the "clean" cell of the version, the reference row of its sweep tables.
+$PY scripts/write_result_json.py "$RUN" "$VERSION" clean clean none 0 "$SEED" "$SECONDS"
 echo "$VERSION seed $SEED finished after $SECONDS s"

@@ -224,3 +224,24 @@ seed changes fastest. The zero-corruption runs of section 7 (`got_noisy`, `got_n
 noiseless text files keep the same sentences; the word-list version thins uniformly at random, so it keeps fewer pairs at the same level (about 125, 62,
 25 and 12 of 250 at 50, 25, 10 and 5%, against about 201, 155, 101 and 71 for text). The Ugaritic–Hebrew size runs under D27 (train small, score full) are not
 in this grid.
+
+## 9. The sign-value, damage and size sweeps under D27, all four versions
+
+The 11/11 sweep (section 4) trained and scored on the small file. This reruns its cells with the small file for training and the full file for scoring, for all
+four versions (`slurm/d27_sweep_grid.tsv`, made by `scripts/make_d27_grid.py`): sign values (7 cells), damage (26 cells) and, for the two Ugaritic versions,
+size (4 cells, the word list thinned), seeds 1 to 5. The Gothic size sweep (both ways of thinning) is section 8. There are 700 tasks in four blocks:
+0 to 184 `uga_noisy`, 185 to 369 `uga_noiseless`, 370 to 534 `got_noisy`, 535 to 699 `got_noiseless`. At about 20 minutes a run, a block of 185 is about 62 GPU-hours
+and all of it about 230 (our estimate).
+
+```bash
+mkdir -p runs/slurm
+MAX_SEED=3 sbatch --array=0-184 slurm/d27_sweep.sbatch        # one version, seeds 1 to 3 first (D24)
+MAX_SEED=5 sbatch --array=0-184 slurm/d27_sweep.sbatch        # then seeds 4 and 5; finished runs are skipped
+python3 scripts/summarize_sweep.py runs/d27_sweep runs/zero_corruption
+```
+
+The default array is only the first block, so a plain `sbatch slurm/d27_sweep.sbatch` cannot start all 700 by mistake. Sign values and damage corrupt the full file once, so a
+word has the same corrupted form in training and scoring; size thins the training file only (section 6). `summarize_sweep.py` prints one section per version and
+axis, with the zero-corruption runs as the clean row; each `result.json` also holds the A@1 of every split and of the old protocol (`scripts/write_result_json.py`).
+Run the PR 15 clean-cell check and the zero-corruption runs first. Not in this grid: relatedness and the Finnish control, whose files have no small and full
+version, and segmentation.

@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 # All-axes pilot sweep (every axis a method can run today), NeuroDecipher with the published schedule. One run per array task.
+# This is the old protocol (train and score the small file); the 11/11 sweep was run with it. The rerun under D27 (train small, score full,
+# four versions) is slurm/d27_sweep.sbatch. Relatedness and the Finnish control (tasks 0-8 and 108-110) are only here.
 # The run list is slurm/pilot_axes_grid.tsv (made by scripts/make_pilot_grid.py): 111 runs, 3 seeds per cell.
 #     tasks 0-8     relatedness on Gothic: Proto-Germanic, Old Norse, Old English (one cognate per Gothic word, 717 words)
 #     tasks 9-29    sign values on Ugaritic-Hebrew: bijective 100%; many-to-one and one-to-many at 25, 50, 75%
