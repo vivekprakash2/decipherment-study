@@ -11,6 +11,7 @@ python3 scripts/build_stem.py --seed 0                   # stem-level files, fro
 python3 scripts/evaluate_stemmers.py                     # checks the stemmers against attested inflected forms
 python3 scripts/build_relatedness.py --seed 0         # Old Norse, Old English and Proto-Germanic files on one common set of Gothic words
 python3 scripts/build_full_noisy.py --raw raw         # the full noisy file and the small pairs-only file (train small, score full)
+python3 scripts/build_relatedness_full.py --raw raw --finnish-raw ../finnish-control/raw   # relatedness files for train small, score full (needs the noisy-relatedness inputs above)
 python3 scripts/build_relatedness_noisy.py --seed 0   # the same relatedness files with unpaired (noise) words added
 python3 scripts/build_text.py --raw raw                 # running text for the segmentation axis
 python3 scripts/audit_cog.py out/got-non.lemma.noisy.cog --provenance out/got-non.lemma.provenance.tsv
@@ -35,6 +36,7 @@ Standard library only (except pytest for the tests). Parameters: `--pairs` (pair
 | `AUDIT_*.md` | Output of `audit_cog.py` |
 | `got-{non,ang,pgmc}.common.pairs_only.cog` | The relatedness files: the same 717 Gothic words against Old Norse, Old English and Proto-Germanic (noiseless) |
 | `got-{non,ang,pgmc}.common.single.pairs_only.cog` | The same rows with one randomly chosen cognate per Gothic word, so the known vocabularies are about equal (688, 697 and 705 words) |
+| `relatedness/got-<lang>.rel.{full_noisy,noisy,small_pairs_only}.cog` (`<lang>` = pgmc, non, ang; fin has `.seed1` to `.seed5`), `relatedness/relatedness.manifest.json` | The relatedness axis under train small, score full (see below) |
 | `got-non.lemma.full_noisy.cog`, `got-non.lemma.small_pairs_only.cog`, `got-non.lemma.full_noisy.manifest.json` | The scoring file and the noiseless training file for the train-small, score-full protocol (see below) |
 | `got-{non,ang,pgmc}.common.noisy.cog`, `got-common.noisy.manifest.json` | The noisy relatedness files (see below) |
 | `got_text.jsonl`, `got_text.known.txt`, `got_text.manifest.json`, `text_report.md` | The running-text dataset for the segmentation axis (see below) |
@@ -103,6 +105,20 @@ The full file holds every row of the small file, with the same cognates. The pai
 - **29% of the scored words are in the training file with their cognate** (250 of 866; Ugaritic: 221 of 2,182, 10%). The splits are 250 `train_cognate` and 616 `unseen`; there is no `train_other`, because the noise words are truly unpaired.
 - **The 250 pairs are one fixed random draw**, as the Ugaritic small file is.
 - **Noiseless training on 250 pairs scores lower than the 866-pair pilot** (A@1 0.53). Training size, not noise, is the difference; `got-non.lemma.pairs_only.cog` stays as that reference.
+
+### Relatedness under train small, score full
+
+`scripts/build_relatedness_full.py` gives the relatedness axis (Proto-Germanic, Old Norse, Old English and the Finnish control) the roles of the other Gothic versions, on the 717 Gothic words with a cognate in all three languages. Files are in `out/relatedness/`, named `got-<lang>.rel.<role>.cog`:
+
+| Role | File | Contents |
+|---|---|---|
+| Scoring (both noise versions) | `full_noisy` | 717 pairs, 1,668 Gothic noise words, 3,515 to 3,544 known noise words |
+| Training, noisy | `noisy` | 250 of the 717 pairs, 581 Gothic noise words, 3,515 to 3,524 known noise words |
+| Training, noiseless | `small_pairs_only` | the same 250 pairs |
+
+- **Gold** is one cognate per Gothic word (the equalised `common.single` files), so known vocabularies are about equal (688, 697 and 705 distinct words). For Finnish there is no gold: each Gothic word is paired with a random Finnish word, one pairing per seed (`.seed1` to `.seed5`; seeds 1 to 3 are the pairings of `finnish-control/`), and the expected score is chance.
+- **Equal candidate pools.** The scoring file has 4,232 known words for every language and the training file 3,765, set by the smallest pool of unpaired Old Norse dictionary entries (3,544). The training noise words are a subset of the scoring noise words. The Gothic side (250 words, 581 noise words) is that of `got-<lang>.common.noisy.cog`; the scoring file adds Gothic noise until the paired share is 30% (the small Ugaritic file's).
+- **Caveats.** The scored set is 717 words, not the 866 of the other Gothic files, so the Old Norse cell is a sibling of the zero-corruption Gothic runs, not the same run. The splits are 250 `train_cognate` and 467 `unseen`. The Finnish noise words are UD Finnish-TDT lemmas that are not Germanic loans, beyond the 717 partners.
 
 ### Thinning by corpus size
 
