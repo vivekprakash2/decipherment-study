@@ -245,3 +245,21 @@ word has the same corrupted form in training and scoring; size thins the trainin
 axis, with the zero-corruption runs as the clean row; each `result.json` also holds the A@1 of every split and of the old protocol (`scripts/write_result_json.py`).
 Run the PR 15 clean-cell check and the zero-corruption runs first. Not in this grid: relatedness and the Finnish control, whose files have no small and full
 version, and segmentation.
+
+## 10. Relatedness sweep and the Finnish control under D27
+
+Gothic against Proto-Germanic, Old Norse, Old English and Finnish (the unrelated control), noisy and noiseless, seeds 1 to 5: 40 runs (`slurm/relatedness_grid.tsv`,
+made by `scripts/make_relatedness_grid.py`). Every run trains on 250 of the 717 Gothic words that have a cognate in all three languages and is scored on all 717,
+against a candidate pool of 4,232 words for every language (the training pool has 3,765), so the languages differ only in the known language. Upload the folder
+`gothic-dataset/out/relatedness/` to PACE as `data/raw/gothic/relatedness/` (24 files, 1 MB).
+
+```bash
+mkdir -p runs/slurm && MAX_SEED=3 sbatch slurm/relatedness.sbatch     # seeds 1 to 3 first
+MAX_SEED=5 sbatch slurm/relatedness.sbatch                            # then seeds 4 and 5
+python3 scripts/summarize_sweep.py runs/relatedness
+```
+
+Tasks 0 to 19 are the noisy training file (Proto-Germanic 0 to 4, Old Norse 5 to 9, Old English 10 to 14, Finnish 15 to 19), 20 to 39 the noiseless one. The level in the
+tables is the rank on the proposal's scale (Proto-Germanic 0, Old Norse 1, Old English 2, Finnish 4; Latin was dropped). The Finnish control has no gold: each seed has its
+own random pairing, so the expected score is chance (about 1 over 4,232, A@10 about 0.002). The scored set is 717 words, not the 866 of the other Gothic runs, so the
+Old Norse cell is a sibling of the Gothic zero-corruption runs, not the same run.
