@@ -65,8 +65,4 @@ Unverified: that the kaikki extracts include the `descendants` field we would ne
 
 ## Open decisions for the team
 
-1. Which protocol defines "zero corruption" for Ugaritic–Hebrew: small file only, or train small and test on the full file?
-2. Scoring conventions (see `harness` and `docs/DATA.md`): only items with a gold cognate are scored, erased words count as misses, a hit means any gold cognate.
-3. Report the oracle `num_cognates` input, or follow Tamburini and remove it?
-4. Non-neural baseline: use CSA_OptMatcher in place of Berg-Kirkpatrick & Klein, or reimplement B-K&K (a simple matching objective, small enough to write ourselves)?
-5. Move segmentation and relatedness to Tier 2 and Gothic, per the inconsistency above.
+This list was written early on and is out of date. The decisions it names are now settled in `../docs/DECISIONS.md` (D9, D17 to D19, D25 to D27 and the later rows): zero corruption is train small and score on the full file (D27), the scoring conventions are D17, the oracle `num_cognates` input is kept and reported as a limitation (D19), and segmentation and relatedness run on Gothic (D14, D16). Still open: the non-neural baseline (CSA_OptMatcher or our own Berg-Kirkpatrick and Klein, owner Vivek). Open questions are kept in `../docs/DECISIONS.md` section 3.

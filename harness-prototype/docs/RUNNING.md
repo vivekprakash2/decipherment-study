@@ -188,6 +188,8 @@ training file only. The edit-distance reference needs the `editdistance` package
 
 ## 7. Zero-corruption runs of the four versions
 
+Sections 7 to 10 need Gothic files that are in `gothic-dataset/out` of the team repo (branch `gothic-running-text` until it is merged). One command copies all of them into `data/raw/gothic/` and checks 68 checksums: `bash scripts/stage_sweep_inputs.sh` (`TEAM_REPO=<clone of the team repo>` if this folder is a separate clone). The upload lists below say which files each section uses.
+
 The starting point of every curve: Ugaritic–Hebrew and Gothic–Old Norse, each noisy and noiseless, 5 seeds each (20 tasks, about 20 to 25 minutes
 each on an A40). Run `scripts/prepare_data.sh` first (it also writes the Ugaritic pairs-only file), and upload these files from `gothic-dataset/out`
 to `data/raw/gothic/`: `got-non.lemma.noisy.cog`, `got-non.lemma.small_pairs_only.cog`, `got-non.lemma.full_noisy.cog` and, for the reference,
