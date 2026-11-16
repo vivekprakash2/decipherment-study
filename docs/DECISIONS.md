@@ -70,16 +70,19 @@ Each decision is labelled with its basis:
 | D36 | Relatedness and the Finnish control (2026-11-15) | Under D27, on the 717 common Gothic words: train on 250 (noisy or noiseless), score all 717, candidate pools equal across languages (4,232 scoring, 3,765 training; Old Norse's 3,544 unpaired entries cap them), one cognate per Gothic word. Finnish: random pairing per seed 1 to 5, expected score chance. 40 runs | The relatedness axis would otherwise be scored on its training words and trained on 717 pairs, unlike every other axis | Judgment |
 | D37 | Owners (2026-11-14) | Vivek: the 50-pair Gothic gold check, the LLM arm, the non-neural baseline. Colin: researching the segmentation method | | Judgment |
 | D38 | Run plan | Order: the clean-cell check (PR 15), zero-corruption (20 tasks plus 5 reference), Gothic size (80), the D27 sweeps (700, one block of 185 or 165 at a time), relatedness (40). Seeds 1 to 3 first (`MAX_SEED=3`, D24), seeds 4 and 5 where intervals need them. About 840 runs, roughly 280 GPU-hours at 20 minutes a run (our estimate) | The flow matrix and the scoring path have never run on the real model | Judgment |
-| D39 | What the final report presents (decided 2026-11-15) | Only the results of the D27 protocol (train on the small file, score on the full file). The 153 sweep runs and 12 pilot runs on the old protocol (train and score the small file) are not reported as results | One protocol throughout, so no table mixes two scorings. It means the D38 runs must finish: no old-protocol sweep is left as a fallback | User |
+| D39 | What the final report presents (decided 2026-11-15) | Only the results of the D27 protocol (train on the small file, score on the full file). The 153 sweep runs and 12 pilot runs on the old protocol (train and score the small file) are not reported as results | One protocol throughout, so no table mixes two scorings. It means the D38 runs must finish: no old-protocol sweep is left as a fallback. Confirmed by the user on 2026-11-15. The Luo reproduction (0.642, 0.681 with flow, against the published 0.659) is also old-protocol; whether to mention it as a check of the training code is still open (section 3) | User |
 
 ## 3. Open items
 
 - Run the clean-cell check of the full-file scoring path on PACE (D27): `sbatch slurm/fullscore_clean.sbatch`, then `scripts/summarize_fullscore.py`. Nothing in D28 to D38 can run before it passes.
-- Then the runs of D38. The 11/11 sweep (153 runs, small-file protocol) is done and stays as the old-protocol result.
-- The 50-pair gold check (D6, Vivek). Its sample covers the 717 common words only; 149 of the 866 pairs are outside it.
+- Then the runs of D38. The 11/11 sweep (153 runs, small-file protocol) is done but is not reported as a result (D39); it stays in the repo as the record of the pilot.
+- The 50-pair gold check (D6, Vivek). Its sample covers the 717 common words only; 149 of the 866 pairs are outside it. Recommendation: draw about 35 pairs from the 717 and about 15 from the 149.
 - The non-neural baseline (CSA_OptMatcher or our own Berg-Kirkpatrick and Klein), the LLM arm and the memorization probe (Vivek); no code yet.
-- The segmentation method (Colin): keep the stand-in, segment first and then run NeuroDecipher on the guessed words (Gothic text), or get Luo 2021's code from the authors. A Gothic segmentation curve with the stand-in span matcher is cheap (`segmentation_ref_sweep.py --text got_text.lemma.jsonl --known got_text.lemma.known.txt`) and has not been run.
+- The segmentation method (Colin; D37). The Ugaritic running-text curve (Copenhagen corpus, stand-in span matcher) and the Gothic text are inputs to the same question: which method the report's segmentation axis uses. Options: keep the stand-in, segment first and then run NeuroDecipher on the guessed words (Gothic text), or get Luo 2021's code from the authors. A Gothic segmentation curve with the stand-in span matcher is cheap (`segmentation_ref_sweep.py --text got_text.lemma.jsonl --known got_text.lemma.known.txt`) and has not been run.
 - Whether a Ugaritic and Hebrew stemmer is ever built (D30: not planned).
+- Whether the Luo reproduction (old protocol) is mentioned in the report as a check of the training code (D39). Our recommendation: yes, labelled as such.
+- A date from Colin for the segmentation decision.
+- A better stand-in for segmentation, if Colin's research finds no usable method: corrupt word boundaries at graded rates (merge or split words) and feed the resulting words to NeuroDecipher. Feasible with the current harness; not built and not tested.
 
 ## 4. What the final report must state
 
@@ -93,3 +96,18 @@ Each decision is labelled with its basis:
 8. The scoring path for the full file (`rank_on_pool`) was checked with stand-in modules and real data files but ran on the real model only through the clean-cell check; report that result.
 9. The Ugaritic running-text conversion assigns seven rare letters by a permutation search, so they are not pinned down; the corpus licences (CUC, UD) are non-commercial.
 10. Results come from the D27 protocol only (D39). The earlier small-file runs are not reported, so say which protocol every number uses.
+
+## 5. Points a reviewer may question, and how we handle them (2026-11-15)
+
+| Point | Status | How we handle it |
+|---|---|---|
+| Full-file scoring path never run on the real model; two protocols | Closed by the clean-cell check and D39 | Run the check first; report only D27-protocol results |
+| Relatedness gold is one cognate per Gothic word, 717 words | Defensible | Compare relatedness cells with each other, not with the Gothic zero-corruption runs |
+| Noiseless versions scored on the noisy pool | Defensible | State it as deliberate: only the training noise differs |
+| Noise words that are really cognates (154 of 514 unpaired Ugaritic words in the small file) | Defensible | State as a limitation |
+| 5% word-list thinning leaves about 12 pairs | Defensible | Report it as a floor |
+| Seed spread (sd about 0.06) | Defensible if handled | Report intervals; claim only large differences; add seeds on headline cells |
+| Gothic and Ugaritic differ in pool ratio (1.2 vs about 10) and in the share of scored words seen in training (29% vs 10%) | Weak | No absolute cross-language comparisons; compare drops from each version's own zero-corruption score; report by split |
+| The 0.10 threshold was set after seeing the Gothic noisy pilot (0.065) | Weak | All four versions get full sweeps (D31), so the threshold is a descriptive flag for low-signal baselines, not a gate |
+| Gothic gold is automatic; the 50-pair check covers 717 of 866 | Weak until the check is done | Sample from both the 717 and the 149 (section 3) |
+| Segmentation uses a stand-in matcher, not NeuroDecipher or Luo 2021's method | Defensible if labelled | State what the curve measures; Colin's research may add a boundary-corruption run through NeuroDecipher (section 3) |

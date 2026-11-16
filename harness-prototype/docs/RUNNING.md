@@ -158,6 +158,8 @@ python3 scripts/plot_sweep.py                          # figures into results/fi
 
 ## 6. Training on the small file, scoring on the full file (D27)
 
+Where to run: you do not need an interactive session. Log in to a PACE login node (GT VPN and Duo; for example `login-phoenix.pace.gatech.edu`), use a clone of the team repo that has this branch or `main` after PR 15 is merged (not an older personal checkout), do the one-time setup of section 1 and `scripts/prepare_data.sh` once, and submit with `sbatch` from `harness-prototype/`. Slurm runs each task on a GPU node. Only the setup and the final summary run on the login node. Claude cannot log in to PACE from the desktop app, so a team member submits the jobs.
+
 The sweeps above train and score on the small file. The paper's protocol trains on the small file and scores on the full file, and the team
 decided (D27) to use it for every Ugaritic–Hebrew axis. The path is built and unit-tested without a GPU; it has not yet been run on the cluster.
 Check it on the clean cell first (five seeds, one A40 each, about 25 to 40 minutes per seed including scoring; unmeasured):
