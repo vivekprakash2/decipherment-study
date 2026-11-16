@@ -158,9 +158,11 @@ python3 scripts/plot_sweep.py                          # figures into results/fi
 
 ## 6. Training on the small file, scoring on the full file (D27)
 
+Where to run: you do not need an interactive session. Log in to a PACE login node (GT VPN and Duo; for example `login-phoenix.pace.gatech.edu`), use a clone of the team repo that has this branch or `main` after PR 15 is merged (not an older personal checkout), do the one-time setup of section 1 and `scripts/prepare_data.sh` once, and submit with `sbatch` from `harness-prototype/`. Slurm runs each task on a GPU node. Only the setup and the final summary run on the login node. Claude cannot log in to PACE from the desktop app, so a team member submits the jobs.
+
 The sweeps above train and score on the small file. The paper's protocol trains on the small file and scores on the full file, and the team
-decided (D27) to use it for every Ugaritic–Hebrew axis. The path is built and unit-tested without a GPU; it has not yet been run on the cluster.
-Check it on the clean cell first (five seeds, one A40 each, about 25 to 40 minutes per seed including scoring; unmeasured):
+decided (D27) to use it for every Ugaritic–Hebrew axis. The path is built and unit-tested without a GPU, and it passed its check on the cluster on 2026-11-15 (D40: five seeds on a V100, 1,544 to 1,638 s each, old-protocol A@1 0.636, full-file A@1 0.508).
+The check, which needs no rerun unless the scoring code changes (five seeds, one GPU each, about 26 minutes per seed including scoring):
 
 ```bash
 mkdir -p runs/slurm && sbatch slurm/fullscore_clean.sbatch
@@ -185,3 +187,83 @@ python -m harness.cli evaluate --run-dir runs/x/eval --pred runs/x/nd_preds.tsv 
 training file only. The edit-distance reference needs the `editdistance` package (installed with NeuroDecipher): without it the full pool of
 39,451 words takes hours. See `harness/fullfile.py` for the design.
 
+
+## 7. Zero-corruption runs of the four versions
+
+Sections 7 to 10 need Gothic files that are in `gothic-dataset/out` of the team repo (branch `gothic-running-text` until it is merged). One command copies all of them into `data/raw/gothic/` and checks 68 checksums: `bash scripts/stage_sweep_inputs.sh` (`TEAM_REPO=<clone of the team repo>` if this folder is a separate clone). The upload lists below say which files each section uses.
+
+The starting point of every curve: Ugaritic–Hebrew and Gothic–Old Norse, each noisy and noiseless, 5 seeds each (20 tasks, about 20 to 25 minutes
+each on an A40). Run `scripts/prepare_data.sh` first (it also writes the Ugaritic pairs-only file), and upload these files from `gothic-dataset/out`
+to `data/raw/gothic/`: `got-non.lemma.noisy.cog`, `got-non.lemma.small_pairs_only.cog`, `got-non.lemma.full_noisy.cog` and, for the reference,
+`got-non.lemma.pairs_only.cog`.
+
+```bash
+mkdir -p runs/slurm && sbatch slurm/zero_corruption.sbatch
+sbatch --array=20-24 slurm/zero_corruption.sbatch      # the 866-pair Gothic reference
+python3 scripts/summarize_zero_corruption.py runs/zero_corruption
+```
+
+Task numbers are `version * 5 + seed - 1` with the versions in the order Ugaritic noisy (0 to 4), Ugaritic noiseless (5 to 9), Gothic noisy (10 to 14),
+Gothic noiseless (15 to 19) and the Gothic reference (20 to 24); `sbatch --array=10,15 ...` runs a subset. All four versions train on a small file and are
+scored on the full file (section 6; for Gothic, `got-non.lemma.full_noisy.cog`), and also report the score the old way. Both noise versions of a
+language are scored on the same file. The reference trains on all 866 Gothic pairs and is scored on the same file, as in the earlier pilots. Check the
+first finished task of each version before trusting the rest. Run section 6's clean-cell check first: the Ugaritic noisy version here is the same run with
+the same settings (seeds 1 to 5), so it repeats that check, and it uses the same code path.
+
+## 8. Gothic size sweep (both definitions of size)
+
+80 grid rows: noisy and noiseless, thinning the word list or the corpus text, keep 50, 25, 10 and 5%, seeds 1 to 5 (`slurm/gothic_size_grid.tsv`, made by
+`scripts/make_gothic_size_grid.py`). Every run trains on a thinned small file and is scored on the full noisy file (866 words), as in section 7.
+Upload to `data/raw/gothic/` from `gothic-dataset/out`: `got-non.lemma.noisy.cog`, `got-non.lemma.small_pairs_only.cog`,
+`got-non.lemma.full_noisy.cog` and the folder `size_text/` (40 files for the text tasks; no UD corpus is needed on PACE).
+
+```bash
+mkdir -p runs/slurm && MAX_SEED=3 sbatch slurm/gothic_size.sbatch     # seeds 1 to 3 first
+MAX_SEED=5 sbatch slurm/gothic_size.sbatch                            # then seeds 4 and 5 (finished runs are skipped)
+python3 scripts/summarize_gothic_size.py runs/gothic_size --zero runs/zero_corruption
+```
+
+Tasks 0 to 19 are noisy with the word list thinned, 20 to 39 noisy with the text thinned, 40 to 59 and 60 to 79 the same for noiseless; within a cell the
+seed changes fastest. The zero-corruption runs of section 7 (`got_noisy`, `got_noiseless`) are the 100% row. For a given seed and level the noisy and
+noiseless text files keep the same sentences; the word-list version thins uniformly at random, so it keeps fewer pairs at the same level (about 125, 62,
+25 and 12 of 250 at 50, 25, 10 and 5%, against about 201, 155, 101 and 71 for text). The Ugaritic–Hebrew size runs under D27 (train small, score full) are not
+in this grid.
+
+## 9. The sign-value, damage and size sweeps under D27, all four versions
+
+The 11/11 sweep (section 4) trained and scored on the small file. This reruns its cells with the small file for training and the full file for scoring, for all
+four versions (`slurm/d27_sweep_grid.tsv`, made by `scripts/make_d27_grid.py`): sign values (7 cells), damage (26 cells) and, for the two Ugaritic versions,
+size (4 cells, the word list thinned), seeds 1 to 5. The Gothic size sweep (both ways of thinning) is section 8. There are 700 tasks in four blocks:
+0 to 184 `uga_noisy`, 185 to 369 `uga_noiseless`, 370 to 534 `got_noisy`, 535 to 699 `got_noiseless`. At about 20 minutes a run, a block of 185 is about 62 GPU-hours
+and all of it about 230 (our estimate).
+
+```bash
+mkdir -p runs/slurm
+MAX_SEED=3 sbatch --array=0-184 slurm/d27_sweep.sbatch        # one version, seeds 1 to 3 first (D24)
+MAX_SEED=5 sbatch --array=0-184 slurm/d27_sweep.sbatch        # then seeds 4 and 5; finished runs are skipped
+python3 scripts/summarize_sweep.py runs/d27_sweep runs/zero_corruption
+```
+
+The default array is only the first block, so a plain `sbatch slurm/d27_sweep.sbatch` cannot start all 700 by mistake. Sign values and damage corrupt the full file once, so a
+word has the same corrupted form in training and scoring; size thins the training file only (section 6). `summarize_sweep.py` prints one section per version and
+axis, with the zero-corruption runs as the clean row; each `result.json` also holds the A@1 of every split and of the old protocol (`scripts/write_result_json.py`).
+Run the PR 15 clean-cell check and the zero-corruption runs first. Not in this grid: relatedness and the Finnish control, whose files have no small and full
+version, and segmentation.
+
+## 10. Relatedness sweep and the Finnish control under D27
+
+Gothic against Proto-Germanic, Old Norse, Old English and Finnish (the unrelated control), noisy and noiseless, seeds 1 to 5: 40 grid rows (`slurm/relatedness_grid.tsv`,
+made by `scripts/make_relatedness_grid.py`). Every run trains on 250 of the 717 Gothic words that have a cognate in all three languages and is scored on all 717,
+against a candidate pool of 4,232 words for every language (the training pool has 3,765), so the languages differ only in the known language. Upload the folder
+`gothic-dataset/out/relatedness/` to PACE as `data/raw/gothic/relatedness/` (24 files, 1 MB).
+
+```bash
+mkdir -p runs/slurm && MAX_SEED=3 sbatch slurm/relatedness.sbatch     # seeds 1 to 3 first
+MAX_SEED=5 sbatch slurm/relatedness.sbatch                            # then seeds 4 and 5
+python3 scripts/summarize_sweep.py runs/relatedness
+```
+
+Tasks 0 to 19 are the noisy training file (Proto-Germanic 0 to 4, Old Norse 5 to 9, Old English 10 to 14, Finnish 15 to 19), 20 to 39 the noiseless one. The level in the
+tables is the rank on the proposal's scale (Proto-Germanic 0, Old Norse 1, Old English 2, Finnish 4; Latin was dropped). The Finnish control has no gold: each seed has its
+own random pairing, so the expected score is chance (about 1 over 4,232, A@10 about 0.002). The scored set is 717 words, not the 866 of the other Gothic runs, so the
+Old Norse cell is a sibling of the Gothic zero-corruption runs, not the same run.

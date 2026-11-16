@@ -2,7 +2,7 @@
 
 Code for CS 7650 Group 23, "What Actually Breaks Decipherment? A Controlled Corruption Study of Cognate-Based Decipherment Methods" ([proposal](docs/proposal.pdf)). We corrupt the lost-language side of already-read language pairs along independent axes and measure how decipherment accuracy degrades.
 
-**Start with [docs/STATUS.md](docs/STATUS.md).** It lists what we depend on, what is missing, and the open decisions.
+**Start with [docs/STATUS.md](docs/STATUS.md)** (what we depend on and what is missing; it was written before the 11/11 sweep, so read it with `../docs/DECISIONS.md` and, for the current plan, `docs/RUNNING.md` sections 6 to 10).
 
 ## Layout
 
@@ -10,13 +10,13 @@ Code for CS 7650 Group 23, "What Actually Breaks Decipherment? A Controlled Corr
 |---|---|
 | `harness/` | Corruption axes (sign values, damage, size), run directories, and scoring (A@1, A@10, MRR, chance floor). Standard library only. Segmentation works on running text and has its own modules: `text.py` (dataset, the whitespace-ratio corruption, run directory), `evaluate_text.py` (Luo et al.'s span rule) and `text_baselines.py` (an edit-distance span matcher, a stand-in method). |
 | `adapters/` | Glue that runs a method on a harness run directory and writes ranked predictions. Currently NeuroDecipher. |
-| `scripts/` | `fetch_third_party.sh`, `prepare_data.sh`, `audit_data.py`, `sweep_demo.py`, `run_nd_unmodified_seeds.sh`, `summarize_nd_logs.py`; for the sweeps: `make_pilot_grid.py`, `sweep_status.py`, `collect_results.py`, `summarize_sweep.py`, `plot_sweep.py` |
+| `scripts/` | `fetch_third_party.sh`, `prepare_data.sh`, `audit_data.py`, `sweep_demo.py`, `run_nd_unmodified_seeds.sh`, `summarize_nd_logs.py`; for the sweeps: `make_pilot_grid.py` (the 11/11 sweep), `make_d27_grid.py`, `make_gothic_size_grid.py`, `make_relatedness_grid.py` (train small, score full), `stage_sweep_inputs.sh`, `write_result_json.py`, `sweep_status.py`, `collect_results.py`, `summarize_sweep.py`, `summarize_zero_corruption.py`, `summarize_gothic_size.py`, `summarize_fullscore.py`, `plot_sweep.py`; `make_pairs_only.py` writes the noiseless Ugaritic control |
 | `tests/` | `python -m pytest -q` (the real-data test skips until the data is prepared) |
 | `third_party/` | Pinned upstream repos, fetched by script and not committed. `MANIFEST.tsv` records the commits. |
 | `patches/` | Our two small patches to upstream code, applied by the fetch script. |
 | `data/` | `CHECKSUMS.sha256` is tracked. The data itself is copied in by script. |
 | `envs/` | Environment pins and PACE-ICE setup. |
-| `slurm/` | Slurm job scripts for PACE-ICE: the 5-seed reproduction array, the damage pilot and the all-axes sweep (`pilot_axes.sbatch` with `pilot_axes_grid.tsv`). |
+| `slurm/` | Slurm job scripts for PACE-ICE: the 5-seed reproduction array, the damage pilot and the 11/11 sweep (`pilot_axes.sbatch`, small-file protocol); and, for the train-small, score-full protocol (D27): `fullscore_clean.sbatch` (the check of the scoring path), `zero_corruption.sbatch`, `d27_sweep.sbatch`, `gothic_size.sbatch`, `relatedness.sbatch`, each with its grid. |
 | `docs/` | `STATUS.md`, `DATA.md`, `PACE.md`, `RUNNING.md` (how to run a slice of the sweep and commit the results), `proposal.pdf` |
 | `runs/` | Experiment outputs. Not committed. |
 | `results/` | Committed results: small `result.json` files per run, summaries and figures. |
