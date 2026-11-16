@@ -1,0 +1,37 @@
+{
+  "parameters": {
+    "seed": 0,
+    "pairs": 250,
+    "min_len": 3,
+    "strip_marks": false,
+    "paired_fraction_lost": 0.3006802721088435,
+    "paired_fraction_known": 0.07384840360711674
+  },
+  "counts": {
+    "common_gothic_words": 717,
+    "pairs": 250,
+    "gothic_noise_words": 581,
+    "per_language": {
+      "non": {
+        "paired_known_words": 330,
+        "known_noise_words": 3544,
+        "rows": 4375
+      },
+      "ang": {
+        "paired_known_words": 558,
+        "known_noise_words": 6998,
+        "rows": 7829
+      },
+      "pgmc": {
+        "paired_known_words": 257,
+        "known_noise_words": 3223,
+        "rows": 4054
+      }
+    }
+  },
+  "inputs_sha256": {
+    "kaikki-OldNorse.jsonl": "ae321810b0daf994440f326be4869d35e5c35e6039c78f53c8078af7695c08c8",
+    "kaikki-OldEnglish.jsonl": "85f434083f6e36bb3c5659c8d7c31701f9ce5a20bacd6bbdf7bc51c72ce09cd7",
+    "kaikki-ProtoGermanic.jsonl": "e668b7d28cd26fb2a18daa175391209f7666388a748ba3af7e8fabdb2d16ffc6"
+  }
+}
