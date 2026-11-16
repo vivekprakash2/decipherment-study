@@ -161,8 +161,8 @@ python3 scripts/plot_sweep.py                          # figures into results/fi
 Where to run: you do not need an interactive session. Log in to a PACE login node (GT VPN and Duo; for example `login-phoenix.pace.gatech.edu`), use a clone of the team repo that has this branch or `main` after PR 15 is merged (not an older personal checkout), do the one-time setup of section 1 and `scripts/prepare_data.sh` once, and submit with `sbatch` from `harness-prototype/`. Slurm runs each task on a GPU node. Only the setup and the final summary run on the login node. Claude cannot log in to PACE from the desktop app, so a team member submits the jobs.
 
 The sweeps above train and score on the small file. The paper's protocol trains on the small file and scores on the full file, and the team
-decided (D27) to use it for every Ugaritic–Hebrew axis. The path is built and unit-tested without a GPU; it has not yet been run on the cluster.
-Check it on the clean cell first (five seeds, one A40 each, about 25 to 40 minutes per seed including scoring; unmeasured):
+decided (D27) to use it for every Ugaritic–Hebrew axis. The path is built and unit-tested without a GPU, and it passed its check on the cluster on 2026-11-15 (D40: five seeds on a V100, 1,544 to 1,638 s each, old-protocol A@1 0.636, full-file A@1 0.508).
+The check, which needs no rerun unless the scoring code changes (five seeds, one GPU each, about 26 minutes per seed including scoring):
 
 ```bash
 mkdir -p runs/slurm && sbatch slurm/fullscore_clean.sbatch
@@ -212,7 +212,7 @@ the same settings (seeds 1 to 5), so it repeats that check, and it uses the same
 
 ## 8. Gothic size sweep (both definitions of size)
 
-80 runs: noisy and noiseless, thinning the word list or the corpus text, keep 50, 25, 10 and 5%, seeds 1 to 5 (`slurm/gothic_size_grid.tsv`, made by
+80 grid rows: noisy and noiseless, thinning the word list or the corpus text, keep 50, 25, 10 and 5%, seeds 1 to 5 (`slurm/gothic_size_grid.tsv`, made by
 `scripts/make_gothic_size_grid.py`). Every run trains on a thinned small file and is scored on the full noisy file (866 words), as in section 7.
 Upload to `data/raw/gothic/` from `gothic-dataset/out`: `got-non.lemma.noisy.cog`, `got-non.lemma.small_pairs_only.cog`,
 `got-non.lemma.full_noisy.cog` and the folder `size_text/` (40 files for the text tasks; no UD corpus is needed on PACE).
@@ -252,7 +252,7 @@ version, and segmentation.
 
 ## 10. Relatedness sweep and the Finnish control under D27
 
-Gothic against Proto-Germanic, Old Norse, Old English and Finnish (the unrelated control), noisy and noiseless, seeds 1 to 5: 40 runs (`slurm/relatedness_grid.tsv`,
+Gothic against Proto-Germanic, Old Norse, Old English and Finnish (the unrelated control), noisy and noiseless, seeds 1 to 5: 40 grid rows (`slurm/relatedness_grid.tsv`,
 made by `scripts/make_relatedness_grid.py`). Every run trains on 250 of the 717 Gothic words that have a cognate in all three languages and is scored on all 717,
 against a candidate pool of 4,232 words for every language (the training pool has 3,765), so the languages differ only in the known language. Upload the folder
 `gothic-dataset/out/relatedness/` to PACE as `data/raw/gothic/relatedness/` (24 files, 1 MB).
