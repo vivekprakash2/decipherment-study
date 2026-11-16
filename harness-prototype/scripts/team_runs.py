@@ -5,13 +5,15 @@
     python3 scripts/team_runs.py submit --person vivek         # submit your next missing runs, as many as the queue allows
     python3 scripts/team_runs.py submit --person vivek --dry-run --gres gpu:v100:1
 
-The split covers the three sweeps that are left (820 runs): slurm/d27_sweep_grid.tsv (700), slurm/gothic_size_grid.tsv (80) and
-slurm/relatedness_grid.tsv (40). Each person runs one seed of every cell (seed 1 Ting-Ya, 2 Vivek, 3 Colin, 4 Soham), and the seed-5 runs are dealt out
-in turn, so every share is 205 runs with the same mix of versions. Why by seed: a difference between people's GPUs lands on every cell alike, and if a
-share is late every curve still has the other seeds (docs/RUNNING.md, section 11).
+The split covers the three sweeps that are left: slurm/d27_sweep_grid.tsv (700 rows), slurm/gothic_size_grid.tsv (80) and
+slurm/relatedness_grid.tsv (40), less the deferred Gothic noisy rows (DEFERRED below: 225 rows, D43), so 595 runs. Each person runs one seed of every
+cell (seed 1 Ting-Ya, 2 Vivek, 3 Colin, 4 Soham), and the seed-5 runs of each version are dealt out in turn, so every share is 148 or 149 runs with the
+same mix of versions. Why by seed: a difference between people's GPUs lands on every cell alike, and if a share is late every curve still has the
+other seeds (docs/RUNNING.md, section 11). `--include-deferred` brings the Gothic noisy rows back (225 runs, about 82 GPU-hours), split the same way;
+the grids and run names do not change, so they can be added later without touching what is done.
 
-Order within a share: your own seed before seed 5; within that, Ugaritic noisy, Ugaritic noiseless, Gothic noiseless, then Gothic noisy last (its
-zero-corruption score is already below the edit-distance reference, so those runs can be dropped if the team decides to).
+Order within a share: your own seed before seed 5; within that, Ugaritic noisy, Ugaritic noiseless, Gothic noiseless (and Gothic noisy last, when
+included).
 
 A run is finished when results/<sweep>/<run name>/result.json exists (the job script writes it there at the end) or runs/<sweep>/<run name>/result.json
 does (then `python3 scripts/collect_results.py --all` copies it). `submit` skips finished runs and runs already in your queue, and fills the queue up to
@@ -36,6 +38,9 @@ NAMES = {'tingya': 'Ting-Ya', 'vivek': 'Vivek', 'colin': 'Colin', 'soham': 'Soha
 # Corrupted and thinned runs train on as many or fewer words, so these are upper estimates.
 MINUTES = {'uga_noisy': 22, 'uga_noiseless': 9, 'got_noisy': 22, 'got_noiseless': 3}
 VERSION_ORDER = ('uga_noisy', 'uga_noiseless', 'got_noiseless', 'got_noisy')
+# Gothic noisy is below the edit-distance reference already at zero corruption (D41: A@1 0.075 against 0.132), so its curves would start at the
+# floor; deferred on 2026-11-16 (D43) until there is time left over.
+DEFERRED = ('got_noisy',)
 
 SWEEPS = {
     'd27_sweep': {'script': 'slurm/d27_sweep.sbatch', 'grid': 'slurm/d27_sweep_grid.tsv', 'job': 'nd-d27-sweep',
@@ -71,18 +76,21 @@ def compress(ids):
     return ','.join(out)
 
 
-def all_runs():
+def all_runs(include_deferred=False):
     """Every run of the split: dicts with sweep, task, seed, version, name, person, minutes and a sort key for the order of work."""
     runs = []
-    for sweep, cfg in SWEEPS.items():
-        seed5 = 0
+    for s_index, (sweep, cfg) in enumerate(SWEEPS.items()):
+        seed5 = {}   # per version, so leaving a version out does not move anyone else's seed-5 runs
         for row in read_grid(cfg['grid']):
             seed, version = int(row['seed']), cfg['version'](row)
+            if version in DEFERRED and not include_deferred:
+                continue
             if seed <= len(PEOPLE):
                 person = PEOPLE[seed - 1]
             else:
-                person = PEOPLE[seed5 % len(PEOPLE)]
-                seed5 += 1
+                k = seed5.get(version, 0)
+                seed5[version] = k + 1
+                person = PEOPLE[(k + s_index + VERSION_ORDER.index(version)) % len(PEOPLE)]   # the offset spreads the odd runs over people
             # Gothic noisy: the small sweeps before the 165 D27 runs, so those come last of all.
             sweep_rank = (['gothic_size', 'relatedness', 'd27_sweep'] if version == 'got_noisy' else list(SWEEPS)).index(sweep)
             runs.append({'sweep': sweep, 'task': int(row['task']), 'seed': seed, 'version': version, 'name': cfg['name'](row),
@@ -129,12 +137,15 @@ def plan(runs):
     print('person    seed  ' + ''.join(f'{s:>18}' for s in sweeps) + '        total')
     for person in PEOPLE:
         mine = [r for r in runs if r['person'] == person]
-        cells = ''.join(f"{len([r for r in mine if r['sweep'] == s]):>7} runs {hours([r for r in mine if r['sweep'] == s]):>4.0f} h"
+        cells = ''.join(f"{len([r for r in mine if r['sweep'] == s]):>7} runs {hours([r for r in mine if r['sweep'] == s]):>4.1f} h"
                         for s in sweeps)
         print(f'{NAMES[person]:<9} {PEOPLE.index(person) + 1}+5 {cells}   {len(mine)} runs {hours(mine):.0f} h')
     print('\nBy version (all people):')
     for version in VERSION_ORDER:
         mine = [r for r in runs if r['version'] == version]
+        if not mine:
+            print(f'  {version:<14} deferred (python3 scripts/team_runs.py plan --include-deferred)')
+            continue
         print(f'  {version:<14} {len(mine):>4} runs  {hours(mine):>5.0f} GPU-hours')
 
 
@@ -204,8 +215,9 @@ def main(argv=None):
     ap.add_argument('--limit', type=int, default=50, help='jobs allowed in the queue at once (default 50 on PACE-ICE)')
     ap.add_argument('--gres', help='another GPU type, for example gpu:v100:1 when no A40 is free')
     ap.add_argument('--dry-run', action='store_true', help='print the sbatch commands without running them')
+    ap.add_argument('--include-deferred', action='store_true', help='also the deferred Gothic noisy runs (D43)')
     args = ap.parse_args(argv)
-    runs = all_runs()
+    runs = all_runs(args.include_deferred)
     if args.command == 'plan':
         plan(runs)
         return 0

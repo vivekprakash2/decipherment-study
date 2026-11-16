@@ -24,11 +24,10 @@ status = _load('sweep_status')
 wrj = _load('write_result_json')
 
 
-def test_every_remaining_run_is_assigned_once_and_the_shares_are_equal():
-    runs = team.all_runs()
-    assert len(runs) == 700 + 80 + 40
+def check_split(runs, total, shares):
+    assert len(runs) == total
     assert len({(r['sweep'], r['task']) for r in runs}) == len(runs)
-    assert Counter(r['person'] for r in runs) == {p: 205 for p in team.PEOPLE}
+    assert sorted(Counter(r['person'] for r in runs).values()) == shares
     for person in team.PEOPLE:
         mine = [r for r in runs if r['person'] == person]
         assert {r['seed'] for r in mine} == {team.PEOPLE.index(person) + 1, 5}
@@ -37,8 +36,20 @@ def test_every_remaining_run_is_assigned_once_and_the_shares_are_equal():
         assert abs(team.hours(mine) - team.hours(runs) / 4) < 1
 
 
+def test_every_remaining_run_is_assigned_once_and_the_shares_are_equal():
+    runs = team.all_runs()
+    check_split(runs, 700 + 80 + 40 - 225, [148, 149, 149, 149])
+    assert 'got_noisy' not in {r['version'] for r in runs}
+
+
+def test_deferred_gothic_noisy_runs_come_back_without_moving_anyone_elses():
+    runs, everything = team.all_runs(), team.all_runs(include_deferred=True)
+    check_split(everything, 700 + 80 + 40, [205, 205, 205, 205])
+    assert {(r['sweep'], r['task'], r['person']) for r in runs} <= {(r['sweep'], r['task'], r['person']) for r in everything}
+
+
 def test_order_of_work_puts_your_seed_first_and_gothic_noisy_last():
-    mine = sorted((r for r in team.all_runs() if r['person'] == 'vivek'), key=lambda r: r['order'])
+    mine = sorted((r for r in team.all_runs(include_deferred=True) if r['person'] == 'vivek'), key=lambda r: r['order'])
     own = [r for r in mine if r['seed'] == 2]
     assert mine[:len(own)] == own
     assert own[0]['version'] == 'uga_noisy' and own[-1]['version'] == 'got_noisy' and own[-1]['sweep'] == 'd27_sweep'

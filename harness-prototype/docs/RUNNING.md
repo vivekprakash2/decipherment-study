@@ -1,6 +1,6 @@
 # Running the sign-value and damage sweeps as a team
 
-> **Current plan (2026-11-16): section 11.** The four of us split the 820 tasks that are left (the D27 sweeps, the Gothic size sweep and relatedness) by seed. Sections 0 to 5 describe the 11/11 sweep, which is finished and not reported (D39).
+> **Current plan (2026-11-16): section 11.** The four of us split the 595 tasks that are left (the D27 sweeps, the Gothic size sweep and relatedness, without the deferred Gothic noisy rows) by seed. Sections 0 to 5 describe the 11/11 sweep, which is finished and not reported (D39).
 
 Goal for 11/11: the sign-value and damage sweeps with NeuroDecipher on Ugaritic–Hebrew (3 seeds per cell), and the segmentation sweep (explained below). That is **87 runs**: tasks 9 to 29 (sign values) and
 tasks 42 to 107 (damage) of `slurm/pilot_axes_grid.tsv`. Each run takes about 20 minutes alone on one GPU. The runs are independent, so we split them three ways by **seed**: every person runs one seed of every cell, on their own PACE-ICE account, and everyone commits the small
@@ -278,25 +278,26 @@ Old Norse cell is a sibling of the Gothic zero-corruption runs, not the same run
 |---|---|---|---|---|---|
 | Clean-cell check (`fullscore`) | 5 | 5 | 0 | Ugaritic noisy 26 on a V100 | 0 |
 | Zero corruption (`zero_corruption`) | 25 | 25 | 0 | see the next line | 0 |
-| D27 sweep: sign values, damage, size (`d27_sweep`) | 700 | 0 | 700 | Ugaritic noisy 22, Ugaritic noiseless 9, Gothic noisy 22, Gothic noiseless 3 | about 164 |
-| Gothic size (`gothic_size`) | 80 | 0 | 80 | at most Gothic noisy 22, noiseless 3 | about 17 |
-| Relatedness and the Finnish control (`relatedness`) | 40 | 0 | 40 | at most Gothic noisy 22, noiseless 3 | about 8 |
-| **Total** | **850** | **30** | **820** | | **about 189** |
+| D27 sweep: sign values, damage, size (`d27_sweep`) | 535 | 0 | 535 | Ugaritic noisy 22, Ugaritic noiseless 9, Gothic noiseless 3 | about 104 |
+| Gothic size (`gothic_size`), noiseless | 40 | 0 | 40 | at most 3 | about 2 |
+| Relatedness and the Finnish control (`relatedness`), noiseless | 20 | 0 | 20 | at most 3 | about 1 |
+| **Total** | **625** | **30** | **595** | | **about 107** |
+| Deferred: Gothic noisy (D43) | 225 | 0 | 225 | 22 | about 82 |
 
-The minutes are the zero-corruption run times of 2026-11-16 (A40 and V100), training plus scoring plus the edit-distance reference. Corrupted and thinned runs train on as many or fewer words, so the hours are an upper estimate. By version: Ugaritic noisy 68 GPU-hours, Ugaritic noiseless 28, Gothic noiseless 11, Gothic noisy 82.
+The minutes are the zero-corruption run times of 2026-11-16 (A40 and V100), training plus scoring plus the edit-distance reference. Corrupted and thinned runs train on as many or fewer words, so the hours are an upper estimate. By version: Ugaritic noisy 68 GPU-hours, Ugaritic noiseless 28, Gothic noiseless 11. Gothic noisy (165 D27 rows, 40 size, 20 relatedness) is deferred (D43): it is below the edit-distance reference already at zero corruption (A@1 0.075 against 0.132), so its curves would start at the floor. `team_runs.py --include-deferred` brings it back, split the same way, without moving anyone's other runs.
 
-**The split.** Each person runs one seed of every cell, and the seed-5 runs are dealt out in turn, so every share is 205 tasks and about 47 GPU-hours with the same mix of versions:
+**The split.** Each person runs one seed of every cell, and the seed-5 runs are dealt out in turn, so every share is 148 or 149 tasks and about 27 GPU-hours with the same mix of versions:
 
 | Person | Seeds | D27 | Gothic size | Relatedness | Total |
 |---|---|---|---|---|---|
-| Ting-Ya (`tingya`) | 1, and a quarter of seed 5 | 175 | 20 | 10 | 205 tasks, about 47 GPU-hours |
-| Vivek (`vivek`) | 2, and a quarter of seed 5 | 175 | 20 | 10 | 205 tasks, about 47 GPU-hours |
-| Colin (`colin`) | 3, and a quarter of seed 5 | 175 | 20 | 10 | 205 tasks, about 47 GPU-hours |
-| Soham (`soham`) | 4, and a quarter of seed 5 | 175 | 20 | 10 | 205 tasks, about 47 GPU-hours |
+| Ting-Ya (`tingya`) | 1, and a quarter of seed 5 | 134 | 10 | 5 | 149 tasks, about 27 GPU-hours |
+| Vivek (`vivek`) | 2, and a quarter of seed 5 | 134 | 10 | 5 | 149 tasks, about 27 GPU-hours |
+| Colin (`colin`) | 3, and a quarter of seed 5 | 134 | 10 | 5 | 149 tasks, about 27 GPU-hours |
+| Soham (`soham`) | 4, and a quarter of seed 5 | 133 | 10 | 5 | 148 tasks, about 27 GPU-hours |
 
-`python3 scripts/team_runs.py plan` prints this from the grids. Why by seed, as in section 0: a difference between people's GPUs lands on every cell alike, and if a share is late every curve still has the other seeds. How long a share takes depends on how many GPUs Slurm gives you at once (`sacctmgr show qos coc-ice format=Name,MaxTRESPU,MaxJobsPU -P`): with 4 at a time about 12 hours, with 2 about a day, with 1 about two days, plus queue waits.
+`python3 scripts/team_runs.py plan` prints this from the grids. Why by seed, as in section 0: a difference between people's GPUs lands on every cell alike, and if a share is late every curve still has the other seeds. How long a share takes depends on how many GPUs Slurm gives you at once (`sacctmgr show qos coc-ice format=Name,MaxTRESPU,MaxJobsPU -P`): with 4 at a time about 7 hours, with 2 about 14, with 1 about a day, plus queue waits.
 
-Order within a share (`submit` does this for you): your own seed first, then your seed-5 runs; within each, Ugaritic noisy, Ugaritic noiseless, Gothic noiseless, and Gothic noisy last. Gothic noisy scores below the edit-distance reference already at zero corruption (A@1 0.075 against 0.132), so if the team decides to drop its 165 D27 runs (82 GPU-hours with the size and relatedness ones), they are the ones not started yet.
+Order within a share (`submit` does this for you): your own seed first, then your seed-5 runs; within each, Ugaritic noisy, Ugaritic noiseless, Gothic noiseless (and Gothic noisy last, if it is brought back).
 
 ### Steps for each person
 
