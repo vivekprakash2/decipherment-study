@@ -423,7 +423,8 @@ Added 2026-11-14. These are questions, not decisions; the recommendation after e
 - [x] Merge PR 13 (seeds 4 and 5 results, figures and summary) and PR 12 in the team repo (done 2026-11-10)
 - [ ] Finish the progress report (due 2026-11-13; printed copies 11/11): trim the Progress Report page to 1 to 2 ACL pages, fill in contribution rows, assemble the PDF, submit on Gradescope
 - [x] Clean-cell check of the full-file path on PACE (done 2026-11-15, passed; D40)
-- [ ] Run the zero-corruption runs (20 tasks, plus 5 reference tasks), then the Gothic size sweep (PR 18, 80 grid rows, seeds 1 to 3 first)
+- [x] Run the zero-corruption runs (20 tasks, plus 5 reference tasks); done 2026-11-16 (D41)
+- [ ] Run the 820 remaining grid rows (D27 sweep, Gothic size, relatedness), split by seed among the four of us (D42; `harness-prototype/docs/RUNNING.md` section 11): each person `team_runs.py submit`, then `push_results.sh`
 - [ ] Rerun the sign-value, damage and size sweeps under D27 for the four versions (PR 18, 700 grid rows, one block of 185 at a time, seeds 1 to 3 first), after the clean-cell check and the zero-corruption runs
 - [ ] Run the relatedness sweep and the Finnish control (PR 18, 40 grid rows, seeds 1 to 3 first) after the clean-cell check of the full-file path
 - [ ] Run size, relatedness on Gothic and the Finnish control with NeuroDecipher (the old 24 runs are superseded; see the grids of 2026-11-15 above), then calibrate severity levels

@@ -54,7 +54,12 @@ esac
 TRAIN="$DIR/$TRAINFILE"; FULL="$DIR/$FULLFILE"
 for f in "$TRAIN" "$FULL"; do [[ -f "$f" ]] || { echo "missing $f (see the header of this script)" >&2; exit 1; }; done
 RUN="${SWEEP_BASE:-runs/d27_sweep}/${VERSION}_${CELL}_seed${SEED}"
-if [[ "${FORCE:-0}" != "1" && -f "$RUN/result.json" ]]; then echo "task $TASK: $RUN is already done, skipping"; exit 0; fi
+RESULT="${RESULTS_BASE:-results/d27_sweep}/$(basename "$RUN")"
+if [[ "${FORCE:-0}" != "1" && -f "$RESULT/result.json" ]]; then echo "task $TASK: $RUN is already in $RESULT, skipping"; exit 0; fi
+if [[ "${FORCE:-0}" != "1" && -f "$RUN/result.json" ]]; then   # finished before results/ existed: publish it and stop
+  $PY scripts/collect_results.py --run "$RUN" --dest "$(dirname "$RESULT")" || true
+  echo "task $TASK: $RUN is already done, skipping"; exit 0
+fi
 
 rm -rf "$RUN"
 echo "task $TASK: $VERSION $CELL ($AXIS $PARAMS), seed $SEED, on $(hostname), GPU: $(nvidia-smi --query-gpu=name --format=csv,noheader 2>/dev/null | head -1 || echo none)"
@@ -70,4 +75,8 @@ if [[ "${SKIP_EDIT:-0}" != "1" ]]; then
   $PY -m harness.cli evaluate --run-dir "$RUN/eval" --pred "$RUN/edit_preds.tsv" --by-split --json > "$RUN/edit_eval.json"
 fi
 $PY scripts/write_result_json.py "$RUN" "$VERSION" "$CELL" "$AXIS" "$PARAMS" "$LEVEL" "$SEED" "$SECONDS"
+# Copy the small result files into results/ (committed; scripts/collect_results.py says which files). PUBLISH=0 leaves them in runs/ only.
+if [[ "${SKIP_NEUROD:-0}" != "1" && "${PUBLISH:-1}" == "1" ]]; then
+  $PY scripts/collect_results.py --run "$RUN" --dest "$(dirname "$RESULT")" $([[ "${FORCE:-0}" == "1" ]] && echo --force)
+fi
 echo "task $TASK finished after $SECONDS s"

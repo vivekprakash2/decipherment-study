@@ -46,7 +46,12 @@ TRAIN="$GOT/$TRAINFILE"
 FULL="$GOT/got-non.lemma.full_noisy.cog"
 for f in "$TRAIN" "$FULL"; do [[ -f "$f" ]] || { echo "missing $f (see the header of this script)" >&2; exit 1; }; done
 RUN="${SWEEP_BASE:-runs/gothic_size}/${VERSION}_${METHOD}_${LEVEL}_seed${SEED}"
-if [[ "${FORCE:-0}" != "1" && -f "$RUN/result.json" ]]; then echo "task $TASK: $RUN is already done, skipping"; exit 0; fi
+RESULT="${RESULTS_BASE:-results/gothic_size}/$(basename "$RUN")"
+if [[ "${FORCE:-0}" != "1" && -f "$RESULT/result.json" ]]; then echo "task $TASK: $RUN is already in $RESULT, skipping"; exit 0; fi
+if [[ "${FORCE:-0}" != "1" && -f "$RUN/result.json" ]]; then   # finished before results/ existed: publish it and stop
+  $PY scripts/collect_results.py --run "$RUN" --dest "$(dirname "$RESULT")" || true
+  echo "task $TASK: $RUN is already done, skipping"; exit 0
+fi
 
 APPLY=()
 if [[ "$METHOD" == list ]]; then APPLY=(--apply size "$PARAMS"); fi   # the text files are already thinned
@@ -63,5 +68,12 @@ if [[ "${SKIP_EDIT:-0}" != "1" ]]; then
   $PY -m harness.cli baseline --run-dir "$RUN/eval" --method edit --pred-out "$RUN/edit_preds.tsv"
   $PY -m harness.cli evaluate --run-dir "$RUN/eval" --pred "$RUN/edit_preds.tsv" --by-split --json > "$RUN/edit_eval.json"
 fi
-echo "{\"version\": \"$VERSION\", \"method\": \"$METHOD\", \"level\": $LEVEL, \"seed\": $SEED, \"seconds\": $SECONDS}" > "$RUN/result.json"
+# result.json in the format of scripts/summarize_sweep.py: one section per version and way of thinning (size = the word list, as in the Ugaritic
+# size cells of slurm/d27_sweep.sbatch; size_text = the corpus text), one row per level.
+if [[ "$METHOD" == list ]]; then AXIS=size; CELL="size_${LEVEL}"; else AXIS=size_text; CELL="size_text_${LEVEL}"; PARAMS="text_keep_fraction=$LEVEL"; fi
+$PY scripts/write_result_json.py "$RUN" "got_${VERSION}" "$CELL" "$AXIS" "$PARAMS" "$LEVEL" "$SEED" "$SECONDS"
+# Copy the small result files into results/ (committed; scripts/collect_results.py says which files). PUBLISH=0 leaves them in runs/ only.
+if [[ "${SKIP_NEUROD:-0}" != "1" && "${PUBLISH:-1}" == "1" ]]; then
+  $PY scripts/collect_results.py --run "$RUN" --dest "$(dirname "$RESULT")" $([[ "${FORCE:-0}" == "1" ]] && echo --force)
+fi
 echo "task $TASK finished after $SECONDS s"

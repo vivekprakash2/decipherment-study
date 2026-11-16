@@ -1,5 +1,7 @@
 # Running the sign-value and damage sweeps as a team
 
+> **Current plan (2026-11-16): section 11.** The four of us split the 820 tasks that are left (the D27 sweeps, the Gothic size sweep and relatedness) by seed. Sections 0 to 5 describe the 11/11 sweep, which is finished and not reported (D39).
+
 Goal for 11/11: the sign-value and damage sweeps with NeuroDecipher on Ugaritic–Hebrew (3 seeds per cell), and the segmentation sweep (explained below). That is **87 runs**: tasks 9 to 29 (sign values) and
 tasks 42 to 107 (damage) of `slurm/pilot_axes_grid.tsv`. Each run takes about 20 minutes alone on one GPU. The runs are independent, so we split them three ways by **seed**: every person runs one seed of every cell, on their own PACE-ICE account, and everyone commits the small
 result files to this repo.
@@ -267,3 +269,105 @@ Tasks 0 to 19 are the noisy training file (Proto-Germanic 0 to 4, Old Norse 5 to
 tables is the rank on the proposal's scale (Proto-Germanic 0, Old Norse 1, Old English 2, Finnish 4; Latin was dropped). The Finnish control has no gold: each seed has its
 own random pairing, so the expected score is chance (about 1 over 4,232, A@10 about 0.002). The scored set is 717 words, not the 866 of the other Gothic runs, so the
 Old Norse cell is a sibling of the Gothic zero-corruption runs, not the same run.
+
+## 11. The remaining runs, split among the four of us (2026-11-16)
+
+**What is done and what is left.** All runs below train on the small file and are scored on the full file (D27); only these are reported (D39).
+
+| Sweep | Runs | Done | Left | Minutes per run (measured at zero corruption) | GPU-hours left |
+|---|---|---|---|---|---|
+| Clean-cell check (`fullscore`) | 5 | 5 | 0 | Ugaritic noisy 26 on a V100 | 0 |
+| Zero corruption (`zero_corruption`) | 25 | 25 | 0 | see the next line | 0 |
+| D27 sweep: sign values, damage, size (`d27_sweep`) | 700 | 0 | 700 | Ugaritic noisy 22, Ugaritic noiseless 9, Gothic noisy 22, Gothic noiseless 3 | about 164 |
+| Gothic size (`gothic_size`) | 80 | 0 | 80 | at most Gothic noisy 22, noiseless 3 | about 17 |
+| Relatedness and the Finnish control (`relatedness`) | 40 | 0 | 40 | at most Gothic noisy 22, noiseless 3 | about 8 |
+| **Total** | **850** | **30** | **820** | | **about 189** |
+
+The minutes are the zero-corruption run times of 2026-11-16 (A40 and V100), training plus scoring plus the edit-distance reference. Corrupted and thinned runs train on as many or fewer words, so the hours are an upper estimate. By version: Ugaritic noisy 68 GPU-hours, Ugaritic noiseless 28, Gothic noiseless 11, Gothic noisy 82.
+
+**The split.** Each person runs one seed of every cell, and the seed-5 runs are dealt out in turn, so every share is 205 tasks and about 47 GPU-hours with the same mix of versions:
+
+| Person | Seeds | D27 | Gothic size | Relatedness | Total |
+|---|---|---|---|---|---|
+| Ting-Ya (`tingya`) | 1, and a quarter of seed 5 | 175 | 20 | 10 | 205 tasks, about 47 GPU-hours |
+| Vivek (`vivek`) | 2, and a quarter of seed 5 | 175 | 20 | 10 | 205 tasks, about 47 GPU-hours |
+| Colin (`colin`) | 3, and a quarter of seed 5 | 175 | 20 | 10 | 205 tasks, about 47 GPU-hours |
+| Soham (`soham`) | 4, and a quarter of seed 5 | 175 | 20 | 10 | 205 tasks, about 47 GPU-hours |
+
+`python3 scripts/team_runs.py plan` prints this from the grids. Why by seed, as in section 0: a difference between people's GPUs lands on every cell alike, and if a share is late every curve still has the other seeds. How long a share takes depends on how many GPUs Slurm gives you at once (`sacctmgr show qos coc-ice format=Name,MaxTRESPU,MaxJobsPU -P`): with 4 at a time about 12 hours, with 2 about a day, with 1 about two days, plus queue waits.
+
+Order within a share (`submit` does this for you): your own seed first, then your seed-5 runs; within each, Ugaritic noisy, Ugaritic noiseless, Gothic noiseless, and Gothic noisy last. Gothic noisy scores below the edit-distance reference already at zero corruption (A@1 0.075 against 0.132), so if the team decides to drop its 165 D27 runs (82 GPU-hours with the size and relatedness ones), they are the ones not started yet.
+
+### Steps for each person
+
+Once, on a PACE login node (section 1 if you have no clone or environment yet; your clone needs push access to GitHub, for example an SSH key added to your account):
+
+```bash
+cd ~/scratch/decipherment-study && git checkout main && git pull
+cd harness-prototype
+bash scripts/fetch_third_party.sh && bash scripts/prepare_data.sh && bash scripts/stage_sweep_inputs.sh     # the data; 68 checksums OK
+python -m pytest -q
+```
+
+Submit your share (use your own name). It submits as many of your missing runs as the queue allows (PACE-ICE takes 50 jobs per person at once, and each array task counts), so run it again whenever tasks have finished, until `status` says nothing is missing:
+
+```bash
+python3 scripts/team_runs.py submit --person vivek --dry-run      # shows the sbatch commands
+python3 scripts/team_runs.py submit --person vivek
+python3 scripts/team_runs.py status --person vivek                # finished, in the queue, not submitted
+```
+
+If the A40s are busy (`sinfo -p coc-gpu -o "%N %G %t"`), add `--gres gpu:v100:1` (or an A100; not an L40S or H100). A task that fails or is cut off has no result and is submitted again by the next `submit`; one that keeps failing: send its log (`runs/slurm/*_<task>.out`) to Ting-Ya.
+
+Push your results whenever some have finished (as often as you like; it commits only what is new):
+
+```bash
+bash scripts/push_results.sh
+```
+
+That is all. It commits `results/` only (nothing else in your clone), pulls, and pushes to `main`. Every run has its own folder, so two people's pushes never touch the same file and cannot conflict. To go through a pull request instead: `BRANCH=results-<your name> bash scripts/push_results.sh`.
+
+### Where the results go
+
+Every job copies its small files into `results/<sweep>/<run name>/` when it finishes (`scripts/collect_results.py`); checkpoints and predictions stay in `runs/`, which is not committed.
+
+```
+results/
+  zero_corruption/  uga_noisy_seed1/ ... got_pairs866_seed5/               the clean row of every curve (25)
+  fullscore/        clean_seed1/ ... clean_seed5/                          the D40 check (the same setting as zero_corruption uga_noisy)
+  d27_sweep/        <version>_<cell>_seed<N>/, e.g. uga_noisy_contiguous_marked_0.1_seed3/   (700)
+  gothic_size/      <noisy|noiseless>_<list|text>_<level>_seed<N>/        (80)
+  relatedness/      rel_<noisy|noiseless>_known_<pgmc|non|ang|fin>_seed<N>/ (40)
+each run folder:
+  result.json         version, cell, axis, level, seed, the scores of both methods (A@1 per split, old protocol), seconds, GPU, code version
+  nd_eval.json, edit_eval.json, nd_eval_train.json, manifest.json     the full evaluation (A@1, A@10, MRR per split; corruption applied)
+  words.tsv.gz        one line per scored word: split, original and corrupted form, gold, rank and top candidate of both methods
+```
+
+A run's folder name is set by its cell and seed, so the same run always lands in the same folder and different runs never share one. A job skips a run whose result is already in `results/` (yours or one you pulled), and a result is never overwritten by a different one unless `FORCE=1` is set. A folder without `result.json` is incomplete (result.json is written last). About 10 to 40 KB per run, about 20 MB for all 850.
+
+Each result records `code_version`, a hash of the committed harness, adapter, patches, job scripts and grids, and the third-party commits. It does not change when results or documents are committed, so everyone who pulled `main` after this change runs the same version; `team_runs.py status` warns if a share mixes versions (`-edited` means local changes to the code).
+
+### Ting-Ya, once: the 30 tasks already done
+
+The zero-corruption and clean-cell runs are in `runs/` of the PACE clone that ran them. After pulling this change there:
+
+```bash
+source envs/activate.sh
+python scripts/collect_results.py --sweep zero_corruption && python scripts/collect_results.py --sweep fullscore
+bash scripts/push_results.sh
+```
+
+### Analysis and figures (anyone, from a clone with the results pulled)
+
+```bash
+git pull
+python3 scripts/team_runs.py status                       # everyone's shares
+python3 scripts/results_table.py                          # runs/tables/all_runs.csv: one row per run and method
+python3 scripts/summarize_zero_corruption.py results/zero_corruption
+python3 scripts/summarize_sweep.py results/d27_sweep results/zero_corruption
+python3 scripts/summarize_gothic_size.py results/gothic_size --zero results/zero_corruption
+python3 scripts/summarize_sweep.py results/relatedness
+```
+
+`all_runs.csv` has one row per run and method (NeuroDecipher, edit distance) with version, language, noise, known language, axis, cell, level, seed, A@1, A@10 and MRR overall and per split, the old-protocol score, the chance floor, run time, GPU and code version, so a curve is a filter and a group-by. The zero-corruption rows (axis `clean`, level 0) are the left end of every curve; leave `fullscore` out of curves (it repeats `zero_corruption` uga_noisy). Per-word results: `pandas.read_csv('results/d27_sweep/<run>/words.tsv.gz', sep='\t')`.
