@@ -1,0 +1,58 @@
+#!/usr/bin/env python3
+"""Write <run>/result.json for a run of the train-small, score-full sweeps, in the format scripts/summarize_sweep.py reads.
+
+    python3 scripts/write_result_json.py RUN DATASET CELL AXIS PARAMS LEVEL SEED SECONDS
+
+Reads <run>/manifest.json and, when present, nd_eval.json (NeuroDecipher scored on the full file), nd_eval_train.json (the same model scored the old
+way) and edit_eval.json. Per method it keeps the usual scores on the scored words of the full file; for NeuroDecipher it adds the A@1 of each split
+(`A@1_<split>`) and `old_protocol_A@1`. The dataset field is the version (uga_noisy, uga_noiseless, got_noisy, got_noiseless), so summarize_sweep
+prints one section per version and axis. Zero-corruption runs use cell "clean" and axis "clean", which summarize_sweep repeats at the top of a section.
+"""
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+
+def build(run: Path, dataset, cell, axis, params, level, seed, seconds, gpu='unknown', commit='unknown') -> dict:
+    manifest = json.loads((run / 'manifest.json').read_text())
+    result = {'dataset': dataset, 'cell': cell, 'axis': axis, 'params': params, 'level': float(level), 'seed': int(seed),
+              'seconds': int(seconds), 'gpu': gpu, 'code_commit': commit, 'corruption': manifest.get('axes', []),
+              'training_pairs': manifest.get('items_scored'), 'methods': {}}
+    for method, name in (('neurodecipher', 'nd_eval.json'), ('edit_distance', 'edit_eval.json')):
+        p = run / name
+        if not p.exists():
+            continue
+        r = json.loads(p.read_text())
+        entry = {k: r[k] for k in ('n_scored', 'n_dropped', 'n_pool', 'A@1', 'A@10', 'MRR')}
+        entry['floor_A@10'] = r['floor']['A@10']
+        for split, s in r.get('splits', {}).items():
+            entry[f'A@1_{split}'] = s['A@1']
+        if method == 'neurodecipher' and (run / 'nd_eval_train.json').exists():
+            entry['old_protocol_A@1'] = json.loads((run / 'nd_eval_train.json').read_text())['A@1']
+        result['methods'][method] = entry
+    return result
+
+
+def main(argv=None):
+    run, dataset, cell, axis, params, level, seed, seconds = (argv if argv is not None else sys.argv[1:])
+    run = Path(run)
+
+    def git(*args):
+        try:
+            return subprocess.run(['git', *args], capture_output=True, text=True, check=True).stdout.strip() or 'unknown'
+        except Exception:
+            return 'unknown'
+
+    try:
+        gpu = subprocess.run(['nvidia-smi', '--query-gpu=name', '--format=csv,noheader'], capture_output=True, text=True,
+                             check=True).stdout.splitlines()[0]
+    except Exception:
+        gpu = 'none'
+    result = build(run, dataset, cell, axis, params, level, seed, seconds, gpu, git('rev-parse', '--short', 'HEAD'))
+    (run / 'result.json').write_text(json.dumps(result, indent=2) + '\n')
+    print(json.dumps({k: v for k, v in result.items() if k != 'corruption'}))
+
+
+if __name__ == '__main__':
+    main()
