@@ -155,3 +155,33 @@ python3 scripts/plot_sweep.py                          # figures into results/fi
 
 `summarize_sweep.py` prints one table per axis with the mean, the 95% confidence interval and the standard deviation over the seeds, and
 `plot_sweep.py` writes the damage and sign-value figures (PNG and PDF) for the report.
+
+## 6. Training on the small file, scoring on the full file (D27)
+
+The sweeps above train and score on the small file. The paper's protocol trains on the small file and scores on the full file, and the team
+decided (D27) to use it for every Ugaritic–Hebrew axis. The path is built and unit-tested without a GPU; it has not yet been run on the cluster.
+Check it on the clean cell first (five seeds, one A40 each, about 25 to 40 minutes per seed including scoring; unmeasured):
+
+```bash
+mkdir -p runs/slurm && sbatch slurm/fullscore_clean.sbatch
+python3 scripts/summarize_fullscore.py runs/fullscore     # when all five are done
+```
+
+What to look for: the old-protocol score of the same models (`nd_eval_train.json`, 221 words against 4,103 candidates) should match the
+earlier five-seed reproduction (0.642, sd 0.058), because training is unchanged. The full-file score will be lower, because the pool has
+39,451 candidates instead of 4,103 and most scored words were never trained on; the three splits are reported separately for that reason.
+
+By hand:
+
+```bash
+python -m harness.cli corrupt --cog data/raw/ugaritic_hebrew/uga-heb.small.no_spe.cog --score-cog data/raw/ugaritic_hebrew/uga-heb.no_spe.cog \
+    --lost uga-no_spe --known heb-no_spe --apply damage rate=0.1,pattern=contiguous,marked=true --seed 1 --out runs/x
+python adapters/neurodecipher.py --run-dir runs/x --score-run-dir runs/x/eval --pred-out runs/x/nd_preds.tsv --preset paper --gpu 0 --seed 1
+python -m harness.cli evaluate --run-dir runs/x/eval --pred runs/x/nd_preds.tsv --by-split
+```
+
+`runs/x` is the training run (the small file, corrupted); `runs/x/eval` is the full file, corrupted the same way, with the full candidate pool and
+`split.tsv`. Sign values and damage corrupt the full file once, so a word has the same corrupted form in training and in scoring; size thins the
+training file only. The edit-distance reference needs the `editdistance` package (installed with NeuroDecipher): without it the full pool of
+39,451 words takes hours. See `harness/fullfile.py` for the design.
+
