@@ -1,0 +1,52 @@
+{
+  "parameters": {
+    "seed": 0,
+    "min_len": 3,
+    "paired_fraction_lost": 0.3006802721088435,
+    "finnish_seeds": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "counts": {
+    "common_gothic_words": 717,
+    "small_pairs": 250,
+    "gothic_noise_small": 581,
+    "gothic_noise_full": 1668,
+    "known_pool_full": 4232,
+    "known_pool_small": 3765,
+    "per_language": {
+      "pgmc": {
+        "paired_known_full": 705,
+        "paired_known_small": 247,
+        "known_noise_full": 3527,
+        "known_noise_small": 3518,
+        "unpaired_pool_available": 3636
+      },
+      "non": {
+        "paired_known_full": 688,
+        "paired_known_small": 241,
+        "known_noise_full": 3544,
+        "known_noise_small": 3524,
+        "unpaired_pool_available": 3544
+      },
+      "ang": {
+        "paired_known_full": 697,
+        "paired_known_small": 247,
+        "known_noise_full": 3535,
+        "known_noise_small": 3518,
+        "unpaired_pool_available": 14196
+      },
+      "fin": {
+        "paired_known_full": 717,
+        "paired_known_small": 250,
+        "known_noise_full": 3515,
+        "known_noise_small": 3515,
+        "unpaired_pool_available": 7880
+      }
+    }
+  }
+}

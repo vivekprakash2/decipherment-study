@@ -1,0 +1,24 @@
+{
+  "parameters": {
+    "seed": 0,
+    "min_len": 3,
+    "paired_fraction_lost": 0.3006802721088435
+  },
+  "counts": {
+    "small_pairs": 250,
+    "full_pairs": 866,
+    "gothic_noise_small": 581,
+    "gothic_noise_full": 2014,
+    "gothic_noise_pool": 2381,
+    "gothic_paired_share_full": 0.3007,
+    "old_norse_noise": 3544,
+    "old_norse_paired_small": 342,
+    "old_norse_paired_full": 1093,
+    "training_pool_small": 3886,
+    "scoring_pool_full": 4637,
+    "rows_full": 6424
+  },
+  "inputs_sha256": {
+    "kaikki-ProtoGermanic.jsonl": "e668b7d28cd26fb2a18daa175391209f7666388a748ba3af7e8fabdb2d16ffc6"
+  }
+}
