@@ -9,6 +9,10 @@ Reads results/<sweep>/<run>/result.json and the evaluation files next to it (scr
     n_scored, n_dropped, n_pool, A@1, A@10, MRR, floor_A@10,
     A@1_<split>, A@10_<split>, MRR_<split>, n_<split>   for the splits train_cognate, train_other and unseen (full-file runs)
     old_A@1, old_A@10, old_MRR                          NeuroDecipher scored the old way (the training words and pool)
+    words_changed                                       share of scored words whose form the corruption changed (erased words count
+                                                        as changed): one x-axis shared by sign values and damage, whose own levels
+                                                        count different things (D44)
+    training_pairs                                      training words with a cognate after corruption: the shared x-axis of size
     seconds, gpu, code_version, code_commit
 
 The zero-corruption runs are the clean row (level 0) of every curve: filter on version and method, and take axis == "clean" together with the axis
@@ -17,6 +21,7 @@ Per-word results are in results/<sweep>/<run>/words.tsv.gz, for example pandas.r
 """
 import argparse
 import csv
+import gzip
 import json
 import sys
 from pathlib import Path
@@ -28,7 +33,7 @@ KNOWN = {'ugaritic': 'hebrew', 'gothic': 'old_norse'}
 COLUMNS = (['sweep', 'run', 'version', 'language', 'noise', 'known', 'axis', 'cell', 'params', 'level', 'seed', 'method',
             'n_scored', 'n_dropped', 'n_pool', 'A@1', 'A@10', 'MRR', 'floor_A@10']
            + [f'{m}_{s}' for s in SPLITS for m in ('A@1', 'A@10', 'MRR', 'n')]
-           + ['old_A@1', 'old_A@10', 'old_MRR', 'seconds', 'gpu', 'code_version', 'code_commit'])
+           + ['old_A@1', 'old_A@10', 'old_MRR', 'words_changed', 'training_pairs', 'seconds', 'gpu', 'code_version', 'code_commit'])
 
 
 def load(path):
@@ -36,6 +41,16 @@ def load(path):
         return json.loads(path.read_text(encoding='utf8'))
     except (OSError, ValueError):
         return None
+
+
+def words_changed(run):
+    """The share of scored words whose form differs from the original (an erased word counts as changed), from words.tsv.gz."""
+    path = run / 'words.tsv.gz'
+    if not path.exists():
+        return None
+    with gzip.open(path, 'rt', encoding='utf8') as f:
+        words = list(csv.DictReader(f, delimiter='\t'))
+    return sum(w['kept'] == '0' or w['form'] != w['original'] for w in words) / len(words) if words else None
 
 
 def rows_of(sweep, run):
@@ -49,6 +64,7 @@ def rows_of(sweep, run):
     known = params.split('=', 1)[1] if params.startswith('known=') else KNOWN[language]
     base = {'sweep': sweep, 'run': run.name, 'version': version, 'language': language, 'noise': noise, 'known': known,
             'axis': result.get('axis'), 'cell': result.get('cell'), 'params': params, 'level': result.get('level'), 'seed': result.get('seed'),
+            'words_changed': words_changed(run), 'training_pairs': result.get('training_pairs'),
             'seconds': result.get('seconds'), 'gpu': result.get('gpu'), 'code_version': result.get('code_version', ''),
             'code_commit': result.get('code_commit', '')}
     out = []

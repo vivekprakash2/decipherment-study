@@ -104,6 +104,7 @@ def test_results_table_has_one_row_per_run_and_method(tmp_path):
     run = fake_run(tmp_path / 'runs', 'got_noisy_damage_x_seed1')
     collect.publish(run, tmp_path / 'results' / 'd27_sweep')
     rows = table.table(tmp_path / 'results', ['d27_sweep'])
+    assert {(r['words_changed'], r['training_pairs']) for r in rows} == {(2 / 3, 2)}   # word 1 damaged, word 3 erased, word 0 intact
     assert [(r['method'], r['language'], r['noise'], r['known'], r['axis'], r['A@1_unseen'], r['code_version']) for r in rows] == [
         ('neurodecipher', 'gothic', 'noisy', 'old_norse', 'damage', 0.5, 'v1'), ('edit_distance', 'gothic', 'noisy', 'old_norse', 'damage', 0.5, 'v1')]
 
