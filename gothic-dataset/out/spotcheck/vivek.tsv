@@ -1,51 +1,51 @@
 gothic	old_norse	old_english	proto_germanic	corpus_tokens	correct (y/n/?)	note
-aftana	aptan	æftan	aftanē	1		
-aigan	eiga|eigna	āgan	aiganą	32		
-aljanon	elna	elnian	aljanōną	5		
-alþeis	aldinn	ald|eald|eld|eold|æld	aldaz	2		
-anaqal	kvǫl	cwalu	kwalō	1		
-anaþiwan	þjá|þéa	þeowian	þewāną	1		
-bagms	baðmr	bēam|bēom|bōm	bagmaz	12		
-blotan	blóta	blōtan	blōtaną	3		
-broþar	bróðir	brōðer|brōður|brōþer|brōþor|brōþur	brōþēr	139		
-brunna	brunnr|bruðr	burna	brunnô	1		
-dragkjan	drekkja|drenkja	drenċan	drankijaną	5		
-fairƕus	fjǫr|fjǫrr	feorg|feorh|ferh	ferhuz|ferhwą	55		
-gaman	gaman|gems|man	gamen|gomen	gamaną	3		
-garedaba	ráð	rēd|rǣd	rēdaz	1		
-gasinþa	sinni	ġesīþ	gasinþô	1		
-gaskeirjan	skíra	sċīran	skīrijaną	4		
-gawadjon	veðja	weddian	wadjōną	1		
-gawaurdi	yrði	ġewyrde	gawurdiją	1		
-gawigan	vega	wegan	weganą	1		
-hafjan	hefja	hebban|heffan	habjaną	1		
-hairto	hjarta	hearte|heorte|herte|hiorte	hertô	71		
-hausjan	heyra	hēran|hīeran|hīran|hȳran	hauzijaną	105		
-ibuks	afigr|ǫfigr|ǫfugr	afuhlīċ	abuhaz	3		
-laikan	leika	lācan	laikaną	3		
-lustus	losti	lust	lustuz	17		
-magus	mǫgr	mago|magu	maguz	4		
-manaseþs	sáð|sæði	sēd|sǣd	sēdiz	37		
-mitan	meta	metan	metaną	5		
-muns	munr	myne	muniz	7		
-neþla	nál	nēdl|nǣdl	nēþlō	2		
-niutan	njóta	nēotan	neutaną	2		
-qius	kvikr|kykr	cuc|cucu|cwic|cwicu|cwuc|cwucu	kwikwaz	7		
-raihts	réttr	reht|reoht|rieht|riht|ryht	rehtaz	3		
-ruma	rúm|rúmaborg	rōm|rūm	rūmō	2		
-sama	samr	sam|sama|same|some	samaz	37		
-sidus	siðr	seodu|sidu	siduz	1		
-sitan	sitja	sittam|sittan	sitjaną	33		
-spinnan	spinna	spinnan	spinnaną	1		
-straujan	strá	strēawian|strēowian|strēwian|strēġan	strawjaną	2		
-swein	svín	swīn|swȳn	swīną	12		
-swiltan	svelta	swealtan|sweltan|swiltan|swyltan	sweltaną	1		
-taujan	tjá|tjóa|týja|tœja|tǿja	tawian|tēan|tēaġan	tawjaną	197		
-unmahts	ómáttr|úmáttr	unmeaht|unmeht|unmieht|unmiht	unmahtiz	2		
-utana	útan	ūtan|ūtane|ūte	ūtanē	4		
-weinagards	víngarðr	wīnġeard	wīnagardaz	10		
-wiljan	vilja	willan|wyllan	wiljaną	120		
-winds	vindr	wind	windaz	16		
-þiudisko	þýskr|þýzkr|þýðerskr|þýðeskr|þýðiskr|þýðskr|þýðverskr	þēodisċ|þīodisċ	þiudiskaz	1		
-þugkjan	þykkja	þyncan|þynċean	þunkijaną	18		
-ƕassaba	hvass	hwæs	hwassaz	1		
+aftana	aptan	æftan	aftanē	1	y	
+aigan	eiga|eigna	āgan	aiganą	32	y	eigna not on the current *aiganą page; from *aiginōną via *aiganaz, same root; extra form beside eiga; derived
+aljanon	elna	elnian	aljanōną	5	y	both listed directly under *aljanōną
+alþeis	aldinn	ald|eald|eld|eold|æld	aldaz	2	y	alþeis < *alþijaz, ON/OE < *aldaz; same root, different stem
+anaqal	kvǫl	cwalu	kwalō	1	y	anaqal derived (⇒) from unattested *qal with prefix ana-; same root; meaning drift (rest vs torment); prefixed
+anaþiwan	þjá|þéa	þeowian	þewāną	1	y	prefixed (ana-)
+bagms	baðmr	bēam|bēom|bōm	bagmaz	12	y	
+blotan	blóta	blōtan	blōtaną	3	y	
+broþar	bróðir	brōðer|brōður|brōþer|brōþor|brōþur	brōþēr	139	y	
+brunna	brunnr|bruðr	burna	brunnô	1	y	ON brunnr, bruðr on one derived (⇒) line: noun reshaped into another class, bruðr a variant of brunnr (cf. Faroese bruður, Old Swedish brunder); same root; Gothic brunna, OE burna direct; derived
+dragkjan	drekkja|drenkja	drenċan	drankijaną	5	y	
+fairƕus	fjǫr|fjǫrr	feorg|feorh|ferh	ferhuz|ferhwą	55	y	two Proto-Germanic pages (*ferhuz, *ferhwą) each list fairƕus and OE feorh/feorg/ferh on plain lines; ON fjǫrr (via variant *ferhwaz) on one, fjǫr on the other; closely related entries, same root
+gaman	gaman|gems|man	gamen|gomen	gamaną	3	n	ON man is an uncertain link (>?); gaman direct; gems in brackets, same root; extra
+garedaba	ráð	rēd|rǣd	rēdaz	1	y	garēdaba derived (⇒) from unattested *rēþs; adverb vs noun; same root; prefixed (ga-)
+gasinþa	sinni	ġesīþ	gasinþô	1	y	same root (*sinþaz); prefixed (ga-)
+gaskeirjan	skíra	sċīran	skīrijaną	4	y	gaskeirjan on the plain Gothic line beside unattested *skeirjan; ON skíra direct; prefixed (ga-)
+gawadjon	veðja	weddian	wadjōną	1	y	prefixed (ga-)
+gawaurdi	yrði	ġewyrde	gawurdiją	1	y	
+gawigan	vega	wegan	weganą	1	y	gawigan is the attested prefixed variant of unattested *wigan; ON vega direct; prefixed (ga-)
+hafjan	hefja	hebban|heffan	habjaną	1	y	*habjaną etymology 2 (lift); all forms direct
+hairto	hjarta	hearte|heorte|herte|hiorte	hertô	71	y	
+hausjan	heyra	hēran|hīeran|hīran|hȳran	hauzijaną	105	y	
+ibuks	afigr|ǫfigr|ǫfugr	afuhlīċ	abuhaz	3	y	
+laikan	leika	lācan	laikaną	3	y	
+lustus	losti	lust	lustuz	17	y	ON losti derived (⇒) from *lustuz: a different noun class, same root; derived
+magus	mǫgr	mago|magu	maguz	4	y	
+manaseþs	sáð|sæði	sēd|sǣd	sēdiz	37	n	Gothic *sēþs unattested, only inside the compound manasēþs (mankind); ON sáð/sæði are cognates of -seþs only; only
+mitan	meta	metan	metaną	5	y	
+muns	munr	myne	muniz	7	y	
+neþla	nál	nēdl|nǣdl	nēþlō	2	y	
+niutan	njóta	nēotan	neutaną	2	y	
+qius	kvikr|kykr	cuc|cucu|cwic|cwicu|cwuc|cwucu	kwikwaz	7	y	
+raihts	réttr	reht|reoht|rieht|riht|ryht	rehtaz	3	y	OE forms are dialect spellings (Mercian etc.) of one word; ON réttr direct
+ruma	rúm|rúmaborg	rōm|rūm	rūmō	2	n	Rome (proper noun, *Rūmō from Latin); Gothic rūma, ON Rúm, OE Rōm/Rūm direct; ON Rúmaborg is a compound (⇒, + *burgz) paired with a simple word; extra
+sama	samr	sam|sama|same|some	samaz	37	y	
+sidus	siðr	seodu|sidu	siduz	1	y	
+sitan	sitja	sittam|sittan	sitjaną	33	y	OE sittam is a typo for sittan (affects the OE file only)
+spinnan	spinna	spinnan	spinnaną	1	y	
+straujan	strá	strēawian|strēowian|strēwian|strēġan	strawjaną	2	y	ON strá listed as the verb on the plain line of *strawjaną (beside unattested *streyja), not the noun strá (straw); OE strēġan (Anglian) and strēawian/strēowian/strēwian (moved to weak class II) all on plain lines
+swein	svín	swīn|swȳn	swīną	12	y	
+swiltan	svelta	swealtan|sweltan|swiltan|swyltan	sweltaną	1	y	
+taujan	tjá|tjóa|týja|tœja|tǿja	tawian|tēan|tēaġan	tawjaną	197	y	OE tawian via *tawōn, a variant of the same verb, same root; tēaġan, tēan direct; ON forms direct; derived
+unmahts	ómáttr|úmáttr	unmeaht|unmeht|unmieht|unmiht	unmahtiz	2	y	
+utana	útan	ūtan|ūtane|ūte	ūtanē	4	y	
+weinagards	víngarðr	wīnġeard	wīnagardaz	10	y	
+wiljan	vilja	willan|wyllan	wiljaną	120	y	
+winds	vindr	wind	windaz	16	y	
+þiudisko	þýskr|þýzkr|þýðerskr|þýðeskr|þýðiskr|þýðskr|þýðverskr	þēodisċ|þīodisċ	þiudiskaz	1	y	Gothic *þiudisks unattested, only in the adverb þiudiskō (-ō ending, not a compound); ON þýskr etc. direct; þýðverskr/þýðerskr/þýðeskr derived (⇒), same root; derived
+þugkjan	þykkja	þyncan|þynċean	þunkijaną	18	y	
+ƕassaba	hvass	hwæs	hwassaz	1	y	ƕassaba derived (⇒) from unattested *ƕass with adverb ending -aba; same root; derived
