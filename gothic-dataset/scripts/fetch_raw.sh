@@ -37,4 +37,6 @@ else
 fi
 
 cd "$RAW"
-if command -v sha256sum >/dev/null 2>&1; then sha256sum -c "$HERE/raw.sha256"; else shasum -a 256 -c "$HERE/raw.sha256"; fi
+# Strip carriage returns: on Windows, git may check raw.sha256 out with CRLF line endings, and the checker would then look for
+# file names ending in \r and report every file as missing.
+if command -v sha256sum >/dev/null 2>&1; then tr -d '\r' < "$HERE/raw.sha256" | sha256sum -c -; else tr -d '\r' < "$HERE/raw.sha256" | shasum -a 256 -c -; fi

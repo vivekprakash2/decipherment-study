@@ -1,0 +1,867 @@
+gothic	class	answers_with_flags	gothic_flags	trees	hand_verdict
+aba	clean	afi		abô	
+abrs	clean	afar|æfr		abraz	
+afar	only	aurfalr[derived]		aferą	
+aflagjan	clean	afleggja		abalagjaną	
+aflifnan	gothic_only	lifna	derived	lifnaną	
+afniman	clean	afnema		abanemaną	
+afskiuban	clean	skúfa		skeubaną	
+aftana	clean	aptan		aftanē	y
+aftra	clean	aftr|aptr		aftrą	
+aggwus	clean	ǫngr		anguz	
+agis	clean	agi		agaz	
+ahana	clean	ǫgn		ahanō	
+ahtau	clean	átta		ahtōu	
+ahtuda	extra	áttandi|átti|áttundi[derived]		ahtudô	
+aibr	clean	tífurr|tívurr		tībrą|tibrą	
+aigan	clean	eiga|eigna		aiganą	y
+aihts	clean	átt|ætt		aihtiz	
+ainaha	clean	einga		ainahô	
+ainakls	only	ekkill[derived]		ainakulaz	
+ainfalþs	clean	einfaldr		ainafalþaz	
+ainlif	clean	ellifu		ainalif	
+ains	clean	einn		ainaz	
+air	extra	árla[derived]|áðr		airi	
+airinon	clean	árna		airinōną	
+airis	only	áðan[uncertain]|áðr[uncertain]		airiz	
+airus	clean	árr		airuz	
+airþa	clean	jorð|jǫrð		erþō	
+aiz	clean	eir		aiz	
+aiþei	clean	eiða		aiþį̄	
+aiþs	clean	eiðr		aiþaz	
+aiþþau	clean	eða|eðr		efþau|ehþau	
+aiƕatundi	clean	eór|jór		ehwaz	
+akran	clean	akarn		akraną	
+akrs	clean	akr|ákr		akraz	
+alan	clean	ala		alaną	
+alds	clean	ǫld		aldiz	
+alja	clean	ella|ellar|elliga|elligar|elligi		aljaz	
+aljan	clean	eljan|eljun		aljaną	
+aljanon	clean	elna		aljanōną	y
+aljis	clean	ella|ellar|elliga|elligar|elligi		aljaz	
+allawerei	clean	alvara|alværð|vár|værr		wēraz	
+alls	clean	allr		allaz	
+alþeis	clean	aldinn		aldaz	y
+ams	clean	áss		amsaz	
+analaugns	gothic_only	laun	derived	laugnaz	
+anaminds	clean	minjar		mindiz	
+anananþjan	gothic_only	nenna	derived	nanþijaną	
+anaqal	gothic_only	kvǫl	derived	kwalō	y
+anasilan	only	sil[derived,uncertain]	derived	silāną	
+anastodjan	clean	stœða|stǿða		stōdijaną	
+anaþiwan	clean	þjá|þéa		þewāną	y
+andahait	gothic_only	heit	derived	haitą	
+andanems	gothic_only	næmr	derived	nēmiz	
+andasets	clean	sætr		sētiz	
+andawaurdi	clean	andyrði		andawurdiją	
+andaþahts	gothic_only	þótti|þóttr	derived	þanhtaz	
+andbahti	clean	embætti		ambahtiją	
+andbahtjan	clean	embætta		ambahtijaną	
+andbahts	clean	ambátt|ambótt		ambahtaz	
+andeis	clean	endi|endir		andijaz	
+andilaus	clean	endalauss		andijalausaz	
+ans	clean	áss		ansaz	
+ansts	clean	ást		anstiz	
+anþar	clean	annarr		anþeraz	
+ara	clean	ari		arô	
+arbi	clean	erfi		arbiją	
+arbja	clean	arfi		arbijô	
+arbjo	clean	arfa		arbijǭ	
+arjan	clean	erja		arjaną	
+arka	clean	ǫrk		arkō	
+arms	clean	armr		armaz|armaz	
+arniba	gothic_only	ern	derived	arnijaz|arniz	
+arwjo	clean	ǫrr		arwaz	
+asans	clean	ǫnn		azaniz	
+atsnarpjan	gothic_only	snerpa	derived	snarpijaną	
+atta	only	atti[uncertain]		attô	
+audags	clean	auðigr		audagaz	
+audahafts	gothic_only	auðr	derived	audaz	
+augjan	clean	eygja		augijaną	
+augo	clean	auga		augô	
+auhns	extra	ofn|ogn[derived]|omn|ovn[derived]		uhnaz	
+auhsa	clean	oxi|uxi		uhsô	
+auk	clean	auk		auk	
+aurahjom	gothic_only	aurr	uncertain	auraz	
+aurtigards	clean	urt		urtiz	
+auso	clean	eyra		ausô	
+auþeis	clean	auðr		auþijaz	
+awiliudon	clean	ljóða		leuþōną	
+azgo	clean	aska		askǭ	
+badi	clean	beðr		badją	
+bagms	clean	baðmr		bagmaz	y
+bai	clean	beggja|báðir		bai	
+baidjan	clean	beiða		baidijaną	
+bairan	clean	bera		beraną	
+bairgahei	gothic_only	berg|bjarg	derived	bergaz	
+bairgan	clean	bjarga		berganą	
+bairhtei	clean	birti		birhtį̄	
+bairhtjan	clean	birta		birhtijaną	
+bairhts	clean	bjartr		berhtaz	
+baitrs	clean	slíðrbeitr		baitraz	
+balgs	clean	belgr		balgiz	
+balþaba	gothic_only	baldr|ballr	derived	balþaz	
+bandwjan	clean	benda		bandwijaną	
+banja	clean	ben		banjō	
+bansts	clean	báss		banstiz	
+barms	clean	barmr|baðmr		barmaz	
+barn	clean	barn		barną	
+barnisks	clean	bernskr		barniskaz	
+batiza	clean	betri		batizô	
+bauan	extra	búa|búinn[derived]		būaną	
+baur	clean	burr		buriz	
+baurgs	clean	borg		burgz	
+baurþei	clean	byrðr		burþį̄	
+beidan	clean	bíða		bīdaną	
+beitan	clean	bíta		bītaną	
+bidjan	clean	biðja		bidjaną	
+bilaibjan	clean	leifa		laibijaną	
+bindan	clean	binda		bindaną	
+biniuhsjan	gothic_only	nýsa	derived	niuhsijaną	
+bismeitan	clean	smíta		smītaną	
+biugan	clean	bjúga|búga		beuganą	
+biuþs	clean	bjóðr		beudaz	
+biwaibjan	gothic_only	veifa	derived	waibijaną	
+blandan	clean	blanda		blandaną	
+blauþjan	clean	bleyða		blauþijaną	
+bleiþjan	clean	blíða		blīþijaną	
+bleiþs	clean	blíðr		blīþiz	
+blinds	clean	blindr		blindaz	
+bloma	clean	blóm|blómi		blōmô	
+blotan	clean	blóta		blōtaną	y
+bloþ	clean	blóð		blōþą	
+bnauan	extra	bnúa[derived]|gnúa[derived]|núa	derived	nūaną	
+boka	clean	bók		bōkō	
+bota	clean	bót		bōtō	
+botjan	clean	bœta|bǿta|bꝍta		bōtijaną	
+braiþs	clean	breiðr		braidaz	
+broþar	clean	bróðir		brōþēr	y
+brunjo	clean	brynja		brunjǭ	
+brunna	only	brunnr[derived]|bruðr[derived]		brunnô	y
+bruþs	clean	brúðr		brūdiz	
+bugjan	clean	byggja		bugjaną	
+dags	clean	dagr		dagaz	
+daigs	clean	deig		daigaz	
+daila	clean	deila		dailǭ	
+dailjan	clean	deila		dailijaną	
+daufs	clean	daufr		daubaz	
+dauhtar	clean	dóttir		duhtēr	
+dauns	clean	daunn		dauniz	
+daupjan	clean	deypa		daupijaną	
+daurawards	clean	dyravǫrðr|dyrvǫrðr		durawardaz	
+dauþjan	clean	deyða		daudijaną	
+dauþs	clean	dauðr		daudaz	
+dauþus	clean	dauðr		dauþuz	
+digrei	clean	digr		digraz	
+diupei	clean	dýpi		diupį̄	
+diupiþa	clean	dýpt|dýpð		diupiþō	
+diups	clean	djúpr		deupaz	
+dius	clean	diūʀ|djór|dýr		deuzą	
+domjan	clean	dæma|dœma|dǿma		dōmijaną	
+dragkjan	clean	drekkja|drenkja		drankijaną	y
+draibjan	clean	dreifa		draibijaną	
+drauhtinon	clean	drótt		druhtiz	
+dreiban	clean	drífa		drībaną	
+drigkan	clean	drekka|drikka		drinkaną	
+drus	clean	drør		druziz	
+dugan	clean	duga		duganą	
+eisarn	clean	jarn|járn|éarn|ísarn		īsarną	
+fadar	clean	faðir		fadēr	
+faginon	clean	fagna		faginōną	
+fagrs	clean	fagr		fagraz	
+faihufriks	clean	féfrekr		fehufrekaz	
+faihugairns	clean	fégjarn		fehugernaz	
+fairguni	clean	fjǫrgyn		fergunją	
+fairina	clean	firn|firna		firinō	
+fairinon	clean	firna		firinōną	
+fairns	clean	forn		fernaz	
+fairra	clean	fjarri		ferrai	
+fairƕus	clean	fjǫr|fjǫrr		ferhuz|ferhwą	y
+falþan	clean	falda		falþaną	
+fana	clean	fani|fáni		fanô	
+fani	clean	fen		fanją	
+faran	clean	fara		faraną	
+farjan	clean	ferja		farjaną	
+fastan	clean	fasta		fastāną	
+fauho	clean	fóa|fúa		fuhǭ	
+faur	clean	fyr|fyrir		furi	
+faura	clean	fyrir		furai	
+fauradauri	clean	fordyri		furaidurją	
+faurafilli	gothic_only	fell|filla|fjall	derived	fellą	
+fauragaggja	clean	foringi		furaigangijô	
+faurbiudan	clean	forbjóða|fyrirbjóða		furibeudaną	
+faurdammjan	gothic_only	demma	derived	dammijaną	
+faurmuljan	gothic_only	mýla	derived	mūlijaną	
+fetjan	clean	fæta		fētijaną	
+fidurfalþs	clean	ferfaldr		feþurfalþaz	
+fidwor	clean	fjórir|fjǫgurir		fedwōr	
+fidwortaihun	gothic_only	fjugrtán|fjugurtán|fjórtán|fjúrtán|fjǫgurtán	derived	fedurtehun	
+figgragulþ	clean	fingrgull		fingragulþą	
+figgrs	clean	fingr		fingraz	
+fijan	clean	fjá|fía		fijāną	
+fijands	clean	fjándi		fijandz	
+filhan	clean	fela		felhaną	
+filu	clean	fjǫl|fjǫlð		felu	
+fimf	clean	fimm		fimf	
+fimftaihun	clean	fimmtján|fimmtán|fimmtían|fimtán		fimftehun	
+finþan	clean	finna		finþaną	
+fiskon	clean	fiska		fiskōną	
+fisks	clean	fiskr		fiskaz	
+flodus	clean	flóð|flœðr		flōduz	
+flokan	only	flókinn[derived]		flōkaną	
+fodjan	clean	fæða|fœða|fǿða|fꝍða		fōdijaną	
+fodr	clean	fóðr		fōdrą	
+fon	clean	funi|fúrr|fýr|fýrir		fōr	
+fotubaurd	extra	borð|borða[derived]|borþa[derived]	derived	burdą	
+fotus	gothic_only	fótr	derived	fōts	
+fraatjan	gothic_only	etja	derived	atjaną	
+fragiban	clean	fyrirgefa		fragebaną	
+fraihnan	clean	fregna		frehnaną	
+fraiw	clean	frjó|fræ		fraiwą	
+frakunnan	clean	fyrirkunna		frakunnaną	
+fralusnan	clean	losna		fraluznaną	
+fram	clean	frá		fram	
+framaldrs	gothic_only	aldr	derived	aldrą	
+framgahts	gothic_only	gátt|gætt	derived	ganhtiz	
+fraqiman	clean	fyrirkoma		frakwemaną	
+fraqiþan	clean	fyrirkveða|fyrkveða		frakweþaną	
+frauja	clean	freyr		frawjô	
+freidjan	clean	fríða		frīdijaną	
+frijon	clean	frjá|fría		frijōną	
+frijonds	clean	frjándi|frændi|fríandi		frijōndz	
+frodei	clean	frœði|frǿði		frōdį̄	
+froþs	clean	fróðr		frōdaz	
+fugls	clean	fogl|fugl		fuglaz	
+fula	clean	foli		fulô	
+fulljan	clean	fylla		fullijaną	
+fullnan	clean	fullna		fullnaną	
+fulls	clean	fullr		fullaz	
+fuls	clean	fúll		fūlaz	
+gaaggwjan	gothic_only	øngja|øngva	derived	angwijaną	
+gaaiginon	gothic_only	eigna	derived	aiginōną	
+gabatnan	gothic_only	batna	derived	batnaną	
+gabaur	gothic_only	byrja	derived	gaburjōną	
+gabaurjaba	gothic_only	byrja	derived	gaburjōną	
+gabaurjoþus	gothic_only	byrja	derived	gaburjōną	
+gabigs	clean	gǫfugr		gabīgaz	
+gabundi	clean	handbyndi		bundą	
+gadaban	only	dafna[derived]	derived	dabaną	
+gadaubjan	gothic_only	deyfa	derived	daubijaną	
+gadrauhts	clean	drótt		druhtiz	
+gadrausjan	only	dreyra[uncertain]	derived	drauzijaną	
+gafah	clean	fang		fangą	
+gafahrjan	clean	fegra		fagrijaną	
+gafriþon	clean	friða		friþōną	
+gafriþons	clean	friðan		friþōniz	
+gaggan	clean	ganga		ganganą	
+gahait	only	heit[uncertain]		gahaitą	
+gahardjan	clean	herða		hardijaną	
+gahnipnan	gothic_only	hnipna|hnípna	derived	hnipnaną	
+gahobains	gothic_only	hœfr|hǿfr	derived	hōbiz	
+gailjan	clean	gilja		gailijaną	
+gairda	clean	gjǫrð		gerdō	
+gairnei	clean	girni		girnį̄	
+gairnjan	clean	girna		girnijaną	
+galaubjan	clean	leyfa		galaubijaną	
+galeikan	clean	líka		galīkāną	
+galeiks	clean	glíkr|líkr		galīkaz	
+galga	clean	galgi		galgô	
+galukan	clean	ljúka|lúka		lūkaną	
+gamainjan	gothic_only	meina	derived	mainijaną	
+gamalwjan	gothic_only	mølva	derived	malwijaną	
+gaman	extra	gaman|gems|man[uncertain]		gamaną	n
+gaminþi	clean	minni|mynni		gaminþiją|minþiją	
+ganagljan	gothic_only	negla	derived	naglijaną	
+ganaitjan	clean	hneita		naitijaną	
+ganohjan	clean	gnœgja|nœgja		ganōgijaną	
+ganohs	clean	gnógr|nógr		ganōgaz	
+gaqiunan	gothic_only	kvikna|kykna	derived	kwiknaną	
+garaidjan	clean	greiða		garaidijaną	
+garaiþs	clean	greiðiliga|greiðliga|greiðligur|greiðr|reiðr		raidaz|garaidaz	
+garazna	clean	granni		garaznô	
+gards	clean	garðr		gardaz	
+garedaba	gothic_only	ráð	derived	rēdaz	y
+gariuþs	gothic_only	rjóðr	derived	reudaz	
+gasahts	gothic_only	sátt|sætt	derived	sahtiz	
+gasinþa	clean	sinni		gasinþô	y
+gasinþja	clean	sinni		gasinþô	
+gaskapjan	clean	skapa|skepja		skapjaną	
+gaskeirjan	clean	skíra		skīrijaną	y
+gasmeitan	clean	smíta		smītaną	
+gastagqjan	gothic_only	stǫkkva	derived	stankwijaną	
+gasts	clean	gestr		gastiz	
+gasuljan	gothic_only	sylla	derived	suljaną	
+gaswikunþjan	clean	kynna		kunþijaną	
+gatamjan	clean	temja		tamjaną	
+gatwo	clean	gata		gatwǭ	
+gaumjan	clean	geyma		gaumijaną	
+gawadjon	gothic_only	veðja	derived	wadjōną	y
+gawaknan	gothic_only	vakna	derived	waknaną	
+gawaurdi	clean	yrði		gawurdiją	y
+gaweison	gothic_only	vísa	derived	wīsōną	
+gawigan	clean	vega		weganą	y
+gawrisqan	clean	roskinn		wreskwaną	
+gawundon	gothic_only	unda	derived	wundōną	
+gazds	clean	gaddr		gazdaz	
+gaþarban	gothic_only	þarfa	derived	þarbāną	
+gaþaursnan	gothic_only	þorna	derived	þurznaną	
+gaþiwan	clean	þjá|þéa		þewāną	
+giba	clean	gjǫf		gebō	
+giban	clean	gefa		gebaną	
+gild	clean	gjald		geldą	
+giutan	clean	gjóta		geutaną	
+godei	clean	gœði		gōdį̄	
+goljan	clean	gœla		gōlijaną	
+goþs	clean	góðr		gōdaz	
+graban	clean	grafa		grabaną	
+gramjan	clean	gremja		gramjaną	
+gras	clean	gras		grasą	
+gredags	clean	gráðigr|gráðugr		grēdagaz	
+gredus	clean	gráði|gráðr		grēduz	
+greipan	clean	grípa		grīpaną	
+gretan	clean	gráta		grētaną	
+grets	clean	grátr		grētaz	
+groba	clean	gróf		grōbō	
+grunduwaddjus	clean	grund|grunnr		grunduz	
+gudalaus	clean	guðlauss		gudalausaz	
+gudhus	clean	goðahús|goðhús		gudahūsą	
+gudja	clean	goði|gyðja		gudjô	
+gulþ	clean	goll|gull		gulþą|gelwaz	
+gulþeins	clean	gullinn		gulþīnaz	
+guma	clean	gumi		gumô	
+guþ	clean	goð|guð		gudą	
+haban	clean	hafa		habjaną	
+hafjan	clean	hefja		habjaną	y
+haftjan	clean	hefta|hepta		haftijaną	
+hafts	clean	haptr		haftaz	
+hahan	clean	hanga		hanhaną|hangāną	
+haidus	clean	heiðr		haiduz	
+haifsts	clean	heift|heipt|heist		haifstiz	
+haihs	clean	hárr		haihaz	
+hailjan	clean	heila		hailijaną	
+hails	clean	heill|hęill		hailaz	
+haims	clean	haimr|heimr|hæimr		haimaz	
+hairda	clean	hjǫrð		herdō	
+hairdeis	clean	hirðir		hirdijaz	
+hairto	clean	hjarta		hertô	y
+hairus	clean	hjǫrr		heruz	
+hairþra	clean	hreðr		herþrą	
+haitan	clean	heita		haitaną	
+haiþi	clean	heiðr		haiþī	
+hakuls	clean	hǫkull		hakulaz	
+halbs	clean	halfr|hálfr		halbaz	
+haldan	clean	halda		haldaną	
+halja	clean	hel		haljō	
+hallus	clean	hallr		halluz	
+hals	clean	hals		halsaz	
+halsagga	gothic_only	angi	derived	angô	
+halts	clean	haltr		haltaz	
+hana	clean	hani		hanô	
+handugs	clean	hǫndugr		handugaz	
+handus	clean	hand|hǫnd		handuz	
+hardus	clean	harðr		harduz	
+harjis	clean	herr		harjaz	
+hatan	clean	hata		hatāną	
+hatis	clean	hatr		hataz	
+haubiþ	clean	haufuð|hǫfuð		haubudą	
+hauhiþa	clean	hæð		hauhiþō	
+hauhs	clean	hár|hæri|hór		hauhaz	
+haurds	clean	hurð		hurdiz	
+haurn	clean	horn		hurną	
+hauseins	clean	heyrn		hauzīniz	
+hausjan	clean	heyra		hauzijaną	y
+hawi	clean	hey		hawją	
+heito	clean	hita		hitjǭ	
+heiwafrauja	only	hýbýli[derived]	derived	hīwą	
+her	clean	hér		hē₂r	
+hidre	clean	heðra		hidrê	
+hilms	clean	hjalmr		helmaz	
+hilpan	clean	hjalpa		helpaną	
+himins	clean	himinn		himinaz	
+hindar	clean	hindar		hinder	
+hiufan	only	hjúfra[derived]		heufaną	
+hlahjan	clean	hlæja		hlahjaną	
+hlaifs	clean	hleifr		hlaibaz	
+hlamma	clean	hlemmr		hlammiz	
+hlauts	clean	hlaut		hlautaz	
+hleibjan	clean	hlífa		hlībijaną	
+hnaiwjan	clean	hneigja		hnaigijaną	
+hneiwan	clean	hníga		hnīwaną	
+horinon	gothic_only	hór	derived	hōrą	
+hors	clean	hórr		hōraz	
+hrains	clean	hreinn		hrainiz	
+hraiwadubo	gothic_only	hræ	derived	hraiwą	
+hramjan	only	hremma[uncertain]		hramjaną	
+hropjan	clean	hrœpa		hrōpijaną	
+hrops	clean	hróp		hrōpaz	
+hrot	clean	hrót		hrōtą	
+hugjan	clean	hyggja		hugjaną	
+hugs	clean	hugr		hugiz	
+huhrus	clean	hungr		hungruz	
+hulistr	clean	hulstr		hulistrą	
+huljan	clean	hylja		huljaną	
+hulundi	gothic_only	hol|hul	derived	hulą	
+hulþs	clean	hollr		hulþaz	
+hunds	clean	hundr		hundaz	
+hunsl	clean	hunsl|húsl		hunslą	
+ibns	clean	jafn|jamn		ebnaz	
+ibuks	clean	afigr|ǫfigr|ǫfugr		abuhaz	y
+igqis	clean	ykkr		inkwiz	
+inn	clean	enn|hinn|inn		inn	
+inna	clean	inni		innai	
+innana	clean	innan		innanē	
+innatgahts	gothic_only	gátt|gætt	derived	ganhtiz	
+insailjan	gothic_only	seila	derived	sailijaną	
+inweitan	gothic_only	víta	derived	wītaną	
+itan	clean	eta		etaną	
+iup	clean	upp		upp	
+iupa	clean	uppi		uppai	
+izwar	clean	yðarr|yðvarr		izweraz	
+jains	clean	enn|hinn|inn		jainaz	
+juggs	clean	ungr		jungaz	
+jus	only	þér[derived]		jūz	
+kalds	clean	kaldr		kaldaz	
+kannjan	clean	kenna		kannijaną	
+kara	clean	kǫr		karō	
+kas	clean	ker		kazą	
+kaupon	clean	kaupa		kaupōną	
+kaurn	clean	korn		kurną	
+kaurno	clean	kjarni		kernô	
+kinnus	clean	kinn		kinnuz	
+kiusan	clean	kjósa		keusaną	
+kniu	clean	kné		knewą	
+kuni	clean	kyn		kunją	
+kunnan	clean	kunna		kunnaną	
+kunþi	clean	kynni		kunþiją	
+kunþs	clean	kunnr|kuðr		kunþaz	
+kustus	clean	kostr		kustuz	
+laggs	clean	langr		langaz	
+lagjan	clean	leggja		lagjaną	
+laiba	clean	leif		laibō	
+laikan	clean	leika		laikaną	y
+laiks	clean	leikr		laikaz	
+laists	clean	leistr		laistaz	
+lamb	clean	lamb		lambaz	
+land	clean	land		landą	
+latjan	clean	letja		latjaną	
+lats	clean	latr		lataz	
+laufs	clean	lauf		laubą	
+laugnjan	clean	leyna		laugnijaną	
+laun	clean	laun		launą	
+launawargs	gothic_only	vargr	derived	wargaz	
+laus	clean	lauss		lausaz	
+lausjan	clean	leysa		lausijaną	
+laþaleiko	clean	lǫð		laþō	
+laþon	clean	laða		laþōną	
+laþons	clean	lǫðun		laþōniz	
+leihts	clean	léttr		linhtaz	
+leik	clean	lík		līką	
+leikan	clean	líka		līkāną	
+lein	clean	lín		līną	
+leitils	clean	lítill		lītilaz	
+leiþu	clean	líð		līþu	
+leiƕan	clean	ljá|léa		līhwaną	
+lekinon	clean	lækna		lēkinōną	
+letan	clean	láta		lētaną	
+liban	clean	lifa		libjaną	
+ligan	clean	liggja		ligjaną	
+ligrs	clean	legr		legrą	
+lisan	clean	lesa		lesaną	
+listeigs	clean	listugr		listīgaz	
+liubaleiks	clean	ljúfligr		leubalīkaz	
+liudan	only	loðinn[derived]		leudaną	
+liufs	clean	ljúfr		leubaz	
+liugan	clean	ljúga		leuganą	
+liutei	clean	lýti		liutį̄	
+liuts	clean	ljótr		leutaz	
+liuþon	clean	ljóða		leuþōną	
+liþus	clean	liðr		liþuz	
+lofa	clean	lófi		lōfô	
+lubjaleisei	clean	lyf		lubją	
+lukarnastaþa	gothic_only	staði	derived	staþô	
+lustus	clean	losti		lustuz	y
+magan	extra	mega|mátti[derived]		maganą	
+magus	clean	mǫgr		maguz	y
+mahteigs	clean	máttigr|máttugr		mahtīgaz	
+mahts	clean	máttr		mahtiz	
+maidjan	clean	meiða		maidijaną	
+maitan	clean	meita		maitaną	
+maiza	clean	meiri		maizô	
+maiþms	clean	meiðmar		maiþmaz	
+malan	clean	mala		malaną	
+malma	clean	malmr		malmaz	
+managei	clean	mengi		managį̄	
+managfalþs	clean	margfaldr		managafalþaz	
+manags	extra	mangr|margr[derived]		managaz	
+manaseþs	clean	sáð|sæði		sēdiz	n
+manleika	clean	mannlíkan		manalīkô	
+manna	clean	maðr		mann-	
+mannisks	clean	mennska|mennskr		manniskaz	
+marei	clean	marr		mari	
+marka	clean	mǫrk		markō	
+marzjan	only	merja[uncertain]		marzijaną	
+matjan	clean	metja		matjaną	
+mats	clean	matr		matiz	
+maurgins	clean	merginn|morginn|morgunn|myrginn|myrgunn		murginaz	
+maurnan	clean	morna		murnaną	
+mawi	clean	mey|meyja|mær		mawī	
+mawilo	clean	meyla		mawilǭ	
+maþa	clean	motti		maþô	
+maþl	clean	mál		maþlą	
+maþljan	clean	mæla		maþlijaną	
+meins	clean	minn|mínn		mīnaz	
+mel	clean	mál		mēlą	
+mela	clean	mál		mēlą	
+meljan	clean	mæla		mēlijaną	
+mena	clean	máni		mēnô	
+menoþs	clean	mánaðr|mánuðr		mēnōþs	
+meriþa	clean	mærð		mēriþō	
+merjan	clean	mæra		mērijaną	
+midjis	clean	minnr|miðr		midjaz	
+midjungards	gothic_only	miðgarðr	derived	midjagardaz	
+miduma	clean	mjǫðm		medumō	
+mikils	extra	mikill|mikit[derived]|mykill		mikilaz	
+miluks	clean	miolk|mjolk|mjólk|mjǫlk		meluks	
+minnists	clean	minnstr		minnistaz	
+minniza	clean	minni		minnizô	
+mins	clean	minnr		minniz	
+missaleiks	clean	mislíkr		missalīkaz	
+misso	extra	miss|ýmiss[derived,uncertain]	derived	missaz	
+mitan	clean	meta		metaną	y
+miþ	clean	með		midi	
+modags	clean	móðigr|móðugr		mōdagaz	
+moþs	clean	móðr		mōdaz	
+mulda	clean	mold		muldō	
+munan	clean	muna|munu		munaną	
+muns	clean	munr		muniz	y
+munþs	clean	munnr|muðr		munþaz	
+nahts	clean	nátt|nótt		nahts	
+namnjan	clean	nefna|nemna		namnijaną	
+namo	only	nafn[derived]|namn[derived]|naβn[derived]		namô	
+naqaþs	clean	nakinn|nøktr|nǫkkviðr		nakwadaz	
+nati	clean	net		natją	
+naudiþaurfts	clean	nauðþurft|þurft|þyrft		þurftiz	
+naus	clean	nár		nawiz	
+nauþjan	clean	neyða		naudijaną	
+nauþs	clean	nauð|nauðr|neyð		naudiz	
+neiþ	clean	níð		nīþą	
+neþla	clean	nál		nēþlō	y
+nidwa	clean	nið		nidwō	
+niman	clean	nema		nemaną	
+niujis	clean	nýr		niwjaz	
+niun	clean	nío|níu		newun	
+niunda	clean	níundi		newundô	
+niutan	clean	njóta		neutaną	y
+niþjis	clean	niðr		niþjaz	
+peikabagms	gothic_only	pík	derived	pīkaz	
+pund	clean	pund		pundą	
+qainon	clean	kveina|kveinka		kwainōną	
+qairrus	clean	kvirr|kyrr		kwerruz	
+qens	clean	kván|kvæn		kwēniz	
+qiman	clean	koma|kuma		kwemaną	
+qino	clean	kona|kvenna|kvinna		kwenǭ	
+qius	clean	kvikr|kykr		kwikwaz	y
+qiþan	clean	kveða		kweþaną	
+qiþus	clean	kviðr		kweþuz	
+ragin	clean	regin		raginą	
+raidjan	clean	reiða		raidijaną	
+raihts	clean	réttr		rehtaz	y
+raisjan	clean	reisa		raizijaną	
+rasta	clean	rǫst		rastō	
+raus	clean	reyrr		rauzą	
+razda	clean	rǫdd		razdō	
+razn	extra	rann|rannsaka[derived]		razną	
+reikeis	clean	ríkr		rīkijaz	
+reiki	clean	ríki		rīkiją	
+rign	clean	regn		regną	
+rignjan	clean	rigna		rignijaną	
+rinnan	clean	renna|rinna		rinnaną	
+riqis	clean	røkkr		rekwaz	
+riureis	clean	rýrr		riuriz	
+riurjan	clean	rýra		riurijaną	
+rodjan	clean	rǿða		rōdijaną	
+ruma	extra	rúm|rúmaborg[derived]		Rūmō	n
+rums	clean	rúmr		rūmaz	
+runa	clean	rún		rūnō	
+runs	clean	run|runi		runiz	
+saggqa	clean	sǫkk		sankwą	
+saggws	clean	sǫngr		sangwaz	
+saihs	clean	sex|sjax		sehs	
+saihsta	clean	sétti		sehtô	
+sair	clean	sár		sairą	
+saiws	clean	sjár|sjór|sær		saiwiz	
+saiƕan	clean	siá|sjá|séa		sehwaną	
+sakkus	clean	sekkr		sakkuz	
+saljan	clean	selja		saljaną	
+salt	clean	salt		saltą	
+saltan	clean	salta		saltaną	
+sama	clean	samr		samaz	y
+samakuns	clean	samkynja		samakunjaz	
+samaleiks	clean	samlíkr		samalīkaz	
+samana	clean	saman		samana	
+samjan	clean	semja		samjaną	
+sandjan	clean	senda		sandijaną	
+satjan	clean	setja		satjaną	
+sauhts	clean	sótt		suhtiz	
+sauil	clean	sól		sōl	
+sauls	clean	súl|súla		sūliz	
+saurga	clean	sorg		surgō	
+saurgan	clean	syrgja		surgāną	
+sauþs	clean	sauðr|seyðr		sauþaz	
+saþs	clean	saðr		sadaz	
+seins	clean	sinn|sínn		sīnaz	
+seiþus	only	síð[derived]|síðr[derived]		sīþuz	
+sels	clean	sæll		sēliz	
+sibja	clean	sif|sifjar		sibjō	
+sibun	clean	sjau		sebun	
+sidus	clean	siðr		siduz	y
+siggwan	clean	syngja|syngva		singwaną	
+sigis	clean	sigr		segaz	
+sik	clean	sik		sek	
+silba	clean	sjalfr|sjálfr		selbaz	
+silubr	clean	silfr|sylfr		silubrą	
+simle	clean	simla		simlê	
+sinþs	clean	sinn|sinni		sinþaz	
+sitan	clean	sitja		sitjaną	y
+sitls	clean	sjǫtull		setlaz	
+siujan	clean	sýja		siwjaną	
+siukei	only	barnsýki[derived]|hugsýki[derived]|ǫfundarsýki[derived]|ǫfundsýki[derived]		siukį̄	
+siuks	clean	sjúkr		seukaz	
+siuns	clean	sjón|sýn		siuniz	
+skaban	clean	skafa|skava		skabaną	
+skalja	clean	skel		skaljō	
+skalks	clean	skalkr|skálkr		skalkaz	
+skaman	clean	skamma		skamāną	
+skatts	clean	skattr		skattaz	
+skaþjan	clean	skeðja		skaþjaną	
+skeinan	clean	skína		skīnaną	
+skeireins	clean	skírn		skīrīniz	
+skewjan	clean	skæva		skēwijaną	
+skildus	clean	skjǫldr		skelduz	
+skilja	gothic_only	skilja	derived	skiljaną	
+skip	clean	skip		skipą	
+skohs	clean	skór		skōhaz	
+skuggwa	clean	skuggi		skuwwô	
+skulan	clean	skolu|skulu		skulaną	
+slahan	clean	slá		slahaną	
+slahs	clean	slag|slagr		slagiz	
+slaihts	clean	sléttr		slihtaz	
+smairþr	gothic_only	smjor|smjǫr|smør	derived	smerwą	
+smakka	only	smekkr[uncertain]	derived,uncertain	smakkuz	
+snaiws	clean	snjár|snjór|snær		snaiwaz	
+sneiþan	clean	snikka|sníða		snīþaną	
+sniumundo	gothic_only	snemmr|snimmr	derived	sniumijaz	
+sniwan	clean	snúa		snewaną	
+snutrs	clean	snotr		snutraz	
+sokjan	clean	sǿkja		sōkijaną	
+sokns	clean	sókn		sōkniz	
+speiwan	clean	spýja		spīwaną	
+spilda	clean	speld|spjald		speldą	
+spill	clean	spjall		spellą	
+spillon	clean	spjalla		spellōną	
+spinnan	clean	spinna		spinnaną	y
+staiga	clean	steig		staigō	
+stains	clean	steinn|stæinn		stainaz	
+stairno	clean	stjarna		sternǭ	
+stamms	clean	stammr|stamr		stammaz	
+standan	clean	standa		standaną	
+staua	clean	stó		stōō	
+staþs	clean	staðr		stadiz	
+steigan	clean	stíga		stīganą	
+stibna	clean	stefna		stebnō	
+stigqan	clean	stynka|støkkva		stinkwaną	
+stilan	clean	stela|stjala		stelaną	
+stiur	clean	stjórr		steuraz	
+stiurjan	clean	stýra		stiurijaną	
+stols	clean	stóll		stōlaz	
+straujan	clean	strá		strawjaną	y
+sums	clean	sumr		sumaz	
+sundro	clean	sundr		sundraz	
+sunja	clean	syn		sunjō	
+sunjon	clean	synja		sunjōną	
+sunjons	clean	synjan		sunjōniz	
+sunno	clean	sunna		sunnǭ	
+sunus	clean	sonr|sunr		sunuz	
+swa	clean	svá		swa	
+swaleiks	clean	slíkr		swalīkaz	
+swaran	clean	sverja		swarjaną	
+swarts	clean	svartr		swartaz	
+swe	clean	svá		swē	
+sweiban	clean	svífa		swībaną	
+swein	clean	svín		swīną	y
+swers	clean	svárr		swēraz	
+swes	clean	sváss		swēsaz	
+swikns	clean	sykn		swiknaz	
+swiltan	clean	svelta		sweltaną	y
+swinþs	clean	svinnr|sviðr		swinþaz	
+swistar	clean	systir		swestēr	
+swogatjan	gothic_only	sœgr	derived,uncertain	swōgiz	
+tagl	clean	tagl		taglą	
+tagr	clean	tár		tahrą	
+tahjan	clean	tæja		tahjaną	
+taihun	clean	tíu		tehun	
+taihunda	clean	tíundi		tehundô	
+taiknjan	clean	teikna		taiknijaną	
+taikns	clean	teikn		taikną	
+tainjo	clean	teina		tainijǭ	
+tains	clean	teinn		tainaz	
+tandjan	only	tendra[derived]		tandijaną	
+taujan	clean	tjá|tjóa|týja|tœja|tǿja		tawjaną	y
+tekan	clean	taka		tēkaną	
+trauan	clean	trúa		trūwāną	
+trausti	clean	traust		traustą	
+triggws	clean	tryggr		triwwiz	
+triu	clean	tré		trewą	
+trudan	clean	troða|truða		trudaną	
+tuggo	clean	tunga		tungǭ	
+tunþus	gothic_only	tǫnn	derived	tanþs	
+twai	clean	tveir		twai	
+twalibwintrus	clean	tolfvetr		twalifwintruz	
+twalif	clean	tolf|tvalf|tólf		twalif	
+tweihnai	clean	tvennr|tvinnr		twīhnaz	
+ubizwa	clean	ups		ubiswō	
+ufar	clean	ofr		uber	
+ufarfullei	clean	offylli		uberfullį̄	
+ufarhafnan	gothic_only	hafna	derived	hafnaną	
+ufarsteigan	only	yfirstígari[derived]		uberstīganą	
+ufarswara	clean	eiðsvari|meinsvari		swarô	
+ufblesan	clean	blása		blēsaną	
+ufhlohjan	gothic_only	hlœgja	derived	hlōgijaną	
+ufrakjan	gothic_only	rekja	derived	rakjaną	
+ufta	clean	oft|opt		ufta|uftō	
+ufþanjan	gothic_only	þenja	derived	þanjaną	
+uhtwo	extra	ótta|óttask[derived]		unhtwǭ	
+ulbandus	clean	ulfaldi		ulbanduz	
+und	only	unz[derived]		und	
+undar	clean	undir		under	
+undaurnimats	clean	undarn|undorn|undurn		undurniz	
+unhrains	clean	óhreinn		unhrainiz	
+unkunþs	clean	úkunnr		unkunþaz	
+unmahts	clean	ómáttr|úmáttr		unmahtiz	y
+unsahtaba	gothic_only	sáttr	derived	sahtaz	
+unsar	clean	várr|órr		unseraz	
+unsels	clean	ósæll|úsæll		unsēliz	
+untriggws	clean	ótryggr|útryggr		untriwwiz	
+unwerjan	only	væra[uncertain]	derived	wērijaną	
+unwiss	clean	úviss|úvíss		unwissaz	
+unwita	clean	óviti|úviti		unwitô	
+urreisan	gothic_only	rísa	derived	rīsaną	
+usbairan	clean	bera		uzberaną	
+usbaugjan	gothic_only	beygja	derived	baugijaną	
+usbraidjan	clean	breiða		braidijaną	
+ushlaupan	gothic_only	hlaupa	derived	hlaupaną	
+ushulon	gothic_only	hola	derived	hulōną	
+uslauseins	clean	lausn		lausīniz	
+uslukan	clean	ljúka|lúka		lūkaną	
+uswakjan	clean	vekja		wakjaną	
+usþriutan	clean	þrjóta		þreutaną	
+uta	clean	úti		ūtai	
+utana	clean	útan		ūtanē	y
+wadi	clean	vað|veð		wadją	
+waggs	clean	vangr		wangaz	
+wahsjan	clean	vaxa		wahsijaną	
+wahstus	clean	vǫxtr		wahstuz	
+wai	extra	vei|væl[derived]|væla[derived]		wai	
+waihts	clean	vætr|vættr|vétr|véttr|vítr		wihtiz	
+waila	clean	vel		wela	
+wailamereis	clean	mærr		mērijaz	
+wair	clean	verr		weraz	
+wairpan	clean	verpa		werpaną	
+wairs	clean	verr		wirsiz	
+wairþ	clean	verð|verðr		werþaz|werþą	
+wairþan	clean	verða		werþaną	
+wairþon	clean	verða		werþōną	
+wairþs	clean	verð|verðr		werþaz	
+wakan	only	vakinn[derived]		wakaną	
+waldan	clean	valda		waldaną	
+waldufni	gothic_only	vald	derived	waldą	
+waljan	clean	velja		waljaną	
+waltjan	clean	velta		waltijaną	
+walus	clean	vǫlr		waluz	
+wamba	clean	vǫmb		wambō	
+wanains	gothic_only	vana	derived	wanāną	
+wandjan	clean	venda		wandijaną	
+wandus	clean	vøndr|vǫndr		wanduz	
+wans	clean	vanr		wanaz	
+warjan	clean	verja|væria		warjaną	
+warmjan	clean	verma		warmijaną	
+wasjan	clean	verja		wazjaną	
+wato	clean	vatn|vatr		watōr	
+waurd	clean	orð		wurdą	
+waurkjan	clean	yrkja		wurkijaną	
+waurms	clean	ormr		wurmiz	
+waurts	clean	urt		wurt-	
+wegs	clean	vágr		wēgaz	
+weiha	clean	véi		wīhô	
+weihan	clean	vega|viga		wiganą	
+wein	clean	vín		wīną	
+weinabasi	clean	vínber		wīnabasją	
+weinagards	clean	víngarðr		wīnagardaz	y
+weinatriu	clean	víntré		wīnatrewą	
+wenjan	clean	væna		wēnijaną	
+wens	clean	ván|vón		wēniz	
+wigs	clean	vegr		wegaz	
+wiko	clean	vika		wikǭ	
+wilja	clean	vili		wiljô	
+wiljahalþei	gothic_only	hallr	derived	halþaz	
+wiljan	clean	vilja		wiljaną	y
+wilþeis	clean	villr		wilþijaz	
+winds	clean	vindr		windaz	y
+winnan	clean	vinna		winnaną	
+wisan	clean	vera|vesa		wesaną	
+wists	clean	vist		wistiz	
+wit	clean	vit		wet	
+witan	clean	vita		witaną|witāną	
+wiþra	clean	við|viðr		wiþrą	
+wlaiton	clean	leita		wlaitōną	
+wlits	clean	litr		wlitiz	
+wopjan	clean	œpa|ǿpa		wōpijaną	
+woþeis	only	œðri[uncertain]|ǿðri[uncertain]		wōþijaz	
+wrakjan	clean	rekja		wrakjaną	
+wraton	clean	rata		wratōną	
+wrikan	clean	reka|vreka		wrekaną	
+wrohjan	clean	rǿgja		wrōgijaną	
+wulfs	clean	ulfr|úlfr		wulfaz	
+wulþus	clean	ullr		wulþuz	
+wundufni	clean	und		wundō	
+þagkjan	clean	þekkja		þankijaną	
+þahan	clean	þegja		þagjaną	
+þar	clean	þar|þær		þar	
+þarba	clean	óþarfa|óþǫrf|úþǫrf|þǫrf		þarbō	
+þarbs	clean	þarfr		þarbaz	
+þaurban	clean	þurfa		þurbaną	
+þaurfts	clean	nauðþurft|þurft|þyrft		þurftiz	
+þaurstei	clean	þorsti		þurstuz	
+þaursus	clean	þurr|þyrr		þursuz	
+þeins	clean	þinn|þínn		þīnaz	
+þiubi	clean	þýfi		þiubiją	
+þiuda	clean	þjóð		þeudō	
+þiudans	clean	þjóðann		þeudanaz	
+þiudisko	extra	þýskr|þýzkr|þýðerskr[derived]|þýðeskr[derived]|þýðiskr|þýðskr|þýðverskr[derived]		þiudiskaz	y
+þiufs	clean	þjófr		þeubaz	
+þiuþiqiss	gothic_only	þýðr	derived	þiudijaz	
+þiuþjan	gothic_only	þýðr	derived	þiudijaz	
+þlauhs	clean	flugr		flugiz	
+þliuhan	clean	flýja		fleuhaną	
+þreihan	clean	þryngja|þryngva		þrinhwaną	
+þreis	clean	þrír		þrīz	
+þriskan	clean	þreskja		þreskaną	
+þugkjan	clean	þykkja		þunkijaną	y
+þulan	clean	þola		þulāną	
+þwahan	clean	þvá		þwahaną	
+þwahl	clean	þvalr|þvál|þvæla		þwahlą	
+þwairhs	extra	þverr|þvert[derived]		þwerhaz	
+ƕairban	clean	hverfa		hwerbaną	
+ƕaiteis	clean	hveiti		hwaitijaz	
+ƕar	clean	hvar		hwar	
+ƕarbon	clean	hvarfa		hwarbōną	
+ƕarjis	clean	hverr		hwarjaz	
+ƕas	clean	hvat|hverr|hvé|hví		hwaz	
+ƕassaba	gothic_only	hvass	derived	hwassaz	y
+ƕaþar	clean	hvaðarr|hvárr		hwaþeraz	
+ƕeila	clean	hvíla		hwīlō	
+ƕeilan	clean	hvíla		hwīlāną	
+ƕeits	clean	hvítr		hwītaz	
+ƕileiks	clean	hvíglíkr|hvílíkr		hwilīkaz	
+ƕota	extra	hót|hóta[derived]		hwōtō	
+ƕotjan	clean	hœta		hwōtijaną	

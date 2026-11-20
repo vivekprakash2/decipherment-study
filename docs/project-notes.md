@@ -424,11 +424,12 @@ Added 2026-11-14. These are questions, not decisions; the recommendation after e
 - [ ] Finish the progress report (due 2026-11-13; printed copies 11/11): trim the Progress Report page to 1 to 2 ACL pages, fill in contribution rows, assemble the PDF, submit on Gradescope
 - [x] Clean-cell check of the full-file path on PACE (done 2026-11-15, passed; D40)
 - [x] Run the zero-corruption runs (20 tasks, plus 5 reference tasks); done 2026-11-16 (D41)
+- [x] Check the Gothic gold by hand (Vivek, done 2026-11-18; D45): 2.2% of the 866 scored pairs wrong, under the 10% threshold, so no rebuild and the runs stand
 - [ ] Run the 595 remaining grid rows (D27 sweep, Gothic size, relatedness; Gothic noisy deferred, D43), split by seed among the four of us (D42; `harness-prototype/docs/RUNNING.md` section 11): each person `team_runs.py submit`, then `push_results.sh`
 - [ ] Rerun the sign-value, damage and size sweeps under D27 for the four versions (PR 18, 700 grid rows, one block of 185 at a time, seeds 1 to 3 first), after the clean-cell check and the zero-corruption runs
 - [ ] Run the relatedness sweep and the Finnish control (PR 18, 40 grid rows, seeds 1 to 3 first) after the clean-cell check of the full-file path
 - [ ] Run size, relatedness on Gothic and the Finnish control with NeuroDecipher (the old 24 runs are superseded; see the grids of 2026-11-15 above), then calibrate severity levels
-- [ ] Optional: finer damage levels around the cliff (for example 12.5% contiguous marked), a convergence-rate analysis, check 50 Gothic gold pairs by hand
+- [ ] Optional: finer damage levels around the cliff (for example 12.5% contiguous marked), a convergence-rate analysis
 - [x] Build the Gothic running text and the noisy relatedness files (done 2026-11-14, PR 16)
 - [ ] A real segmentation result with a method that reads unbroken text (Luo 2021 model on Gothic running text, or the LLM arm)
 - [ ] Send the PACE package-version file (`pip freeze`) back to be committed
