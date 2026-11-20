@@ -306,6 +306,7 @@ Once, on a PACE login node (section 1 if you have no clone or environment yet; y
 ```bash
 cd ~/scratch/decipherment-study && git checkout main && git pull
 cd harness-prototype
+source envs/activate.sh     # at the start of every PACE terminal
 bash scripts/fetch_third_party.sh && bash scripts/prepare_data.sh && bash scripts/stage_sweep_inputs.sh     # the data; 68 checksums OK
 python -m pytest -q
 ```
