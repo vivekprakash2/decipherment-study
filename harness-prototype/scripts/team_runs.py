@@ -1,0 +1,232 @@
+"""Split the remaining runs among the four of us, check each share, and submit it to Slurm a queue's worth at a time.
+
+    python3 scripts/team_runs.py plan                          # who runs what: runs and estimated GPU-hours per person and sweep
+    python3 scripts/team_runs.py status --person vivek         # your share: finished, in the queue, missing
+    python3 scripts/team_runs.py submit --person vivek         # submit your next missing runs, as many as the queue allows
+    python3 scripts/team_runs.py submit --person vivek --dry-run --gres gpu:v100:1
+
+The split covers the three sweeps that are left: slurm/d27_sweep_grid.tsv (700 rows), slurm/gothic_size_grid.tsv (80) and
+slurm/relatedness_grid.tsv (40), less the deferred Gothic noisy rows (DEFERRED below: 225 rows, D43), so 595 runs. Each person runs one seed of every
+cell (seed 1 Ting-Ya, 2 Vivek, 3 Colin, 4 Soham), and the seed-5 runs of each version are dealt out in turn, so every share is 148 or 149 runs with the
+same mix of versions. Why by seed: a difference between people's GPUs lands on every cell alike, and if a share is late every curve still has the
+other seeds (docs/RUNNING.md, section 11). `--include-deferred` brings the Gothic noisy rows back (225 runs, about 82 GPU-hours), split the same way;
+the grids and run names do not change, so they can be added later without touching what is done.
+
+Order within a share: your own seed before seed 5; within that, Ugaritic noisy, Ugaritic noiseless, Gothic noiseless (and Gothic noisy last, when
+included).
+
+A run is finished when results/<sweep>/<run name>/result.json exists (the job script writes it there at the end) or runs/<sweep>/<run name>/result.json
+does (then `python3 scripts/collect_results.py --all` copies it). `submit` skips finished runs and runs already in your queue, and fills the queue up to
+--limit jobs (PACE-ICE allows 50 queued or running at once, and each array task counts). Run it again when tasks have finished, until `status` says
+nothing is missing. Then commit results/ (docs/RUNNING.md, section 11).
+"""
+import argparse
+import getpass
+import json
+import os
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+PEOPLE = ('tingya', 'vivek', 'colin', 'soham')   # seed 1, 2, 3, 4; seed 5 dealt out in this order
+NAMES = {'tingya': 'Ting-Ya', 'vivek': 'Vivek', 'colin': 'Colin', 'soham': 'Soham'}
+
+# Minutes per run, from the zero-corruption runs of 2026-11-16 (5 seeds each, A40 and V100, scoring and the edit-distance reference included).
+# Corrupted and thinned runs train on as many or fewer words, so these are upper estimates.
+MINUTES = {'uga_noisy': 22, 'uga_noiseless': 9, 'got_noisy': 22, 'got_noiseless': 3}
+VERSION_ORDER = ('uga_noisy', 'uga_noiseless', 'got_noiseless', 'got_noisy')
+# Gothic noisy is below the edit-distance reference already at zero corruption (D41: A@1 0.075 against 0.132), so its curves would start at the
+# floor; deferred on 2026-11-16 (D43) until there is time left over.
+DEFERRED = ('got_noisy',)
+
+SWEEPS = {
+    'd27_sweep': {'script': 'slurm/d27_sweep.sbatch', 'grid': 'slurm/d27_sweep_grid.tsv', 'job': 'nd-d27-sweep',
+                  'name': lambda r: f"{r['version']}_{r['cell']}_seed{r['seed']}", 'version': lambda r: r['version']},
+    'gothic_size': {'script': 'slurm/gothic_size.sbatch', 'grid': 'slurm/gothic_size_grid.tsv', 'job': 'nd-gothic-size',
+                    'name': lambda r: f"{r['version']}_{r['method']}_{r['level']}_seed{r['seed']}", 'version': lambda r: f"got_{r['version']}"},
+    'relatedness': {'script': 'slurm/relatedness.sbatch', 'grid': 'slurm/relatedness_grid.tsv', 'job': 'nd-relatedness',
+                    'name': lambda r: f"rel_{r['version']}_known_{r['known']}_seed{r['seed']}", 'version': lambda r: f"got_{r['version']}"},
+}
+
+
+def read_grid(path):
+    lines = (ROOT / path).read_text(encoding='utf8').splitlines()
+    header = lines[0].split('\t')
+    return [dict(zip(header, line.split('\t'))) for line in lines[1:] if line]
+
+
+def compress(ids):
+    """[2, 7, 12, 17, 30, 31] -> '2-17:5,30-31', a Slurm array (runs with a constant step of three or more become a-b:step)."""
+    ids, out, i = sorted(set(ids)), [], 0
+    while i < len(ids):
+        j = i + 1
+        if j < len(ids):
+            step = ids[j] - ids[i]
+            while j + 1 < len(ids) and ids[j + 1] - ids[j] == step:
+                j += 1
+            if j - i >= 2 or step == 1:
+                out.append(f'{ids[i]}-{ids[j]}' + (f':{step}' if step > 1 else ''))
+                i = j + 1
+                continue
+        out.append(str(ids[i]))
+        i += 1
+    return ','.join(out)
+
+
+def all_runs(include_deferred=False):
+    """Every run of the split: dicts with sweep, task, seed, version, name, person, minutes and a sort key for the order of work."""
+    runs = []
+    for s_index, (sweep, cfg) in enumerate(SWEEPS.items()):
+        seed5 = {}   # per version, so leaving a version out does not move anyone else's seed-5 runs
+        for row in read_grid(cfg['grid']):
+            seed, version = int(row['seed']), cfg['version'](row)
+            if version in DEFERRED and not include_deferred:
+                continue
+            if seed <= len(PEOPLE):
+                person = PEOPLE[seed - 1]
+            else:
+                k = seed5.get(version, 0)
+                seed5[version] = k + 1
+                person = PEOPLE[(k + s_index + VERSION_ORDER.index(version)) % len(PEOPLE)]   # the offset spreads the odd runs over people
+            # Gothic noisy: the small sweeps before the 165 D27 runs, so those come last of all.
+            sweep_rank = (['gothic_size', 'relatedness', 'd27_sweep'] if version == 'got_noisy' else list(SWEEPS)).index(sweep)
+            runs.append({'sweep': sweep, 'task': int(row['task']), 'seed': seed, 'version': version, 'name': cfg['name'](row),
+                         'person': person, 'minutes': MINUTES[version],
+                         'order': (seed > len(PEOPLE), VERSION_ORDER.index(version), sweep_rank, int(row['task']))})
+    return runs
+
+
+def finished(run):
+    """'results', 'runs' (finished but not copied into results/ yet) or ''."""
+    for where in ('results', 'runs'):
+        path = ROOT / where / run['sweep'] / run['name'] / 'result.json'
+        if path.exists():
+            try:
+                if 'neurodecipher' in json.loads(path.read_text(encoding='utf8')).get('methods', {}):
+                    return where
+            except ValueError:
+                pass
+    return ''
+
+
+def queue():
+    """(number of your jobs in the queue, {(job name, array task)} of the queued or running tasks), or (None, set()) without Slurm."""
+    if not shutil.which('squeue'):
+        return None, set()
+    out = subprocess.run(['squeue', '-u', os.environ.get('USER') or getpass.getuser(), '-h', '-r', '-o', '%j|%K'],
+                         capture_output=True, text=True, check=True).stdout.split()
+    tasks = set()
+    for line in out:
+        job, _, task = line.partition('|')
+        if task.isdigit():
+            tasks.add((job, int(task)))
+    return len(out), tasks
+
+
+def hours(runs):
+    return sum(r['minutes'] for r in runs) / 60
+
+
+def plan(runs):
+    print(f'{len(runs)} runs, about {hours(runs):.0f} GPU-hours (upper estimate; minutes per run: '
+          + ', '.join(f'{v} {m}' for v, m in MINUTES.items()) + ')\n')
+    sweeps = list(SWEEPS)
+    print('person    seed  ' + ''.join(f'{s:>18}' for s in sweeps) + '        total')
+    for person in PEOPLE:
+        mine = [r for r in runs if r['person'] == person]
+        cells = ''.join(f"{len([r for r in mine if r['sweep'] == s]):>7} runs {hours([r for r in mine if r['sweep'] == s]):>4.1f} h"
+                        for s in sweeps)
+        print(f'{NAMES[person]:<9} {PEOPLE.index(person) + 1}+5 {cells}   {len(mine)} runs {hours(mine):.0f} h')
+    print('\nBy version (all people):')
+    for version in VERSION_ORDER:
+        mine = [r for r in runs if r['version'] == version]
+        if not mine:
+            print(f'  {version:<14} deferred (python3 scripts/team_runs.py plan --include-deferred)')
+            continue
+        print(f'  {version:<14} {len(mine):>4} runs  {hours(mine):>5.0f} GPU-hours')
+
+
+def status(runs, person):
+    mine = [r for r in runs if person in (None, r['person'])]
+    n_queue, queued = queue()
+    jobs = {cfg['job']: s for s, cfg in SWEEPS.items()}
+    in_queue = {(jobs[j], t) for j, t in queued if j in jobs}
+    where = {id(r): finished(r) for r in mine}
+    done = [r for r in mine if where[id(r)]]
+    waiting = [r for r in mine if not where[id(r)] and (r['sweep'], r['task']) in in_queue]
+    missing = [r for r in mine if not where[id(r)] and (r['sweep'], r['task']) not in in_queue]
+    who = NAMES[person] if person else 'everyone'
+    print(f'{who}: {len(done)} of {len(mine)} runs finished, {len(waiting)} in the queue, {len(missing)} not submitted '
+          f'(about {hours(missing) + hours(waiting):.0f} GPU-hours left)')
+    for sweep in SWEEPS:
+        part = [r for r in mine if r['sweep'] == sweep]
+        print(f"  {sweep:<12} {len([r for r in done if r['sweep'] == sweep]):>4} of {len(part)}")
+    unpublished = [r for r in done if where[id(r)] == 'runs']
+    if unpublished:
+        print(f'{len(unpublished)} finished runs are not in results/ yet: python3 scripts/collect_results.py --all')
+    versions = {}
+    for r in done:
+        path = ROOT / where[id(r)] / r['sweep'] / r['name'] / 'result.json'
+        v = json.loads(path.read_text(encoding='utf8')).get('code_version', 'not recorded')
+        versions[v] = versions.get(v, 0) + 1
+    if versions:
+        print('code versions: ' + ', '.join(f'{v} ({n} runs)' for v, n in sorted(versions.items())))
+        if len(versions) > 1:
+            print('warning: these results come from more than one code version; everyone should run the same code (docs/RUNNING.md, section 11)')
+    if n_queue is None:
+        print('(squeue is not available here, so runs in the queue are counted as not submitted)')
+    return missing
+
+
+def submit(runs, person, limit, gres, dry_run):
+    missing = sorted(status(runs, person), key=lambda r: r['order'])
+    n_queue, _ = queue()
+    if n_queue is None and not dry_run:
+        sys.exit('squeue and sbatch are not available here: run this on a PACE login node, from harness-prototype/')
+    room = limit - (n_queue or 0)
+    if not missing:
+        print('nothing to submit: every run of this share is finished or in the queue')
+        return 0
+    if room <= 0:
+        print(f'the queue is full ({n_queue} of {limit} jobs); run this again when some tasks have finished')
+        return 0
+    batch = missing[:room]
+    (ROOT / 'runs/slurm').mkdir(parents=True, exist_ok=True)
+    for sweep in SWEEPS:
+        tasks = [r['task'] for r in batch if r['sweep'] == sweep]
+        if not tasks:
+            continue
+        cmd = ['sbatch', f'--array={compress(tasks)}'] + ([f'--gres={gres}'] if gres else []) + [SWEEPS[sweep]['script']]
+        print(f"{'would run' if dry_run else 'running'}: {' '.join(cmd)}   ({len(tasks)} runs)")
+        if not dry_run:
+            subprocess.run(cmd, cwd=ROOT, check=True)
+    left = len(missing) - len(batch)
+    print(f"{'would submit' if dry_run else 'submitted'} {len(batch)} runs" + (f'; {left} more after these finish (run this command again)' if left else '; that is all of them'))
+    return 0
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('command', choices=('plan', 'status', 'submit'))
+    ap.add_argument('--person', choices=PEOPLE, help='your share (status and submit)')
+    ap.add_argument('--limit', type=int, default=50, help='jobs allowed in the queue at once (default 50 on PACE-ICE)')
+    ap.add_argument('--gres', help='another GPU type, for example gpu:v100:1 when no A40 is free')
+    ap.add_argument('--dry-run', action='store_true', help='print the sbatch commands without running them')
+    ap.add_argument('--include-deferred', action='store_true', help='also the deferred Gothic noisy runs (D43)')
+    args = ap.parse_args(argv)
+    runs = all_runs(args.include_deferred)
+    if args.command == 'plan':
+        plan(runs)
+        return 0
+    if args.command == 'status':
+        return 1 if status(runs, args.person) else 0
+    if not args.person:
+        ap.error('submit needs --person')
+    return submit(runs, args.person, args.limit, args.gres, args.dry_run)
+
+
+if __name__ == '__main__':
+    sys.exit(main())

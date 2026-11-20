@@ -14,10 +14,29 @@ import sys
 from pathlib import Path
 
 
-def build(run: Path, dataset, cell, axis, params, level, seed, seconds, gpu='unknown', commit='unknown') -> dict:
+ROOT = Path(__file__).resolve().parents[1]
+# What a run's result depends on: the harness, the adapter, the patches, the job scripts and grids, and the pinned third-party commits.
+CODE_PATHS = ('harness', 'adapters', 'patches', 'slurm', 'third_party/MANIFEST.tsv')
+
+
+def code_version() -> str:
+    """A hash of the committed content of CODE_PATHS, so it does not change when someone commits results or documents, and it is the same in any
+    clone at the same code. "-edited" means the run used local changes to those paths."""
+    def git(*args, stdin=None):
+        return subprocess.run(['git', *args], cwd=ROOT, input=stdin, capture_output=True, text=True, check=True).stdout
+    try:
+        trees = git('rev-parse', *[f'HEAD:./{p}' for p in CODE_PATHS])
+        version = git('hash-object', '--stdin', stdin=trees).strip()[:8]
+    except Exception:
+        return 'unknown'
+    edited = subprocess.run(['git', 'diff', '--quiet', 'HEAD', '--', *CODE_PATHS], cwd=ROOT, capture_output=True).returncode != 0
+    return version + ('-edited' if edited else '')
+
+
+def build(run: Path, dataset, cell, axis, params, level, seed, seconds, gpu='unknown', commit='unknown', version='unknown') -> dict:
     manifest = json.loads((run / 'manifest.json').read_text())
     result = {'dataset': dataset, 'cell': cell, 'axis': axis, 'params': params, 'level': float(level), 'seed': int(seed),
-              'seconds': int(seconds), 'gpu': gpu, 'code_commit': commit, 'corruption': manifest.get('axes', []),
+              'seconds': int(seconds), 'gpu': gpu, 'code_commit': commit, 'code_version': version, 'corruption': manifest.get('axes', []),
               'training_pairs': manifest.get('items_scored'), 'methods': {}}
     for method, name in (('neurodecipher', 'nd_eval.json'), ('edit_distance', 'edit_eval.json')):
         p = run / name
@@ -49,7 +68,7 @@ def main(argv=None):
                              check=True).stdout.splitlines()[0]
     except Exception:
         gpu = 'none'
-    result = build(run, dataset, cell, axis, params, level, seed, seconds, gpu, git('rev-parse', '--short', 'HEAD'))
+    result = build(run, dataset, cell, axis, params, level, seed, seconds, gpu, git('rev-parse', '--short', 'HEAD'), code_version())
     (run / 'result.json').write_text(json.dumps(result, indent=2) + '\n')
     print(json.dumps({k: v for k, v in result.items() if k != 'corruption'}))
 

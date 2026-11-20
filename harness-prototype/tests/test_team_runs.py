@@ -1,0 +1,122 @@
+import csv
+import gzip
+import importlib.util
+import json
+import sys
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+
+def _load(name):
+    spec = importlib.util.spec_from_file_location(name, ROOT / 'scripts' / f'{name}.py')
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+team = _load('team_runs')
+collect = _load('collect_results')
+table = _load('results_table')
+status = _load('sweep_status')
+wrj = _load('write_result_json')
+
+
+def check_split(runs, total, shares):
+    assert len(runs) == total
+    assert len({(r['sweep'], r['task']) for r in runs}) == len(runs)
+    assert sorted(Counter(r['person'] for r in runs).values()) == shares
+    for person in team.PEOPLE:
+        mine = [r for r in runs if r['person'] == person]
+        assert {r['seed'] for r in mine} == {team.PEOPLE.index(person) + 1, 5}
+        first = Counter(r['version'] for r in runs if r['person'] == team.PEOPLE[0])
+        assert all(abs(n - first[v]) <= 1 for v, n in Counter(r['version'] for r in mine).items())   # the same mix, give or take one seed-5 run
+        assert abs(team.hours(mine) - team.hours(runs) / 4) < 1
+
+
+def test_every_remaining_run_is_assigned_once_and_the_shares_are_equal():
+    runs = team.all_runs()
+    check_split(runs, 700 + 80 + 40 - 225, [148, 149, 149, 149])
+    assert 'got_noisy' not in {r['version'] for r in runs}
+
+
+def test_deferred_gothic_noisy_runs_come_back_without_moving_anyone_elses():
+    runs, everything = team.all_runs(), team.all_runs(include_deferred=True)
+    check_split(everything, 700 + 80 + 40, [205, 205, 205, 205])
+    assert {(r['sweep'], r['task'], r['person']) for r in runs} <= {(r['sweep'], r['task'], r['person']) for r in everything}
+
+
+def test_order_of_work_puts_your_seed_first_and_gothic_noisy_last():
+    mine = sorted((r for r in team.all_runs(include_deferred=True) if r['person'] == 'vivek'), key=lambda r: r['order'])
+    own = [r for r in mine if r['seed'] == 2]
+    assert mine[:len(own)] == own
+    assert own[0]['version'] == 'uga_noisy' and own[-1]['version'] == 'got_noisy' and own[-1]['sweep'] == 'd27_sweep'
+
+
+def test_compress_writes_slurm_arrays_that_expand_to_the_same_tasks():
+    for ids in ([2, 7, 12, 17, 30, 31], [1], [1, 3], [1, 3, 5, 6, 7, 20], list(range(4, 700, 20))):
+        assert status.parse_tasks(team.compress(ids)) == sorted(ids)
+    assert team.compress(range(2, 700, 5)) == '2-697:5'
+
+
+def fake_run(folder, name, a1=0.5):
+    run = Path(folder) / name
+    (run / 'eval').mkdir(parents=True)
+    (run / 'eval' / 'items.tsv').write_text('id\toriginal\tform\tgold\n0\tab\tab\tx\n1\tcd\tc?\ty|z\n2\tnoise\tnoise\t\n', encoding='utf8')
+    (run / 'eval' / 'dropped.tsv').write_text('id\toriginal\tgold\n3\tef\tw\n', encoding='utf8')
+    (run / 'eval' / 'split.tsv').write_text('id\tsplit\n0\ttrain_cognate\n1\tunseen\n2\tunseen\n3\tunseen\n', encoding='utf8')
+    (run / 'nd_preds.tsv').write_text('0\tq\tx\n1\tz\n', encoding='utf8')
+    (run / 'edit_preds.tsv').write_text('0\tx\n1\tq\n', encoding='utf8')
+    ev = {'n_scored': 3, 'n_dropped': 1, 'n_pool': 9, 'A@1': a1, 'A@10': 0.7, 'MRR': 0.6, 'floor': {'A@10': 0.1},
+          'splits': {'unseen': {'n_scored': 2, 'A@1': 0.5, 'A@10': 0.5, 'MRR': 0.5}}}
+    for name_ in ('nd_eval.json', 'edit_eval.json'):
+        (run / name_).write_text(json.dumps(ev))
+    (run / 'manifest.json').write_text(json.dumps({'axes': [], 'items_scored': 2}))
+    result = wrj.build(run, 'got_noisy', 'damage_x', 'damage', 'rate=0.1', 0.1, 1, 60, 'A40', 'abc', 'v1')
+    (run / 'result.json').write_text(json.dumps(result))
+    return run
+
+
+def test_publish_copies_the_small_files_and_a_word_table(tmp_path):
+    run = fake_run(tmp_path / 'runs', 'got_noisy_damage_x_seed1')
+    assert collect.publish(run, tmp_path / 'results') == ''
+    out = tmp_path / 'results' / run.name
+    assert sorted(p.name for p in out.iterdir()) == ['edit_eval.json', 'manifest.json', 'nd_eval.json', 'result.json', 'words.tsv.gz']
+    words = list(csv.DictReader(gzip.open(out / 'words.tsv.gz', 'rt', encoding='utf8'), delimiter='\t'))
+    assert [(w['id'], w['split'], w['kept'], w['nd_rank'], w['nd_top1'], w['edit_rank']) for w in words] == [
+        ('0', 'train_cognate', '1', '2', 'q', '1'), ('1', 'unseen', '1', '1', 'z', ''), ('3', 'unseen', '0', '', '', '')]
+
+
+def test_publish_never_overwrites_a_different_result_unless_forced(tmp_path):
+    run = fake_run(tmp_path / 'runs', 'r_seed1')
+    assert collect.publish(run, tmp_path / 'results') == ''
+    assert collect.publish(run, tmp_path / 'results') == ''            # the same result again: nothing to do
+    other = fake_run(tmp_path / 'elsewhere', 'r_seed1', a1=0.9)
+    assert 'different result' in collect.publish(other, tmp_path / 'results')
+    assert json.loads((tmp_path / 'results/r_seed1/result.json').read_text())['methods']['neurodecipher']['A@1'] == 0.5
+    assert collect.publish(other, tmp_path / 'results', force=True) == ''
+    assert json.loads((tmp_path / 'results/r_seed1/result.json').read_text())['methods']['neurodecipher']['A@1'] == 0.9
+
+
+def test_results_table_has_one_row_per_run_and_method(tmp_path):
+    run = fake_run(tmp_path / 'runs', 'got_noisy_damage_x_seed1')
+    collect.publish(run, tmp_path / 'results' / 'd27_sweep')
+    rows = table.table(tmp_path / 'results', ['d27_sweep'])
+    assert {(r['words_changed'], r['training_pairs']) for r in rows} == {(2 / 3, 2)}   # word 1 damaged, word 3 erased, word 0 intact
+    assert [(r['method'], r['language'], r['noise'], r['known'], r['axis'], r['A@1_unseen'], r['code_version']) for r in rows] == [
+        ('neurodecipher', 'gothic', 'noisy', 'old_norse', 'damage', 0.5, 'v1'), ('edit_distance', 'gothic', 'noisy', 'old_norse', 'damage', 0.5, 'v1')]
+
+
+def test_status_counts_published_results_as_finished(tmp_path, monkeypatch):
+    run = next(r for r in team.all_runs() if r['person'] == 'soham')
+    monkeypatch.setattr(team, 'ROOT', tmp_path)
+    assert team.finished(run) == ''
+    fake_run(tmp_path / 'results' / run['sweep'], run['name'])
+    assert team.finished(run) == 'results'
+
+
+def test_code_version_is_a_short_hash():
+    version = wrj.code_version()
+    assert version == 'unknown' or len(version.split('-')[0]) == 8

@@ -64,7 +64,12 @@ case "$VERSION" in
   got_pairs866)  TRAIN="$GOT/got-non.lemma.pairs_only.cog";       FULL=""; LOST=got; KNOWN=non; INC_ARGS=(--inc auto) ;;  # all 866 pairs must be trusted
 esac
 need "$TRAIN"; [[ -z "$FULL" ]] || need "$FULL"
-if [[ "${FORCE:-0}" != "1" && -f "$RUN/result.json" ]]; then echo "$VERSION seed $SEED is already done, skipping"; exit 0; fi
+RESULT="${RESULTS_BASE:-results/zero_corruption}/$(basename "$RUN")"
+if [[ "${FORCE:-0}" != "1" && -f "$RESULT/result.json" ]]; then echo "$VERSION seed $SEED is already in $RESULT, skipping"; exit 0; fi
+if [[ "${FORCE:-0}" != "1" && -f "$RUN/result.json" ]]; then   # finished before results/ existed: publish it and stop
+  $PY scripts/collect_results.py --run "$RUN" --dest "$(dirname "$RESULT")" || true
+  echo "$VERSION seed $SEED is already done, skipping"; exit 0
+fi
 
 rm -rf "$RUN"
 echo "task $TASK: $VERSION, seed $SEED, on $(hostname), GPU: $(nvidia-smi --query-gpu=name --format=csv,noheader 2>/dev/null | head -1 || echo none)"
@@ -93,4 +98,8 @@ if [[ "${SKIP_EDIT:-0}" != "1" ]]; then
 fi
 # result.json in the format of scripts/summarize_sweep.py: the "clean" cell of the version, the reference row of its sweep tables.
 $PY scripts/write_result_json.py "$RUN" "$VERSION" clean clean none 0 "$SEED" "$SECONDS"
+# Copy the small result files into results/ (committed; scripts/collect_results.py says which files). PUBLISH=0 leaves them in runs/ only.
+if [[ "${SKIP_NEUROD:-0}" != "1" && "${PUBLISH:-1}" == "1" ]]; then
+  $PY scripts/collect_results.py --run "$RUN" --dest "$(dirname "$RESULT")" $([[ "${FORCE:-0}" == "1" ]] && echo --force)
+fi
 echo "$VERSION seed $SEED finished after $SECONDS s"

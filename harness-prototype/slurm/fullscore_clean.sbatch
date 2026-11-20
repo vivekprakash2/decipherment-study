@@ -31,7 +31,12 @@ SEED="${SLURM_ARRAY_TASK_ID:?}"
 DATA="${UGARITIC_DIR:-data/raw/ugaritic_hebrew}"
 RUN="${SWEEP_BASE:-runs/fullscore}/clean_seed${SEED}"
 for f in uga-heb.small.no_spe.cog uga-heb.no_spe.cog; do [[ -f "$DATA/$f" ]] || { echo "missing $DATA/$f (scripts/prepare_data.sh)" >&2; exit 1; }; done
-if [[ "${FORCE:-0}" != "1" && -f "$RUN/result.json" ]]; then echo "seed $SEED is already done, skipping"; exit 0; fi
+RESULT="${RESULTS_BASE:-results/fullscore}/$(basename "$RUN")"
+if [[ "${FORCE:-0}" != "1" && -f "$RESULT/result.json" ]]; then echo "seed $SEED is already in $RESULT, skipping"; exit 0; fi
+if [[ "${FORCE:-0}" != "1" && -f "$RUN/result.json" ]]; then   # finished before results/ existed: publish it and stop
+  $PY scripts/collect_results.py --run "$RUN" --dest "$(dirname "$RESULT")" || true
+  echo "seed $SEED is already done, skipping"; exit 0
+fi
 
 rm -rf "$RUN"
 echo "seed $SEED on $(hostname), GPU: $(nvidia-smi --query-gpu=name --format=csv,noheader 2>/dev/null | head -1 || echo none)"
@@ -42,5 +47,9 @@ $PY -m harness.cli evaluate --run-dir "$RUN/eval" --pred "$RUN/nd_preds.tsv" --b
 $PY -m harness.cli evaluate --run-dir "$RUN" --pred "$RUN/nd_preds.train.tsv" --json > "$RUN/nd_eval_train.json"
 $PY -m harness.cli baseline --run-dir "$RUN/eval" --method edit --pred-out "$RUN/edit_preds.tsv"
 $PY -m harness.cli evaluate --run-dir "$RUN/eval" --pred "$RUN/edit_preds.tsv" --by-split --json > "$RUN/edit_eval.json"
-echo "{\"seed\": $SEED, \"seconds\": $SECONDS}" > "$RUN/result.json"
+$PY scripts/write_result_json.py "$RUN" uga_noisy clean clean none 0 "$SEED" "$SECONDS"
+# Copy the small result files into results/ (committed; scripts/collect_results.py says which files). PUBLISH=0 leaves them in runs/ only.
+if [[ "${SKIP_NEUROD:-0}" != "1" && "${PUBLISH:-1}" == "1" ]]; then
+  $PY scripts/collect_results.py --run "$RUN" --dest "$(dirname "$RESULT")" $([[ "${FORCE:-0}" == "1" ]] && echo --force)
+fi
 echo "seed $SEED finished after $SECONDS s"
