@@ -22,6 +22,7 @@ collect = _load('collect_results')
 table = _load('results_table')
 status = _load('sweep_status')
 wrj = _load('write_result_json')
+rescore = _load('rescore_edit')
 
 
 def check_split(runs, total, shares):
@@ -66,6 +67,7 @@ def fake_run(folder, name, a1=0.5):
     (run / 'eval').mkdir(parents=True)
     (run / 'eval' / 'items.tsv').write_text('id\toriginal\tform\tgold\n0\tab\tab\tx\n1\tcd\tc?\ty|z\n2\tnoise\tnoise\t\n', encoding='utf8')
     (run / 'eval' / 'dropped.tsv').write_text('id\toriginal\tgold\n3\tef\tw\n', encoding='utf8')
+    (run / 'eval' / 'known_vocab.txt').write_text('x\ny\nz\nq\nw\n', encoding='utf8')
     (run / 'eval' / 'split.tsv').write_text('id\tsplit\n0\ttrain_cognate\n1\tunseen\n2\tunseen\n3\tunseen\n', encoding='utf8')
     (run / 'nd_preds.tsv').write_text('0\tq\tx\n1\tz\n', encoding='utf8')
     (run / 'edit_preds.tsv').write_text('0\tx\n1\tq\n', encoding='utf8')
@@ -140,3 +142,17 @@ def test_queue_counts_the_pending_task_on_the_array_parent_record():
 def test_code_version_is_a_short_hash():
     version = wrj.code_version()
     assert version == 'unknown' or len(version.split('-')[0]) == 8
+
+
+def test_rescore_replaces_an_old_edit_reference_once(tmp_path):
+    run = fake_run(tmp_path / 'runs', 'got_noisy_damage_x_seed1')
+    old = json.loads((run / 'result.json').read_text())
+    del old['methods']['edit_distance']['distance']          # scored before D46, with a substitution costing 2
+    (run / 'result.json').write_text(json.dumps(old))
+    dest = tmp_path / 'results' / 'd27_sweep'
+    assert rescore.rescore(run, dest).startswith('edit A@1')
+    new = json.loads((dest / run.name / 'result.json').read_text())
+    assert new['methods']['edit_distance']['distance'] == 'levenshtein' and 'edit_rescored' in new
+    assert new['methods']['neurodecipher'] == old['methods']['neurodecipher']
+    assert (run / 'edit_preds.tsv').read_text().splitlines()[0].split('\t')[0] == '0'
+    assert rescore.rescore(run, dest) == 'already Levenshtein'

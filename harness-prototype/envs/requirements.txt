@@ -3,6 +3,8 @@
 #   ortools 9.3.x is the last line that still ships ortools.graph.pywrapgraph, which min_cost_flow.py imports.
 #   protobuf 3.20.x and tensorboard 2.11.x go with that ortools.
 numpy==1.23.5
+# rapidfuzz: Levenshtein for the edit-distance reference. Not NeuroDecipher's bundled editdistance, which counts a substitution as 2 (D46).
+rapidfuzz==3.13.0
 pandas==1.5.3
 ortools==9.3.10497
 protobuf==3.20.3

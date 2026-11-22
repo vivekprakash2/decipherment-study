@@ -205,11 +205,29 @@ def test_subsampled_out_items_are_not_misses_but_damage_erased_items_are(toy, tm
     assert r['n_scored'] == len(sub.scored) and r['n_dropped'] == len(sub.scored)  # Erased items stay in.
 
 
+def test_levenshtein_counts_a_substitution_as_one():
+    from harness.baselines import levenshtein, levenshtein_py
+    for f in (levenshtein, levenshtein_py):
+        assert f('abc', 'aec') == 1 and f('ac', '░') == 2 and f('þiuda', 'þjóð') == 4 and f('', 'ab') == 2
+
+
 def test_fast_and_plain_levenshtein_agree():
-    pytest.importorskip('editdistance')
+    pytest.importorskip('rapidfuzz')
     from harness.baselines import levenshtein, levenshtein_py
     rng = random.Random(1)
     for _ in range(300):
-        a = ''.join(rng.choice('abc░') for _ in range(rng.randint(0, 8)))
-        b = ''.join(rng.choice('abc░') for _ in range(rng.randint(0, 8)))
+        a = ''.join(rng.choice('abcþ░') for _ in range(rng.randint(0, 8)))
+        b = ''.join(rng.choice('abcþ░') for _ in range(rng.randint(0, 8)))
         assert levenshtein(a, b) == levenshtein_py(a, b)
+
+
+def test_fast_and_plain_edit_rankings_agree():
+    pytest.importorskip('rapidfuzz')
+    from harness import baselines
+    rng = random.Random(2)
+    pool = sorted({''.join(rng.choice('abcþ░') for _ in range(rng.randint(1, 6))) for _ in range(400)})
+    for _ in range(50):
+        form = ''.join(rng.choice('abcþ░') for _ in range(rng.randint(1, 6)))
+        plain = [w for _, _, w in sorted((baselines.levenshtein_py(form, w), abs(len(w) - len(form)), w) for w in pool)[:10]]
+        assert baselines.rank_by_edit(form, pool) == plain
+    assert baselines.rank_by_edit('ab', ['ab', 'b'], top=10) == ['ab', 'b'] and baselines.rank_by_edit('ab', []) == []

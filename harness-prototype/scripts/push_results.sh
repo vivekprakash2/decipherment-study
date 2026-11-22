@@ -10,6 +10,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 if [[ -f envs/activate.sh ]]; then source envs/activate.sh; fi   # the per-word tables use the harness, as in the job scripts
+${PYTHON:-python} scripts/rescore_edit.py --all      # runs scored with the old edit distance (substitution = 2) get Levenshtein (D46)
 ${PYTHON:-python} scripts/collect_results.py --all   # anything finished but not copied into results/ yet
 git add results/
 if git diff --cached --quiet -- results/; then echo "no new results to commit"; exit 0; fi

@@ -307,6 +307,7 @@ Once, on a PACE login node (section 1 if you have no clone or environment yet; y
 cd ~/scratch/decipherment-study && git checkout main && git pull
 cd harness-prototype
 source envs/activate.sh     # at the start of every PACE terminal
+python -m pip install -r envs/requirements.txt     # adds rapidfuzz to an older environment (D46); nothing else changes
 bash scripts/fetch_third_party.sh && bash scripts/prepare_data.sh && bash scripts/stage_sweep_inputs.sh     # the data; 68 checksums OK
 python -m pytest -q
 ```
@@ -327,7 +328,7 @@ Push your results whenever some have finished (as often as you like; it commits 
 bash scripts/push_results.sh
 ```
 
-That is all. It commits `results/` only (nothing else in your clone), pulls, and pushes to `main`. Every run has its own folder, so two people's pushes never touch the same file and cannot conflict. To go through a pull request instead: `BRANCH=results-<your name> bash scripts/push_results.sh`.
+That is all. It first rescores the edit-distance reference of any finished run that was scored before D46 (`scripts/rescore_edit.py`, a few seconds a run on the CPU; NeuroDecipher's scores are not touched), then commits `results/` only (nothing else in your clone), pulls, and pushes to `main`. Every run has its own folder, so two people's pushes never touch the same file and cannot conflict. To go through a pull request instead: `BRANCH=results-<your name> bash scripts/push_results.sh`.
 
 ### Where the results go
 
@@ -356,9 +357,10 @@ The zero-corruption and clean-cell runs are in `runs/` of the PACE clone that ra
 
 ```bash
 source envs/activate.sh
-python scripts/collect_results.py --sweep zero_corruption && python scripts/collect_results.py --sweep fullscore
 bash scripts/push_results.sh
 ```
+
+It rescores their edit-distance reference with Levenshtein distance (D46), copies all 30 into `results/zero_corruption/` and `results/fullscore/`, and pushes them. The reference numbers in D40 and D41 then change and are updated from these results.
 
 ### Analysis and figures (anyone, from a clone with the results pulled)
 

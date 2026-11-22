@@ -15,15 +15,20 @@ from pathlib import Path
 from .rundir import read_items, read_vocab
 
 
-try:  # The C implementation is about 50 times faster, and a full-file pool has about 40,000 words.
-    from editdistance import eval as _fast_levenshtein
+try:  # rapidfuzz's C++ Levenshtein ranks a full-file pool (about 40,000 words) in seconds; the plain loop below takes hours.
+    # Not the `editdistance` package that NeuroDecipher bundles: Luo's copy (0.5.2) counts a substitution as 2, so it is not Levenshtein.
+    import numpy as np
+    from rapidfuzz.distance import Levenshtein as _Levenshtein
+    from rapidfuzz.process import cdist as _cdist
 except ImportError:
-    _fast_levenshtein = None
+    _Levenshtein = _cdist = None
+
+SLOW_POOL = 5000  # without rapidfuzz, refuse pools larger than this instead of running for hours
 
 
 def levenshtein(a: str, b: str) -> int:
-    if _fast_levenshtein is not None:
-        return _fast_levenshtein(a, b)
+    if _Levenshtein is not None:
+        return _Levenshtein.distance(a, b)
     return levenshtein_py(a, b)
 
 
@@ -41,10 +46,27 @@ def levenshtein_py(a: str, b: str) -> int:
     return prev[-1]
 
 
+def rank_by_edit(form: str, pool, top: int = 10, lengths=None):
+    """The `top` pool words closest to `form` by Levenshtein distance. Ties break on length difference, then alphabetically, so output is
+    deterministic."""
+    if _cdist is None or not pool:
+        return [w for _, _, w in heapq.nsmallest(top, ((levenshtein(form, w), abs(len(w) - len(form)), w) for w in pool))]
+    if lengths is None:
+        lengths = np.array([len(w) for w in pool])
+    key = _cdist([form], pool, scorer=_Levenshtein.distance, dtype=np.int64)[0] * 100000 + np.abs(lengths - len(form))
+    cut = np.partition(key, top - 1)[top - 1] if len(key) > top else key.max()
+    return [w for _, w in sorted((key[i], pool[i]) for i in np.flatnonzero(key <= cut))[:top]]
+
+
 def run(run_dir, method: str, pred_out, seed: int = 0, top: int = 10):
     items = read_items(run_dir)['kept']
     pool = read_vocab(run_dir)
     rng = random.Random(seed)
+    lengths = None
+    if method != 'random':
+        if _cdist is None and len(pool) > SLOW_POOL:
+            raise RuntimeError(f'the edit baseline needs rapidfuzz for a pool of {len(pool)} words: pip install -r envs/requirements.txt')
+        lengths = np.array([len(w) for w in pool]) if _cdist is not None else None
     with Path(pred_out).open('w', encoding='utf8') as f:
         for it in items:
             if not it.gold:
@@ -52,6 +74,5 @@ def run(run_dir, method: str, pred_out, seed: int = 0, top: int = 10):
             if method == 'random':
                 ranked = rng.sample(pool, min(top, len(pool)))
             else:
-                # Ties break on length difference, then alphabetically, so output is deterministic.
-                ranked = [w for _, _, w in heapq.nsmallest(top, ((levenshtein(it.form, w), abs(len(w) - len(it.form)), w) for w in pool))]
+                ranked = rank_by_edit(it.form, pool, top, lengths)
             f.write(str(it.id) + '\t' + '\t'.join(ranked) + '\n')
