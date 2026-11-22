@@ -38,19 +38,28 @@ def build(run: Path, dataset, cell, axis, params, level, seed, seconds, gpu='unk
     result = {'dataset': dataset, 'cell': cell, 'axis': axis, 'params': params, 'level': float(level), 'seed': int(seed),
               'seconds': int(seconds), 'gpu': gpu, 'code_commit': commit, 'code_version': version, 'corruption': manifest.get('axes', []),
               'training_pairs': manifest.get('items_scored'), 'methods': {}}
-    for method, name in (('neurodecipher', 'nd_eval.json'), ('edit_distance', 'edit_eval.json')):
-        p = run / name
-        if not p.exists():
-            continue
-        r = json.loads(p.read_text())
-        entry = {k: r[k] for k in ('n_scored', 'n_dropped', 'n_pool', 'A@1', 'A@10', 'MRR')}
-        entry['floor_A@10'] = r['floor']['A@10']
-        for split, s in r.get('splits', {}).items():
-            entry[f'A@1_{split}'] = s['A@1']
-        if method == 'neurodecipher' and (run / 'nd_eval_train.json').exists():
-            entry['old_protocol_A@1'] = json.loads((run / 'nd_eval_train.json').read_text())['A@1']
-        result['methods'][method] = entry
+    for method in ('neurodecipher', 'edit_distance'):
+        entry = method_entry(run, method)
+        if entry is not None:
+            result['methods'][method] = entry
     return result
+
+
+def method_entry(run: Path, method: str):
+    """One method's scores from its evaluation file, or None if the run has none."""
+    p = run / ('nd_eval.json' if method == 'neurodecipher' else 'edit_eval.json')
+    if not p.exists():
+        return None
+    r = json.loads(p.read_text())
+    entry = {k: r[k] for k in ('n_scored', 'n_dropped', 'n_pool', 'A@1', 'A@10', 'MRR')}
+    entry['floor_A@10'] = r['floor']['A@10']
+    for split, s in r.get('splits', {}).items():
+        entry[f'A@1_{split}'] = s['A@1']
+    if method == 'neurodecipher' and (run / 'nd_eval_train.json').exists():
+        entry['old_protocol_A@1'] = json.loads((run / 'nd_eval_train.json').read_text())['A@1']
+    if method == 'edit_distance':
+        entry['distance'] = 'levenshtein'   # results without this field used Luo's editdistance, where a substitution costs 2 (D46)
+    return entry
 
 
 def main(argv=None):

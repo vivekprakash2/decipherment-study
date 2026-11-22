@@ -32,7 +32,7 @@ python -m pip install --no-build-isolation -e "$ROOT"
 bash "$ROOT/scripts/prepare_data.sh"
 
 python - <<'PY'
-import torch, nd, arglib, dev_misc, editdistance, harness
+import torch, nd, arglib, dev_misc, editdistance, harness, rapidfuzz
 from ortools.graph import pywrapgraph
 from torch.utils.tensorboard import SummaryWriter
 print('imports ok, torch', torch.__version__, 'cuda available:', torch.cuda.is_available())
