@@ -112,18 +112,51 @@ def finished(run):
     return ''
 
 
+ACTIVE = {'PENDING', 'RUNNING', 'CONFIGURING', 'COMPLETING', 'SUSPENDED', 'REQUEUED', 'REQUEUE_HOLD', 'REQUEUE_FED', 'RESIZING', 'SIGNALING',
+          'STAGE_OUT'}
+
+
+def array_ids(spec):
+    """Slurm's ArrayTaskId, '246' or '1-241:5,250%4', -> [task numbers] (the %throttle is dropped)."""
+    ids = set()
+    for part in spec.split('%')[0].split(','):
+        span, _, step = part.strip().partition(':')
+        if span:
+            lo, _, hi = span.partition('-')
+            ids.update(range(int(lo), int(hi or lo) + 1, int(step or 1)))
+    return sorted(ids)
+
+
+def parse_scontrol(text, user):
+    """`scontrol show job -o` output -> (number of your queued or running jobs, counting each array task, {(job name, array task)}).
+
+    Read from scontrol, not `squeue -r`: on PACE-ICE `squeue -r` leaves out the record of the array's parent job, which holds one pending task
+    (the last one, 2026-11-22), so that task looked unsubmitted and the next submit would have sent it again."""
+    plain, array_tasks, tasks = 0, set(), set()
+    for line in text.splitlines():
+        fields = dict(tok.split('=', 1) for tok in line.split() if '=' in tok)
+        if fields.get('UserId', '').split('(')[0] != user or fields.get('JobState') not in ACTIVE:
+            continue
+        if 'ArrayTaskId' not in fields:
+            plain += 1
+            continue
+        # The parent record holds the pending tasks as a range ('6-246:5'); a task that has started gets a record of its own. Count each task once.
+        ids = array_ids(fields['ArrayTaskId'])
+        array_tasks.update((fields.get('ArrayJobId', fields.get('JobId')), t) for t in ids)
+        tasks.update((fields.get('JobName', ''), t) for t in ids)
+    return plain + len(array_tasks), tasks
+
+
 def queue():
     """(number of your jobs in the queue, {(job name, array task)} of the queued or running tasks), or (None, set()) without Slurm."""
-    if not shutil.which('squeue'):
+    if not (shutil.which('squeue') and shutil.which('scontrol')):
         return None, set()
-    out = subprocess.run(['squeue', '-u', os.environ.get('USER') or getpass.getuser(), '-h', '-r', '-o', '%j|%K'],
-                         capture_output=True, text=True, check=True).stdout.split()
-    tasks = set()
-    for line in out:
-        job, _, task = line.partition('|')
-        if task.isdigit():
-            tasks.add((job, int(task)))
-    return len(out), tasks
+    user = os.environ.get('USER') or getpass.getuser()
+    job_ids = sorted(set(subprocess.run(['squeue', '-u', user, '-h', '-o', '%F'], capture_output=True, text=True, check=True).stdout.split()))
+    if not job_ids:
+        return 0, set()
+    out = subprocess.run(['scontrol', 'show', 'job', '-o', ','.join(job_ids)], capture_output=True, text=True).stdout
+    return parse_scontrol(out, user)
 
 
 def hours(runs):

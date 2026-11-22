@@ -117,6 +117,26 @@ def test_status_counts_published_results_as_finished(tmp_path, monkeypatch):
     assert team.finished(run) == 'results'
 
 
+def test_queue_counts_the_pending_task_on_the_array_parent_record():
+    # PACE-ICE, 2026-11-22: 50 tasks submitted as 1-246:5; `squeue -r` listed 49 and left out task 246, which sits on the parent record.
+    tasks = '\n'.join(f'JobId={7244864 + i} ArrayJobId=7244863 ArrayTaskId={t} JobName=nd-d27-sweep UserId=vprakash48(3562765) '
+                      f'JobState={"RUNNING" if i < 2 else "PENDING"} Reason=None' for i, t in enumerate(range(1, 242, 5)))
+    text = (tasks + '\nJobId=7244863 ArrayJobId=7244863 ArrayTaskId=246 JobName=nd-d27-sweep UserId=vprakash48(3562765) JobState=PENDING '
+            'Reason=Resources\nJobId=9 ArrayJobId=9 ArrayTaskId=0-3%2 JobName=nd-d27-sweep UserId=someoneelse(1) JobState=PENDING\n'
+            'JobId=10 ArrayJobId=10 ArrayTaskId=7 JobName=nd-d27-sweep UserId=vprakash48(3562765) JobState=COMPLETED\n'
+            'JobId=11 JobName=interactive UserId=vprakash48(3562765) JobState=RUNNING\n')
+    n, queued = team.parse_scontrol(text, 'vprakash48')
+    assert n == 51
+    assert {t for _, t in queued} == set(range(1, 247, 5))
+    assert team.array_ids('1-241:5,250%4') == list(range(1, 242, 5)) + [250]
+    # As printed later the same day: task 1 running on its own record, the parent holding the rest as a range. A task listed twice counts once.
+    later = ('JobId=7244863 ArrayJobId=7244863 ArrayTaskId=6-246:5 JobName=nd-d27-sweep UserId=vprakash48(3562765) JobState=PENDING\n'
+             'JobId=7244864 ArrayJobId=7244863 ArrayTaskId=1 JobName=nd-d27-sweep UserId=vprakash48(3562765) JobState=RUNNING\n'
+             'JobId=7244865 ArrayJobId=7244863 ArrayTaskId=6 JobName=nd-d27-sweep UserId=vprakash48(3562765) JobState=PENDING\n')
+    n, queued = team.parse_scontrol(later, 'vprakash48')
+    assert n == 50 and {t for _, t in queued} == set(range(1, 247, 5))
+
+
 def test_code_version_is_a_short_hash():
     version = wrj.code_version()
     assert version == 'unknown' or len(version.split('-')[0]) == 8
