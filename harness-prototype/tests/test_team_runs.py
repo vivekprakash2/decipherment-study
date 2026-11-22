@@ -156,3 +156,35 @@ def test_rescore_replaces_an_old_edit_reference_once(tmp_path):
     assert new['methods']['neurodecipher'] == old['methods']['neurodecipher']
     assert (run / 'edit_preds.tsv').read_text().splitlines()[0].split('\t')[0] == '0'
     assert rescore.rescore(run, dest) == 'already Levenshtein'
+
+
+def test_rescore_catches_an_old_stub_that_collect_rebuilds(tmp_path):
+    run = fake_run(tmp_path / 'runs', 'clean_seed1')
+    (run / 'result.json').write_text(json.dumps({'seed': 1, 'seconds': 60}))   # fullscore_clean.sbatch before 2026-11-16
+    assert rescore.needs_rescore(run)
+    dest = tmp_path / 'results' / 'fullscore'
+    assert rescore.rescore(run, dest).startswith('edit A@1')
+    assert json.loads((run / 'result.json').read_text())['methods']['edit_distance']['distance'] == 'levenshtein'
+    assert rescore.rescore(run, dest) == 'already Levenshtein'
+
+
+def test_queue_reads_each_job_and_adds_the_squeue_tasks(monkeypatch):
+    calls = []
+
+    def fake_run(cmd, **kw):
+        calls.append(cmd)
+        if cmd[:2] == ['squeue', '-u']:
+            out = '7245000\n7245279\n'
+        elif cmd[0] == 'scontrol':
+            assert len(cmd) == 5 and ',' not in cmd[-1]
+            out = {'7245000': 'JobId=7245000 JobName=interactive UserId=tchang328(1) JobState=RUNNING\n',
+                   '7245279': 'JobId=7245279 ArrayJobId=7245279 ArrayTaskId=5-240:5 JobName=nd-d27-sweep UserId=tchang328(1) JobState=PENDING\n'}[cmd[-1]]
+        else:
+            out = 'interactive|N/A\nnd-d27-sweep|0\n'
+        return type('R', (), {'stdout': out, 'returncode': 0})()
+
+    monkeypatch.setattr(team.shutil, 'which', lambda name: '/usr/bin/' + name)
+    monkeypatch.setattr(team.subprocess, 'run', fake_run)
+    monkeypatch.setenv('USER', 'tchang328')
+    n, tasks = team.queue()
+    assert {t for j, t in tasks if j == 'nd-d27-sweep'} == set(range(0, 241, 5)) and n == 49

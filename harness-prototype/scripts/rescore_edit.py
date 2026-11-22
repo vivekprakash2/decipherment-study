@@ -30,9 +30,17 @@ collect = _load('collect_results')
 wrj = _load('write_result_json')
 
 
-def needs_rescore(result) -> bool:
-    edit = result.get('methods', {}).get('edit_distance')
-    return edit is not None and edit.get('distance') != 'levenshtein'
+def needs_rescore(run) -> bool:
+    """Read the run's own result.json, not the one collect_results rebuilds: an old stub (fullscore clean_seedN, {"seed", "seconds"}) is rebuilt
+    from the old edit_eval.json and would look rescored."""
+    try:
+        raw = json.loads((Path(run) / 'result.json').read_text(encoding='utf8'))
+    except (OSError, ValueError):
+        return False
+    edit = raw.get('methods', {}).get('edit_distance')
+    if edit is None:
+        return (Path(run) / 'edit_eval.json').exists()
+    return edit.get('distance') != 'levenshtein'
 
 
 def rescore(run, dest) -> str:
@@ -41,7 +49,7 @@ def rescore(run, dest) -> str:
     result, why = collect.load_result(run)
     if result is None:
         return f'skipped ({why})'
-    if not needs_rescore(result):
+    if not needs_rescore(run):
         return 'already Levenshtein'
     scored = run / 'eval' if (run / 'eval' / 'items.tsv').exists() else run
     cli = [sys.executable, '-m', 'harness.cli']

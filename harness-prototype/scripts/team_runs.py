@@ -155,8 +155,16 @@ def queue():
     job_ids = sorted(set(subprocess.run(['squeue', '-u', user, '-h', '-o', '%F'], capture_output=True, text=True, check=True).stdout.split()))
     if not job_ids:
         return 0, set()
-    out = subprocess.run(['scontrol', 'show', 'job', '-o', ','.join(job_ids)], capture_output=True, text=True).stdout
-    return parse_scontrol(out, user)
+    # One scontrol call per job: given several IDs joined by commas (an interactive session plus an array), it printed nothing (2026-11-22).
+    out = ''.join(subprocess.run(['scontrol', '-o', 'show', 'job', j], capture_output=True, text=True, check=True).stdout for j in job_ids)
+    n, tasks = parse_scontrol(out, user)
+    # Also take every task squeue -r lists, so a task is counted even if one of the two readings misses it.
+    rows = subprocess.run(['squeue', '-r', '-u', user, '-h', '-o', '%j|%K'], capture_output=True, text=True, check=True).stdout.splitlines()
+    for row in rows:
+        name, _, task = row.partition('|')
+        if task.strip().isdigit():
+            tasks.add((name, int(task)))
+    return max(n, len(rows)), tasks
 
 
 def hours(runs):
