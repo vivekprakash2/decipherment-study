@@ -1,0 +1,42 @@
+{
+  "dataset": "got_noisy",
+  "cell": "clean",
+  "axis": "clean",
+  "params": "none",
+  "level": 0.0,
+  "seed": 2,
+  "seconds": 1286,
+  "gpu": "Tesla V100-PCIE-16GB",
+  "code_commit": "a435443",
+  "corruption": [],
+  "training_pairs": 250,
+  "methods": {
+    "neurodecipher": {
+      "n_scored": 866,
+      "n_dropped": 0,
+      "n_pool": 4637,
+      "A@1": 0.09468822170900693,
+      "A@10": 0.23325635103926096,
+      "MRR": 0.13153982917262355,
+      "floor_A@10": 0.0028643445651897028,
+      "A@1_train_cognate": 0.096,
+      "A@1_train_other": 0.0,
+      "A@1_unseen": 0.09415584415584416,
+      "old_protocol_A@1": 0.104
+    },
+    "edit_distance": {
+      "n_scored": 866,
+      "n_dropped": 0,
+      "n_pool": 4637,
+      "A@1": 0.1558891454965358,
+      "A@10": 0.3960739030023095,
+      "MRR": 0.2243195315077531,
+      "floor_A@10": 0.0028643445651897028,
+      "A@1_train_cognate": 0.14,
+      "A@1_train_other": 0.0,
+      "A@1_unseen": 0.16233766233766234,
+      "distance": "levenshtein"
+    }
+  },
+  "edit_rescored": "a562d3c2"
+}

@@ -1,0 +1,16 @@
+{
+  "source": "data/raw/ugaritic_hebrew/uga-heb.small.no_spe.cog",
+  "lost_lang": "uga-no_spe",
+  "known_lang": "heb-no_spe",
+  "axes": [],
+  "items_kept": 735,
+  "items_scored": 221,
+  "score_run_dir": "eval",
+  "score_items_scored": 2182,
+  "score_pool": 39451,
+  "score_splits": {
+    "train_cognate": 221,
+    "train_other": 154,
+    "unseen": 1807
+  }
+}

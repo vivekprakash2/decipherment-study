@@ -1,0 +1,8 @@
+{
+  "source": "data/raw/gothic/got-non.lemma.pairs_only.cog",
+  "lost_lang": "got",
+  "known_lang": "non",
+  "axes": [],
+  "items_kept": 866,
+  "items_scored": 866
+}

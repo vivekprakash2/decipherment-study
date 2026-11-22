@@ -1,0 +1,35 @@
+{
+  "dataset": "got_pairs866",
+  "cell": "clean",
+  "axis": "clean",
+  "params": "none",
+  "level": 0.0,
+  "seed": 3,
+  "seconds": 311,
+  "gpu": "NVIDIA A40",
+  "code_commit": "a435443",
+  "corruption": [],
+  "training_pairs": 866,
+  "methods": {
+    "neurodecipher": {
+      "n_scored": 866,
+      "n_dropped": 0,
+      "n_pool": 1093,
+      "A@1": 0.5184757505773672,
+      "A@10": 0.6524249422632794,
+      "MRR": 0.558945067634444,
+      "floor_A@10": 0.012125125213311263
+    },
+    "edit_distance": {
+      "n_scored": 866,
+      "n_dropped": 0,
+      "n_pool": 1093,
+      "A@1": 0.2644341801385681,
+      "A@10": 0.5658198614318707,
+      "MRR": 0.35527512005572054,
+      "floor_A@10": 0.012125125213311263,
+      "distance": "levenshtein"
+    }
+  },
+  "edit_rescored": "a562d3c2"
+}
