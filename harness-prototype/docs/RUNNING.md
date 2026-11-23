@@ -330,6 +330,21 @@ bash scripts/push_results.sh
 
 That is all. It first rescores the edit-distance reference of any finished run that was scored before D46 (`scripts/rescore_edit.py`, a few seconds a run on the CPU; NeuroDecipher's scores are not touched), then commits `results/` only (nothing else in your clone), pulls, and pushes to `main`. Every run has its own folder, so two people's pushes never touch the same file and cannot conflict. To go through a pull request instead: `BRANCH=results-<your name> bash scripts/push_results.sh`.
 
+### Or let a keeper job do the rounds
+
+Instead of coming back every few hours, start a small CPU job that does the rounds for you. Every 2 hours it pushes your finished results, queues
+its own next round, and submits as many missing runs as fit. It stops once your whole share is in `results/` on main:
+
+```bash
+PERSON=vivek sbatch slurm/team_keeper.sbatch     # from harness-prototype/, after source envs/activate.sh; use your own name
+squeue -u $USER -n nd-keeper                     # the next round, waiting for its start time
+scancel -u $USER -n nd-keeper                    # stop it; the runs it submitted stay queued
+```
+
+It runs on `coc-cpu` (account `cse`, QOS `coc-ice`) and logs each round to `runs/slurm/nd-keeper_<job>.out`. It needs to push from a compute node
+without a prompt, so your GitHub SSH key must have no passphrase (check with `ssh -o BatchMode=yes -T git@github.com`). `GRES=gpu:v100:1` sends
+the runs to V100s; `EVERY=3hours` changes the interval. A run that keeps failing is submitted again every round, so look at the logs now and then.
+
 ### Where the results go
 
 Every job copies its small files into `results/<sweep>/<run name>/` when it finishes (`scripts/collect_results.py`); checkpoints and predictions stay in `runs/`, which is not committed.

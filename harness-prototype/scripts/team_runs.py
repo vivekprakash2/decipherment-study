@@ -4,6 +4,7 @@
     python3 scripts/team_runs.py status --person vivek         # your share: finished, in the queue, missing
     python3 scripts/team_runs.py submit --person vivek         # submit your next missing runs, as many as the queue allows
     python3 scripts/team_runs.py submit --person vivek --dry-run --gres gpu:v100:1
+    python3 scripts/team_runs.py left --person vivek           # the number of your runs not in results/ yet (slurm/team_keeper.sbatch uses it)
 
 The split covers the three sweeps that are left: slurm/d27_sweep_grid.tsv (700 rows), slurm/gothic_size_grid.tsv (80) and
 slurm/relatedness_grid.tsv (40), less the deferred Gothic noisy rows (DEFERRED below: 225 rows, D43), so 595 runs. Each person runs one seed of every
@@ -168,6 +169,11 @@ def queue():
     return max(n, len(rows)), tasks
 
 
+
+def left(runs, person):
+    """How many of the person's runs are not in results/ yet (finished only in runs/ counts as left: it is not pushed)."""
+    return sum(finished(r) != 'results' for r in runs if r['person'] == person)
+
 def hours(runs):
     return sum(r['minutes'] for r in runs) / 60
 
@@ -252,7 +258,7 @@ def submit(runs, person, limit, gres, dry_run):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('command', choices=('plan', 'status', 'submit'))
+    ap.add_argument('command', choices=('plan', 'status', 'submit', 'left'))
     ap.add_argument('--person', choices=PEOPLE, help='your share (status and submit)')
     ap.add_argument('--limit', type=int, default=50, help='jobs allowed in the queue at once (default 50 on PACE-ICE)')
     ap.add_argument('--gres', help='another GPU type, for example gpu:v100:1 when no A40 is free')
@@ -266,7 +272,10 @@ def main(argv=None):
     if args.command == 'status':
         return 1 if status(runs, args.person) else 0
     if not args.person:
-        ap.error('submit needs --person')
+        ap.error(f'{args.command} needs --person')
+    if args.command == 'left':
+        print(left(runs, args.person))
+        return 0
     return submit(runs, args.person, args.limit, args.gres, args.dry_run)
 
 

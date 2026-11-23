@@ -188,3 +188,14 @@ def test_queue_reads_each_job_and_adds_the_squeue_tasks(monkeypatch):
     monkeypatch.setenv('USER', 'tchang328')
     n, tasks = team.queue()
     assert {t for j, t in tasks if j == 'nd-d27-sweep'} == set(range(0, 241, 5)) and n == 49
+
+
+def test_left_counts_the_runs_not_in_results(tmp_path, monkeypatch):
+    runs = team.all_runs()
+    run = next(r for r in runs if r['person'] == 'colin')
+    monkeypatch.setattr(team, 'ROOT', tmp_path)
+    assert team.left(runs, 'colin') == 149
+    fake_run(tmp_path / 'runs' / run['sweep'], run['name'])
+    assert team.left(runs, 'colin') == 149                     # finished but not in results/ yet
+    fake_run(tmp_path / 'results' / run['sweep'], run['name'])
+    assert team.left(runs, 'colin') == 148
