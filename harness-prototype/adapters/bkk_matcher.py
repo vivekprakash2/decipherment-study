@@ -151,17 +151,33 @@ def hungarian(cost, k):
     return list(zip(rows.tolist(), cols.tolist()))
 
 
+def caps(I, J, total):
+    """The most mappings each lost (row) and each known (column) character may take part in: 2, the paper's restricted many-to-many, unless
+    `total` = max(I, J) mappings cannot fit, which happens when one alphabet is more than twice the other (one-to-many sign relabelling at 75%
+    grows Ugaritic from 30 to 50 signs against 23 Hebrew letters: 50 > 2 * 23). Then the smaller alphabet's cap rises just enough,
+    ceil(total / its size), so every character of the larger one can still be mapped; the larger alphabet keeps 2. When the paper's constraints
+    can be met (every run of the paper and every other cell of our sweeps) they are unchanged."""
+    if total <= 2 * min(I, J):
+        return 2, 2
+    if I < J:
+        return -(-total // I), 2
+    return 2, -(-total // J)
+
+
 def alphabet_update(c, total):
-    """argmax_x sum c_ij x_ij with every row and column sum <= 2 and sum x = total, 0/1 (an LP with integer solutions; solved with HiGHS)."""
+    """argmax_x sum c_ij x_ij with row and column sums <= caps() (2 unless that cannot fit) and sum x = total, 0/1 (an LP with integer
+    solutions; solved with HiGHS)."""
     from scipy.optimize import linprog
     I, J = c.shape
+    cap_i, cap_j = caps(I, J, total)
     A_rows = np.zeros((I, I * J))
     for i in range(I):
         A_rows[i, i * J:(i + 1) * J] = 1
     A_cols = np.zeros((J, I * J))
     for j in range(J):
         A_cols[j, j::J] = 1
-    res = linprog(-c.ravel(), A_ub=np.vstack([A_rows, A_cols]), b_ub=np.full(I + J, 2.0), A_eq=np.ones((1, I * J)), b_eq=[float(total)],
+    b_ub = np.concatenate([np.full(I, float(cap_i)), np.full(J, float(cap_j))])
+    res = linprog(-c.ravel(), A_ub=np.vstack([A_rows, A_cols]), b_ub=b_ub, A_eq=np.ones((1, I * J)), b_eq=[float(total)],
                   bounds=(0, 1), method='highs')
     if res.status != 0:
         raise RuntimeError(f'alphabet LP failed: {res.message}')

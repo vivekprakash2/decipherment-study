@@ -43,6 +43,13 @@ def test_alphabet_update_keeps_the_restricted_many_to_many_constraints():
     assert set(map(tuple, np.argwhere(bkk.alphabet_update(np.eye(3) * 5 + 0.1, 3)))) == {(0, 0), (1, 1), (2, 2)}
 
 
+def test_an_alphabet_more_than_twice_the_other_raises_only_the_smaller_ones_cap():
+    # One-to-many relabelling at 75% (2026-11-23): 50 Ugaritic signs against 23 Hebrew letters, so 50 mappings at 2 each cannot fit.
+    assert bkk.caps(30, 23, 30) == (2, 2) and bkk.caps(10, 23, 23) == (3, 2) and bkk.caps(50, 23, 50) == (2, 3)
+    x = bkk.alphabet_update(np.random.default_rng(2).random((50, 23)), 50)
+    assert x.sum() == 50 and x.sum(1).max() <= 2 and x.sum(0).max() <= 3
+
+
 def test_greedy_link_takes_the_cheapest_free_pairs():
     cost = np.array([[0.1, 0.2, 0.9], [0.15, 0.8, 0.3]])
     assert bkk.greedy_link(cost, 2) == [(0, 0), (1, 2)]
