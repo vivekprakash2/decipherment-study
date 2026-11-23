@@ -188,3 +188,30 @@ def test_queue_reads_each_job_and_adds_the_squeue_tasks(monkeypatch):
     monkeypatch.setenv('USER', 'tchang328')
     n, tasks = team.queue()
     assert {t for j, t in tasks if j == 'nd-d27-sweep'} == set(range(0, 241, 5)) and n == 49
+
+
+def test_left_counts_the_runs_not_in_results(tmp_path, monkeypatch):
+    runs = team.all_runs()
+    run = next(r for r in runs if r['person'] == 'colin')
+    monkeypatch.setattr(team, 'ROOT', tmp_path)
+    assert team.left(runs, 'colin') == 149
+    fake_run(tmp_path / 'runs' / run['sweep'], run['name'])
+    assert team.left(runs, 'colin') == 149                     # finished but not in results/ yet
+    fake_run(tmp_path / 'results' / run['sweep'], run['name'])
+    assert team.left(runs, 'colin') == 148
+
+
+def test_a_run_that_failed_three_times_is_not_submitted_again(tmp_path, monkeypatch):
+    runs = [r for r in team.all_runs() if r['person'] == 'colin']
+    run = next(r for r in runs if r['sweep'] == 'd27_sweep' and r['task'] >= 10)
+    monkeypatch.setattr(team, 'ROOT', tmp_path)
+    monkeypatch.setattr(team, 'queue', lambda: (0, set()))
+    logs = tmp_path / 'runs' / 'slurm'
+    logs.mkdir(parents=True)
+    other = f"nd-d27-sweep_1_{run['task'] * 10 + 1}.out"            # a different task whose number starts with this one's
+    for name in ('nd-d27-sweep_1_%d.out', 'nd-d27-sweep_2_%d.out', other):
+        (logs / (name % run['task'] if '%' in name else name)).write_text('')
+    assert len(team.tries(run)) == 2 and run in team.status(runs, 'colin')
+    (logs / f"nd-d27-sweep_3_{run['task']}.out").write_text('')
+    assert run not in team.status(runs, 'colin')
+    assert team.left(runs, 'colin') == 149 and team.left(runs, 'colin', active=True) == 148
