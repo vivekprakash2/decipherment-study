@@ -18,8 +18,9 @@ ROOT = Path(__file__).resolve().parents[1]
 # What a run's result depends on: the harness, the adapter, the patches, the job scripts and grids, and the pinned third-party commits.
 CODE_PATHS = ('harness', 'adapters', 'patches', 'slurm', 'third_party/MANIFEST.tsv')
 # Files under CODE_PATHS that no run executes. The keeper only submits jobs; leaving it out keeps the version of 2026-11-22 (a562d3c2), which
-# PR 23 had changed to 2a5f0c7c for the same run code.
-NOT_RUN_CODE = ('slurm/team_keeper.sbatch',)
+# PR 23 had changed to 2a5f0c7c for the same run code. The BK&K matcher (adapters/bkk_matcher.py) is a separate method that the NeuroDecipher and
+# edit-distance runs never call, so adding it does not relabel them either.
+NOT_RUN_CODE = ('slurm/team_keeper.sbatch', 'adapters/bkk_matcher.py')
 
 
 def code_version() -> str:
