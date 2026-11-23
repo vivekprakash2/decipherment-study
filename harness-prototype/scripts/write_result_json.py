@@ -17,6 +17,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 # What a run's result depends on: the harness, the adapter, the patches, the job scripts and grids, and the pinned third-party commits.
 CODE_PATHS = ('harness', 'adapters', 'patches', 'slurm', 'third_party/MANIFEST.tsv')
+# Files under CODE_PATHS that no run executes. The keeper only submits jobs; leaving it out keeps the version of 2026-11-22 (a562d3c2), which
+# PR 23 had changed to 2a5f0c7c for the same run code.
+NOT_RUN_CODE = ('slurm/team_keeper.sbatch',)
 
 
 def code_version() -> str:
@@ -24,12 +27,21 @@ def code_version() -> str:
     clone at the same code. "-edited" means the run used local changes to those paths."""
     def git(*args, stdin=None):
         return subprocess.run(['git', *args], cwd=ROOT, input=stdin, capture_output=True, text=True, check=True).stdout
+
+    def tree(path):
+        skip = {Path(f).name for f in NOT_RUN_CODE if Path(f).parent == Path(path)}
+        if not skip:
+            return git('rev-parse', f'HEAD:./{path}').strip()
+        entries = [e for e in git('ls-tree', '--full-tree', f'HEAD:./{path}').splitlines() if e.split('\t', 1)[1] not in skip]
+        return git('mktree', stdin=''.join(e + '\n' for e in entries)).strip()   # the same tree id as if those files were absent
+
     try:
-        trees = git('rev-parse', *[f'HEAD:./{p}' for p in CODE_PATHS])
+        trees = ''.join(tree(p) + '\n' for p in CODE_PATHS)
         version = git('hash-object', '--stdin', stdin=trees).strip()[:8]
     except Exception:
         return 'unknown'
-    edited = subprocess.run(['git', 'diff', '--quiet', 'HEAD', '--', *CODE_PATHS], cwd=ROOT, capture_output=True).returncode != 0
+    edited = subprocess.run(['git', 'diff', '--quiet', 'HEAD', '--', *CODE_PATHS, *[f':(exclude){f}' for f in NOT_RUN_CODE]], cwd=ROOT,
+                            capture_output=True).returncode != 0
     return version + ('-edited' if edited else '')
 
 
