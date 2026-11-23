@@ -1,0 +1,27 @@
+{
+  "source": "data/raw/ugaritic_hebrew/uga-heb.small.pairs_only.cog",
+  "lost_lang": "uga-no_spe",
+  "known_lang": "heb-no_spe",
+  "axes": [
+    {
+      "axis": "size",
+      "keep_fraction": 0.5,
+      "seed": 5,
+      "words_before": 221,
+      "words_after": 110,
+      "scored_before": 221,
+      "scored_after": 110,
+      "applied_to": "training file"
+    }
+  ],
+  "items_kept": 110,
+  "items_scored": 110,
+  "score_run_dir": "eval",
+  "score_items_scored": 2182,
+  "score_pool": 39451,
+  "score_splits": {
+    "train_cognate": 110,
+    "train_other": 0,
+    "unseen": 2072
+  }
+}
