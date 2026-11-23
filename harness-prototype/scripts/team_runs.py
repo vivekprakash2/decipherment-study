@@ -122,10 +122,15 @@ ACTIVE = {'PENDING', 'RUNNING', 'CONFIGURING', 'COMPLETING', 'SUSPENDED', 'REQUE
 
 
 def array_ids(spec):
-    """Slurm's ArrayTaskId, '246' or '1-241:5,250%4', -> [task numbers] (the %throttle is dropped)."""
+    """Slurm's ArrayTaskId, '246' or '1-241:5,250%4', -> [task numbers] (the %throttle is dropped).
+
+    Slurm shortens a long list to SLURM_BITSTR_LEN characters and ends it with '...' ('281,286,...,346,351,...', 2026-11-23). queue() asks for
+    the whole list, but if one is shortened anyway, the cut piece is skipped instead of failing."""
     ids = set()
     for part in spec.split('%')[0].split(','):
         span, _, step = part.strip().partition(':')
+        if '.' in part:
+            continue
         if span:
             lo, _, hi = span.partition('-')
             ids.update(range(int(lo), int(hi or lo) + 1, int(step or 1)))
@@ -157,15 +162,18 @@ def queue():
     if not (shutil.which('squeue') and shutil.which('scontrol')):
         return None, set()
     user = os.environ.get('USER') or getpass.getuser()
-    job_ids = sorted(set(subprocess.run(['squeue', '-u', user, '-h', '-o', '%F'], capture_output=True, text=True, check=True).stdout.split()))
+    # SLURM_BITSTR_LEN=0: print a pending array's whole task list. By default Slurm cuts it at 64 characters with '...', and the cut end holds the
+    # last task, which squeue -r leaves out too, so that task would look unsubmitted.
+    env = {**os.environ, 'SLURM_BITSTR_LEN': '0'}
+    job_ids = sorted(set(subprocess.run(['squeue', '-u', user, '-h', '-o', '%F'], capture_output=True, text=True, check=True, env=env).stdout.split()))
     if not job_ids:
         return 0, set()
     # One scontrol call per job: given several IDs joined by commas (an interactive session plus an array), it printed nothing (2026-11-22).
     # No check: a job that ends between the two calls makes scontrol fail ('Invalid job id'), and it is then simply not in the queue.
-    out = ''.join(subprocess.run(['scontrol', '-o', 'show', 'job', j], capture_output=True, text=True).stdout for j in job_ids)
+    out = ''.join(subprocess.run(['scontrol', '-o', 'show', 'job', j], capture_output=True, text=True, env=env).stdout for j in job_ids)
     n, tasks = parse_scontrol(out, user)
     # Also take every task squeue -r lists, so a task is counted even if one of the two readings misses it.
-    rows = subprocess.run(['squeue', '-r', '-u', user, '-h', '-o', '%j|%K'], capture_output=True, text=True, check=True).stdout.splitlines()
+    rows = subprocess.run(['squeue', '-r', '-u', user, '-h', '-o', '%j|%K'], capture_output=True, text=True, check=True, env=env).stdout.splitlines()
     for row in rows:
         name, _, task = row.partition('|')
         if task.strip().isdigit():

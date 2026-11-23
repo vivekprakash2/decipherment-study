@@ -131,6 +131,9 @@ def test_queue_counts_the_pending_task_on_the_array_parent_record():
     assert n == 51
     assert {t for _, t in queued} == set(range(1, 247, 5))
     assert team.array_ids('1-241:5,250%4') == list(range(1, 242, 5)) + [250]
+    # Slurm's shortened form (PACE-ICE, 2026-11-23): the cut piece is skipped, not an error.
+    assert team.array_ids('281,286,291,296,301,306,311,316,321,326,331,336,341,346,351,...') == list(range(281, 352, 5))
+    assert team.array_ids('536-6...') == []
     # As printed later the same day: task 1 running on its own record, the parent holding the rest as a range. A task listed twice counts once.
     later = ('JobId=7244863 ArrayJobId=7244863 ArrayTaskId=6-246:5 JobName=nd-d27-sweep UserId=vprakash48(3562765) JobState=PENDING\n'
              'JobId=7244864 ArrayJobId=7244863 ArrayTaskId=1 JobName=nd-d27-sweep UserId=vprakash48(3562765) JobState=RUNNING\n'
@@ -173,6 +176,7 @@ def test_queue_reads_each_job_and_adds_the_squeue_tasks(monkeypatch):
 
     def fake_run(cmd, **kw):
         calls.append(cmd)
+        assert kw['env']['SLURM_BITSTR_LEN'] == '0'
         if cmd[:2] == ['squeue', '-u']:
             out = '7245000\n7245279\n'
         elif cmd[0] == 'scontrol':
