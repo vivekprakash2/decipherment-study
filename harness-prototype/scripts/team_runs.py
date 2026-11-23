@@ -114,6 +114,8 @@ def finished(run):
     return ''
 
 
+# Code versions that ran the same code: 2a5f0c7c is a562d3c2 plus slurm/team_keeper.sbatch, which no run executes (D47).
+SAME_RUN_CODE = {'2a5f0c7c': 'a562d3c2'}
 MAX_TRIES = 3   # a run with this many job logs and no result is not submitted again (look at its log)
 ACTIVE = {'PENDING', 'RUNNING', 'CONFIGURING', 'COMPLETING', 'SUSPENDED', 'REQUEUED', 'REQUEUE_HOLD', 'REQUEUE_FED', 'RESIZING', 'SIGNALING',
           'STAGE_OUT'}
@@ -236,6 +238,7 @@ def status(runs, person):
     for r in done:
         path = ROOT / where[id(r)] / r['sweep'] / r['name'] / 'result.json'
         v = json.loads(path.read_text(encoding='utf8')).get('code_version', 'not recorded')
+        v = SAME_RUN_CODE.get(v, v)
         versions[v] = versions.get(v, 0) + 1
     if versions:
         print('code versions: ' + ', '.join(f'{v} ({n} runs)' for v, n in sorted(versions.items())))
