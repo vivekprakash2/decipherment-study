@@ -7,9 +7,9 @@
   "params": "none",
   "level": 0.0,
   "seed": 3,
-  "seconds": 48,
+  "seconds": 33,
   "code_version": "a562d3c2",
-  "bkk_version": "041521de",
+  "bkk_version": "988f37a1",
   "corruption": [],
   "training_pairs": 221,
   "methods": {
