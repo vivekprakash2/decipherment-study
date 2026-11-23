@@ -219,3 +219,10 @@ def test_a_run_that_failed_three_times_is_not_submitted_again(tmp_path, monkeypa
     (logs / f"nd-d27-sweep_3_{run['task']}.out").write_text('')
     assert run not in team.status(runs, 'colin')
     assert team.left(runs, 'colin') == 149 and team.left(runs, 'colin', active=True) == 148
+
+
+def test_a_rescored_result_of_the_pre_levenshtein_code_counts_as_a562d3c2():
+    assert team.run_code({'code_version': '2a5f0c7c'}) == 'a562d3c2'
+    assert team.run_code({'code_version': 'c0e01c23', 'edit_rescored': 'a562d3c2'}) == 'a562d3c2'
+    assert team.run_code({'code_version': 'c0e01c23'}) == 'c0e01c23'          # not rescored: its edit-distance scores are the old ones
+    assert team.run_code({}) == 'not recorded'

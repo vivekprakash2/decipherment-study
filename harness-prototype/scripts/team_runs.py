@@ -116,6 +116,19 @@ def finished(run):
 
 # Code versions that ran the same code: 2a5f0c7c is a562d3c2 plus slurm/team_keeper.sbatch, which no run executes (D47).
 SAME_RUN_CODE = {'2a5f0c7c': 'a562d3c2'}
+# Code versions that differ from a562d3c2 only in the edit-distance reference (harness/baselines.py before D46), so they count as a562d3c2
+# once scripts/rescore_edit.py has rescored the result (it then has "edit_rescored"). c0e01c23: the code of f541da9 and cbb2df7, which ran
+# the first 50 runs of the seed-2 share on 2026-11-22 (D47).
+SAME_AFTER_RESCORE = {'c0e01c23': 'a562d3c2'}
+
+
+def run_code(result):
+    """The code version a result counts as: its own, or the one it is the same as (SAME_RUN_CODE, SAME_AFTER_RESCORE)."""
+    v = result.get('code_version', 'not recorded')
+    v = SAME_RUN_CODE.get(v, v)
+    if result.get('edit_rescored') and v in SAME_AFTER_RESCORE:
+        v = SAME_AFTER_RESCORE[v]
+    return v
 MAX_TRIES = 3   # a run with this many job logs and no result is not submitted again (look at its log)
 ACTIVE = {'PENDING', 'RUNNING', 'CONFIGURING', 'COMPLETING', 'SUSPENDED', 'REQUEUED', 'REQUEUE_HOLD', 'REQUEUE_FED', 'RESIZING', 'SIGNALING',
           'STAGE_OUT'}
@@ -245,8 +258,7 @@ def status(runs, person):
     versions = {}
     for r in done:
         path = ROOT / where[id(r)] / r['sweep'] / r['name'] / 'result.json'
-        v = json.loads(path.read_text(encoding='utf8')).get('code_version', 'not recorded')
-        v = SAME_RUN_CODE.get(v, v)
+        v = run_code(json.loads(path.read_text(encoding='utf8')))
         versions[v] = versions.get(v, 0) + 1
     if versions:
         print('code versions: ' + ', '.join(f'{v} ({n} runs)' for v, n in sorted(versions.items())))
