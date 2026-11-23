@@ -61,3 +61,39 @@ def test_matcher_deciphers_a_substitution_cipher():
     assert correct / len(lost) > 0.9
     ranked = bkk.rank(lost[:5], words, best['x'], best['src_alpha'], best['tgt_alpha'], top=3)
     assert sum(r[0] == ''.join(inverse[c] for c in w) for w, r in zip(lost[:5], ranked)) >= 4
+
+
+def _load_script(name):
+    s = importlib.util.spec_from_file_location(name, ROOT / 'scripts' / f'{name}.py')
+    m = importlib.util.module_from_spec(s)
+    s.loader.exec_module(m)
+    return m
+
+
+def test_the_grid_is_the_twin_of_the_ugaritic_noiseless_neurodecipher_runs():
+    grid = _load_script('make_bkk_grid').rows()
+    assert len(grid) == 190 and {r['version'] for r in grid} == {'uga_noiseless'} and {r['restarts'] for r in grid} == {'200'}
+    nd = [l.split('\t') for l in (ROOT / 'slurm' / 'd27_sweep_grid.tsv').read_text(encoding='utf8').splitlines()[1:] if l]
+    nd_names = {f'{c[1]}_{c[2]}_seed{c[6]}' for c in nd if c[1] == 'uga_noiseless'}
+    assert {r['name'] for r in grid if r['sweep'] == 'd27_sweep'} == nd_names
+    assert [r['task'] for r in grid] == [str(i) for i in range(190)]
+    assert (ROOT / 'slurm' / 'bkk_grid.tsv').read_text(encoding='utf8').count('\n') == 191   # the committed grid is up to date
+
+
+def test_result_json_carries_the_scores_and_the_restart_objectives(tmp_path):
+    import json
+    run = tmp_path / 'run'
+    run.mkdir()
+    (run / 'manifest.json').write_text(json.dumps({'axes': [], 'items_scored': 221}))
+    ev = {'n_scored': 3, 'n_dropped': 0, 'n_pool': 9, 'A@1': 0.5, 'A@10': 0.7, 'MRR': 0.6, 'floor': {'A@10': 0.1},
+          'splits': {'unseen': {'A@1': 0.4}}}
+    (run / 'bkk_eval.json').write_text(json.dumps(ev))
+    (run / 'bkk_eval_train.json').write_text(json.dumps({**ev, 'A@1': 0.9}))
+    (run / 'bkk_info.json').write_text(json.dumps({'restarts': 2, 'best_restart': 1, 'objective': 1.5, 'train_matching_accuracy': 0.8, 'tau': 1.0,
+                                                   'num_pairs': 221, 'alphabet_matching': ['a>b'],
+                                                   'history': [{'objective': 2.0}, {'objective': 1.5}]}))
+    wbr = _load_script('write_bkk_result')
+    r = wbr.build(run, 'zero_corruption', 'uga_noiseless_seed1', 'uga_noiseless', 'clean', 'clean', 'none', '0', '1', 60)
+    m = r['methods']['bkk_matcher']
+    assert m['A@1'] == 0.5 and m['A@1_unseen'] == 0.4 and m['old_protocol_A@1'] == 0.9 and m['objectives'] == [1.5, 2.0]
+    assert r['level'] == 0.0 and r['seed'] == 1

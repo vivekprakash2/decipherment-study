@@ -234,9 +234,17 @@ def matcher(src_words, tgt_words, k, restarts=10, seed=1, matching='greedy', max
     return best
 
 
-def rank(forms, pool, x, src_alpha, tgt_alpha, top=10):
+def _rank_chunk(job):
+    """Top candidates for one chunk of source words (a worker of rank())."""
+    src, src_len, tgt, tgt_len, xs, alpha_rank, top = job
+    dist = normalised(edit_counts(src, src_len, tgt, tgt_len, xs), src_len, tgt_len)
+    # Exact ordering key: distance (rounded to kill float noise), then length difference, then alphabetical.
+    return [np.lexsort((alpha_rank, np.abs(tgt_len - src_len[r]), np.round(dist[r], 9)))[:top] for r in range(len(dist))]
+
+
+def rank(forms, pool, x, src_alpha, tgt_alpha, top=10, workers=1):
     """For every form, the top candidates of the pool by EDITDIST under x (ties: length difference, then alphabetical). Characters the training
-    file did not have map to nothing."""
+    file did not have map to nothing. Chunks of forms run in `workers` processes; the result does not depend on it."""
     s_index = {c: i for i, c in enumerate(src_alpha)}
     t_index = {c: i for i, c in enumerate(tgt_alpha)}
     # Unseen characters get their own index past the alphabet, mapped to nothing.
@@ -249,16 +257,15 @@ def rank(forms, pool, x, src_alpha, tgt_alpha, top=10):
     order_alpha = np.argsort(np.array(pool, dtype=object), kind='stable')
     alpha_rank = np.empty(len(pool), dtype=np.int64)
     alpha_rank[order_alpha] = np.arange(len(pool))
-    out = []
     chunk = 64
-    for s0 in range(0, len(forms), chunk):
-        cnt = edit_counts(src[s0:s0 + chunk], src_len[s0:s0 + chunk], tgt, tgt_len, xs)
-        dist = normalised(cnt, src_len[s0:s0 + chunk], tgt_len)
-        for r in range(len(dist)):
-            # Exact ordering key: distance (rounded to kill float noise), then length difference, then alphabetical.
-            key = np.lexsort((alpha_rank, np.abs(tgt_len - src_len[s0 + r]), np.round(dist[r], 9)))
-            out.append([pool[i] for i in key[:top]])
-    return out
+    jobs = [(src[s0:s0 + chunk], src_len[s0:s0 + chunk], tgt, tgt_len, xs, alpha_rank, top) for s0 in range(0, len(forms), chunk)]
+    if workers > 1 and len(jobs) > 1:
+        import multiprocessing as mp
+        with mp.get_context('spawn').Pool(min(workers, len(jobs))) as pool_:
+            parts = pool_.map(_rank_chunk, jobs)
+    else:
+        parts = [_rank_chunk(j) for j in jobs]
+    return [[pool[i] for i in key] for part in parts for key in part]
 
 
 # ------------------------------------------------------------------------------------------------------------------------------------ main
@@ -280,7 +287,7 @@ def main(argv=None):
     ap.add_argument('--matching', choices=('greedy', 'hungarian'), default='greedy')
     ap.add_argument('--max-iters', type=int, default=50)
     ap.add_argument('--top', type=int, default=10)
-    ap.add_argument('--workers', type=int, default=1, help='restarts run in parallel in this many processes (the result does not change)')
+    ap.add_argument('--workers', type=int, default=1, help='restarts and the ranking run in parallel in this many processes (the result does not change)')
     args = ap.parse_args(argv)
 
     t0 = time.time()
@@ -303,12 +310,12 @@ def main(argv=None):
 
     pred_out = Path(args.pred_out)
     pred_out.parent.mkdir(parents=True, exist_ok=True)
-    train_ranked = rank([it.form for it in scored], pool, best['x'], best['src_alpha'], best['tgt_alpha'], args.top)
+    train_ranked = rank([it.form for it in scored], pool, best['x'], best['src_alpha'], best['tgt_alpha'], args.top, args.workers)
     if args.score_run_dir:
         score_items = [it for it in read_items(args.score_run_dir)['kept'] if it.gold]
         score_pool = read_vocab(args.score_run_dir)
         t1 = time.time()
-        ranked = rank([it.form for it in score_items], score_pool, best['x'], best['src_alpha'], best['tgt_alpha'], args.top)
+        ranked = rank([it.form for it in score_items], score_pool, best['x'], best['src_alpha'], best['tgt_alpha'], args.top, args.workers)
         print(f'ranked {len(score_items)} words against {len(score_pool)} candidates ({time.time() - t1:.0f} s)', flush=True)
         write_preds(pred_out, score_items, ranked)
         write_preds(pred_out.with_name(pred_out.stem + '.train.tsv'), scored, train_ranked)
