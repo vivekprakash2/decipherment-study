@@ -116,6 +116,19 @@ def finished(run):
 
 # Code versions that ran the same code: 2a5f0c7c is a562d3c2 plus slurm/team_keeper.sbatch, which no run executes (D47).
 SAME_RUN_CODE = {'2a5f0c7c': 'a562d3c2'}
+# Code versions that differ from a562d3c2 only in the edit-distance reference (harness/baselines.py before D46), so they count as a562d3c2
+# once scripts/rescore_edit.py has rescored the result (it then has "edit_rescored"). c0e01c23: the code of f541da9 and cbb2df7, which ran
+# the first 50 runs of the seed-2 share on 2026-11-22 (D47).
+SAME_AFTER_RESCORE = {'c0e01c23': 'a562d3c2'}
+
+
+def run_code(result):
+    """The code version a result counts as: its own, or the one it is the same as (SAME_RUN_CODE, SAME_AFTER_RESCORE)."""
+    v = result.get('code_version', 'not recorded')
+    v = SAME_RUN_CODE.get(v, v)
+    if result.get('edit_rescored') and v in SAME_AFTER_RESCORE:
+        v = SAME_AFTER_RESCORE[v]
+    return v
 MAX_TRIES = 3   # a run with this many job logs and no result is not submitted again (look at its log)
 ACTIVE = {'PENDING', 'RUNNING', 'CONFIGURING', 'COMPLETING', 'SUSPENDED', 'REQUEUED', 'REQUEUE_HOLD', 'REQUEUE_FED', 'RESIZING', 'SIGNALING',
           'STAGE_OUT'}
@@ -125,12 +138,13 @@ def array_ids(spec):
     """Slurm's ArrayTaskId, '246' or '1-241:5,250%4', -> [task numbers] (the %throttle is dropped).
 
     Slurm shortens a long list to SLURM_BITSTR_LEN characters and ends it with '...' ('281,286,...,346,351,...', 2026-11-23). queue() asks for
-    the whole list, but if one is shortened anyway, the cut piece is skipped instead of failing."""
+    the whole list; if one is shortened anyway, this stops rather than count part of it: the tasks after the cut would look unsubmitted, and
+    submitting them again would start a second job in the same run folder, which the first deletes on start."""
+    if '.' in spec:
+        raise RuntimeError(f"Slurm cut a job array's task list short ({spec}); not counting the queue from it. Is SLURM_BITSTR_LEN=0 honoured?")
     ids = set()
     for part in spec.split('%')[0].split(','):
         span, _, step = part.strip().partition(':')
-        if '.' in part:
-            continue
         if span:
             lo, _, hi = span.partition('-')
             ids.update(range(int(lo), int(hi or lo) + 1, int(step or 1)))
@@ -245,8 +259,7 @@ def status(runs, person):
     versions = {}
     for r in done:
         path = ROOT / where[id(r)] / r['sweep'] / r['name'] / 'result.json'
-        v = json.loads(path.read_text(encoding='utf8')).get('code_version', 'not recorded')
-        v = SAME_RUN_CODE.get(v, v)
+        v = run_code(json.loads(path.read_text(encoding='utf8')))
         versions[v] = versions.get(v, 0) + 1
     if versions:
         print('code versions: ' + ', '.join(f'{v} ({n} runs)' for v, n in sorted(versions.items())))

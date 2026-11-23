@@ -6,6 +6,8 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
@@ -131,9 +133,10 @@ def test_queue_counts_the_pending_task_on_the_array_parent_record():
     assert n == 51
     assert {t for _, t in queued} == set(range(1, 247, 5))
     assert team.array_ids('1-241:5,250%4') == list(range(1, 242, 5)) + [250]
-    # Slurm's shortened form (PACE-ICE, 2026-11-23): the cut piece is skipped, not an error.
-    assert team.array_ids('281,286,291,296,301,306,311,316,321,326,331,336,341,346,351,...') == list(range(281, 352, 5))
-    assert team.array_ids('536-6...') == []
+    # Slurm's shortened form (PACE-ICE, 2026-11-23): stop rather than count part of the list and submit the rest again.
+    for cut in ('281,286,291,296,301,306,311,316,321,326,331,336,341,346,351,...', '536-6...'):
+        with pytest.raises(RuntimeError):
+            team.array_ids(cut)
     # As printed later the same day: task 1 running on its own record, the parent holding the rest as a range. A task listed twice counts once.
     later = ('JobId=7244863 ArrayJobId=7244863 ArrayTaskId=6-246:5 JobName=nd-d27-sweep UserId=vprakash48(3562765) JobState=PENDING\n'
              'JobId=7244864 ArrayJobId=7244863 ArrayTaskId=1 JobName=nd-d27-sweep UserId=vprakash48(3562765) JobState=RUNNING\n'
@@ -219,3 +222,10 @@ def test_a_run_that_failed_three_times_is_not_submitted_again(tmp_path, monkeypa
     (logs / f"nd-d27-sweep_3_{run['task']}.out").write_text('')
     assert run not in team.status(runs, 'colin')
     assert team.left(runs, 'colin') == 149 and team.left(runs, 'colin', active=True) == 148
+
+
+def test_a_rescored_result_of_the_pre_levenshtein_code_counts_as_a562d3c2():
+    assert team.run_code({'code_version': '2a5f0c7c'}) == 'a562d3c2'
+    assert team.run_code({'code_version': 'c0e01c23', 'edit_rescored': 'a562d3c2'}) == 'a562d3c2'
+    assert team.run_code({'code_version': 'c0e01c23'}) == 'c0e01c23'          # not rescored: its edit-distance scores are the old ones
+    assert team.run_code({}) == 'not recorded'
