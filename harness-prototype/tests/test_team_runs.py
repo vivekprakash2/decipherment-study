@@ -199,3 +199,19 @@ def test_left_counts_the_runs_not_in_results(tmp_path, monkeypatch):
     assert team.left(runs, 'colin') == 149                     # finished but not in results/ yet
     fake_run(tmp_path / 'results' / run['sweep'], run['name'])
     assert team.left(runs, 'colin') == 148
+
+
+def test_a_run_that_failed_three_times_is_not_submitted_again(tmp_path, monkeypatch):
+    runs = [r for r in team.all_runs() if r['person'] == 'colin']
+    run = next(r for r in runs if r['sweep'] == 'd27_sweep' and r['task'] >= 10)
+    monkeypatch.setattr(team, 'ROOT', tmp_path)
+    monkeypatch.setattr(team, 'queue', lambda: (0, set()))
+    logs = tmp_path / 'runs' / 'slurm'
+    logs.mkdir(parents=True)
+    other = f"nd-d27-sweep_1_{run['task'] * 10 + 1}.out"            # a different task whose number starts with this one's
+    for name in ('nd-d27-sweep_1_%d.out', 'nd-d27-sweep_2_%d.out', other):
+        (logs / (name % run['task'] if '%' in name else name)).write_text('')
+    assert len(team.tries(run)) == 2 and run in team.status(runs, 'colin')
+    (logs / f"nd-d27-sweep_3_{run['task']}.out").write_text('')
+    assert run not in team.status(runs, 'colin')
+    assert team.left(runs, 'colin') == 149 and team.left(runs, 'colin', active=True) == 148

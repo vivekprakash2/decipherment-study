@@ -343,7 +343,7 @@ scancel -u $USER -n nd-keeper                    # stop it; the runs it submitte
 
 It runs on `coc-cpu` (account `cse`, QOS `coc-ice`) and logs each round to `runs/slurm/nd-keeper_<job>.out`. It needs to push from a compute node
 without a prompt, so your GitHub SSH key must have no passphrase (check with `ssh -o BatchMode=yes -T git@github.com`). `GRES=gpu:v100:1` sends
-the runs to V100s; `EVERY=3hours` changes the interval. A run that keeps failing is submitted again every round, so look at the logs now and then.
+the runs to V100s; `EVERY=3hours` changes the interval. A run whose job has failed 3 times is not submitted again; `status` lists it with its last log. Fix the cause, delete its logs, and the next round retries it.
 
 ### Where the results go
 

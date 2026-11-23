@@ -25,6 +25,7 @@ import argparse
 import getpass
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -113,6 +114,7 @@ def finished(run):
     return ''
 
 
+MAX_TRIES = 3   # a run with this many job logs and no result is not submitted again (look at its log)
 ACTIVE = {'PENDING', 'RUNNING', 'CONFIGURING', 'COMPLETING', 'SUSPENDED', 'REQUEUED', 'REQUEUE_HOLD', 'REQUEUE_FED', 'RESIZING', 'SIGNALING',
           'STAGE_OUT'}
 
@@ -170,9 +172,22 @@ def queue():
 
 
 
-def left(runs, person):
-    """How many of the person's runs are not in results/ yet (finished only in runs/ counts as left: it is not pushed)."""
-    return sum(finished(r) != 'results' for r in runs if r['person'] == person)
+def tries(run):
+    """The Slurm logs of this run's earlier jobs (runs/slurm/<job name>_<job id>_<task>.out), oldest first."""
+    pattern = re.compile(rf"{re.escape(SWEEPS[run['sweep']]['job'])}_\d+_{run['task']}\.out")
+    return sorted((p for p in (ROOT / 'runs/slurm').glob(f"{SWEEPS[run['sweep']]['job']}_*.out") if pattern.fullmatch(p.name)),
+                  key=lambda p: p.stat().st_mtime)
+
+
+def left(runs, person, active=False):
+    """How many of the person's runs are not in results/ yet (finished only in runs/ counts as left: it is not pushed). active: leave out the runs
+    given up after MAX_TRIES failed jobs, which nothing will submit again."""
+    mine = [r for r in runs if r['person'] == person and finished(r) != 'results']
+    if not active:
+        return len(mine)
+    jobs = {cfg['job']: s for s, cfg in SWEEPS.items()}
+    queued = {(jobs[j], t) for j, t in queue()[1] if j in jobs}
+    return sum(finished(r) or (r['sweep'], r['task']) in queued or len(tries(r)) < MAX_TRIES for r in mine)
 
 def hours(runs):
     return sum(r['minutes'] for r in runs) / 60
@@ -206,9 +221,11 @@ def status(runs, person):
     done = [r for r in mine if where[id(r)]]
     waiting = [r for r in mine if not where[id(r)] and (r['sweep'], r['task']) in in_queue]
     missing = [r for r in mine if not where[id(r)] and (r['sweep'], r['task']) not in in_queue]
+    given_up = [r for r in missing if len(tries(r)) >= MAX_TRIES]
+    missing = [r for r in missing if r not in given_up]
     who = NAMES[person] if person else 'everyone'
     print(f'{who}: {len(done)} of {len(mine)} runs finished, {len(waiting)} in the queue, {len(missing)} not submitted '
-          f'(about {hours(missing) + hours(waiting):.0f} GPU-hours left)')
+          f'(about {hours(missing) + hours(waiting):.0f} GPU-hours left)' + (f', {len(given_up)} given up' if given_up else ''))
     for sweep in SWEEPS:
         part = [r for r in mine if r['sweep'] == sweep]
         print(f"  {sweep:<12} {len([r for r in done if r['sweep'] == sweep]):>4} of {len(part)}")
@@ -224,6 +241,10 @@ def status(runs, person):
         print('code versions: ' + ', '.join(f'{v} ({n} runs)' for v, n in sorted(versions.items())))
         if len(versions) > 1:
             print('warning: these results come from more than one code version; everyone should run the same code (docs/RUNNING.md, section 11)')
+    if given_up:
+        print(f'{len(given_up)} runs failed {MAX_TRIES} times and are not submitted again; read the last log, fix the cause, and delete its logs to retry:')
+        for r in given_up:
+            print(f'  {r["sweep"]} {r["name"]}: {tries(r)[-1].relative_to(ROOT)}')
     if n_queue is None:
         print('(squeue is not available here, so runs in the queue are counted as not submitted)')
     return missing
@@ -263,6 +284,7 @@ def main(argv=None):
     ap.add_argument('--limit', type=int, default=50, help='jobs allowed in the queue at once (default 50 on PACE-ICE)')
     ap.add_argument('--gres', help='another GPU type, for example gpu:v100:1 when no A40 is free')
     ap.add_argument('--dry-run', action='store_true', help='print the sbatch commands without running them')
+    ap.add_argument('--active', action='store_true', help='left: leave out the runs given up after failing MAX_TRIES times')
     ap.add_argument('--include-deferred', action='store_true', help='also the deferred Gothic noisy runs (D43)')
     args = ap.parse_args(argv)
     runs = all_runs(args.include_deferred)
@@ -274,7 +296,7 @@ def main(argv=None):
     if not args.person:
         ap.error(f'{args.command} needs --person')
     if args.command == 'left':
-        print(left(runs, args.person))
+        print(left(runs, args.person, args.active))
         return 0
     return submit(runs, args.person, args.limit, args.gres, args.dry_run)
 

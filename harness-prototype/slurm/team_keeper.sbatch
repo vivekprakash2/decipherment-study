@@ -8,7 +8,8 @@
 # Each round writes runs/slurm/nd-keeper_<job>.out. Settings: EVERY (default 2hours, in sbatch --begin's now+ form), GRES (another GPU type for the
 # runs, e.g. gpu:v100:1), MAX_ROUNDS (default 48, about 4 days). The keeper job counts as one job of the 50-job limit, the waiting next round as
 # another, so up to 48 runs are queued at once. Pushing needs a GitHub SSH key that works without a prompt on a compute node, as push_results.sh does.
-# A run that keeps failing is submitted again every round: read the logs in runs/slurm/ now and then.
+# A run whose job failed 3 times is not submitted again (team_runs.py status lists it with its last log); the keeper stops when only such runs
+# are left.
 #SBATCH --job-name=nd-keeper
 #SBATCH --account=cse
 #SBATCH --partition=coc-cpu
@@ -31,6 +32,10 @@ bash scripts/push_results.sh || echo "push failed; the next round tries again"
 left=$($PY scripts/team_runs.py left --person "$PERSON")
 if [[ "$left" == "0" ]]; then
   echo "every run of $PERSON's share is in results/ and pushed; the keeper stops"
+  exit 0
+fi
+if [[ "$($PY scripts/team_runs.py left --person "$PERSON" --active)" == "0" ]]; then
+  echo "$left runs are not done, and each failed 3 times; the keeper stops. See them with: python3 scripts/team_runs.py status --person $PERSON"
   exit 0
 fi
 if (( ROUND >= ${MAX_ROUNDS:-48} )); then
