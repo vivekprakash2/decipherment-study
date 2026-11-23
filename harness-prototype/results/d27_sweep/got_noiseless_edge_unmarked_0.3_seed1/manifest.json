@@ -1,0 +1,31 @@
+{
+  "source": "data/raw/gothic/got-non.lemma.small_pairs_only.cog",
+  "lost_lang": "got",
+  "known_lang": "non",
+  "axes": [
+    {
+      "axis": "damage",
+      "rate": 0.3,
+      "pattern": "edge",
+      "marked": false,
+      "seed": 1,
+      "realized_rate": 0.29927688360158616,
+      "words_before": 2880,
+      "words_after": 2880,
+      "scored_before": 866,
+      "scored_after": 866,
+      "collisions": 415,
+      "applied_to": "full file"
+    }
+  ],
+  "items_kept": 250,
+  "items_scored": 250,
+  "score_run_dir": "eval",
+  "score_items_scored": 866,
+  "score_pool": 4637,
+  "score_splits": {
+    "train_cognate": 250,
+    "train_other": 0,
+    "unseen": 616
+  }
+}

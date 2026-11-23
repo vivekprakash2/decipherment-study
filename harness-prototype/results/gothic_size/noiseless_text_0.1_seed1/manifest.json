@@ -1,0 +1,16 @@
+{
+  "source": "data/raw/gothic/size_text/noiseless_0.1_seed1.cog",
+  "lost_lang": "got",
+  "known_lang": "non",
+  "axes": [],
+  "items_kept": 101,
+  "items_scored": 101,
+  "score_run_dir": "eval",
+  "score_items_scored": 866,
+  "score_pool": 4637,
+  "score_splits": {
+    "train_cognate": 101,
+    "train_other": 0,
+    "unseen": 765
+  }
+}
