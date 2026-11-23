@@ -1,0 +1,31 @@
+{
+  "source": "data/raw/ugaritic_hebrew/uga-heb.small.no_spe.cog",
+  "lost_lang": "uga-no_spe",
+  "known_lang": "heb-no_spe",
+  "axes": [
+    {
+      "axis": "damage",
+      "rate": 0.1,
+      "pattern": "contiguous",
+      "marked": false,
+      "seed": 5,
+      "realized_rate": 0.09870066703724291,
+      "words_before": 7235,
+      "words_after": 7232,
+      "scored_before": 2182,
+      "scored_after": 2181,
+      "collisions": 1807,
+      "applied_to": "full file"
+    }
+  ],
+  "items_kept": 734,
+  "items_scored": 221,
+  "score_run_dir": "eval",
+  "score_items_scored": 2181,
+  "score_pool": 39451,
+  "score_splits": {
+    "train_cognate": 221,
+    "train_other": 154,
+    "unseen": 1807
+  }
+}
