@@ -125,12 +125,13 @@ def array_ids(spec):
     """Slurm's ArrayTaskId, '246' or '1-241:5,250%4', -> [task numbers] (the %throttle is dropped).
 
     Slurm shortens a long list to SLURM_BITSTR_LEN characters and ends it with '...' ('281,286,...,346,351,...', 2026-11-23). queue() asks for
-    the whole list, but if one is shortened anyway, the cut piece is skipped instead of failing."""
+    the whole list; if one is shortened anyway, this stops rather than count part of it: the tasks after the cut would look unsubmitted, and
+    submitting them again would start a second job in the same run folder, which the first deletes on start."""
+    if '.' in spec:
+        raise RuntimeError(f"Slurm cut a job array's task list short ({spec}); not counting the queue from it. Is SLURM_BITSTR_LEN=0 honoured?")
     ids = set()
     for part in spec.split('%')[0].split(','):
         span, _, step = part.strip().partition(':')
-        if '.' in part:
-            continue
         if span:
             lo, _, hi = span.partition('-')
             ids.update(range(int(lo), int(hi or lo) + 1, int(step or 1)))
