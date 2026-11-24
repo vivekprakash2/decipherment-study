@@ -1,0 +1,42 @@
+{
+  "dataset": "rel_noiseless",
+  "cell": "known_fin",
+  "axis": "relatedness",
+  "params": "known=fin",
+  "level": 4.0,
+  "seed": 4,
+  "seconds": 103,
+  "gpu": "NVIDIA A40",
+  "code_commit": "8d5cd7c",
+  "code_version": "a562d3c2",
+  "corruption": [],
+  "training_pairs": 250,
+  "methods": {
+    "neurodecipher": {
+      "n_scored": 717,
+      "n_dropped": 0,
+      "n_pool": 4232,
+      "A@1": 0.0,
+      "A@10": 0.005578800557880056,
+      "MRR": 0.0010615217728188438,
+      "floor_A@10": 0.00236294896030247,
+      "A@1_train_cognate": 0.0,
+      "A@1_train_other": 0.0,
+      "A@1_unseen": 0.0,
+      "old_protocol_A@1": 0.0
+    },
+    "edit_distance": {
+      "n_scored": 717,
+      "n_dropped": 0,
+      "n_pool": 4232,
+      "A@1": 0.0,
+      "A@10": 0.002789400278940028,
+      "MRR": 0.0003293041995970866,
+      "floor_A@10": 0.00236294896030247,
+      "A@1_train_cognate": 0.0,
+      "A@1_train_other": 0.0,
+      "A@1_unseen": 0.0,
+      "distance": "levenshtein"
+    }
+  }
+}
