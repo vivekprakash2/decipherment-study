@@ -1,0 +1,53 @@
+{
+  "dataset": "uga_noisy",
+  "cell": "sign_one_to_many_0.25",
+  "axis": "sign_values",
+  "params": "mode=one_to_many,fraction=0.25",
+  "level": 0.25,
+  "seed": 4,
+  "seconds": 926,
+  "gpu": "NVIDIA A40",
+  "code_commit": "33e0e26",
+  "code_version": "a562d3c2",
+  "corruption": [
+    {
+      "axis": "sign_values",
+      "mode": "one_to_many",
+      "fraction": 0.25,
+      "seed": 4,
+      "inventory_before": 30,
+      "inventory_after": 38,
+      "collisions": 0,
+      "applied_to": "full file"
+    }
+  ],
+  "training_pairs": 221,
+  "methods": {
+    "neurodecipher": {
+      "n_scored": 2182,
+      "n_dropped": 0,
+      "n_pool": 39451,
+      "A@1": 0.5320806599450045,
+      "A@10": 0.6989000916590284,
+      "MRR": 0.587587112449624,
+      "floor_A@10": 0.00033837224342478443,
+      "A@1_train_cognate": 0.5972850678733032,
+      "A@1_train_other": 0.487012987012987,
+      "A@1_unseen": 0.5279468732706143,
+      "old_protocol_A@1": 0.6334841628959276
+    },
+    "edit_distance": {
+      "n_scored": 2182,
+      "n_dropped": 0,
+      "n_pool": 39451,
+      "A@1": 0.0009165902841429881,
+      "A@10": 0.005041246562786435,
+      "MRR": 0.0016822341524449684,
+      "floor_A@10": 0.00033837224342478443,
+      "A@1_train_cognate": 0.0,
+      "A@1_train_other": 0.0,
+      "A@1_unseen": 0.0011068068622025456,
+      "distance": "levenshtein"
+    }
+  }
+}
