@@ -4,36 +4,44 @@
     python3 scripts/make_segmentation_grid.py
     python3 scripts/make_segmentation_grid.py --max-chunk-chars 400   # withhold longer chunks; record the cap in every row
 
-Two texts (Ugaritic running text, Gothic lemma running text) x Luo et al. (2021)'s whitespace ratios (keep 100, 75, 50, 25,
-0% of the spaces) x seeds 1 to 5 = 50 runs. Seed changes fastest, then the ratio, then the text, so tasks 0-24 are Ugaritic
-and 25-49 are Gothic. Task 20 is Ugaritic with no spaces kept, seed 1. The level that also removes line breaks is not a row:
-chunks there are thousands of characters, and the proposal's rule is that a method which cannot take the input fails at that
-severity. Raising the seed count later does not rebuild the grid: scripts/segmentation_runs.py --max-seed 5 submits the rows
-that are already here.
+80 runs, seed changing fastest. Tasks 0-24 are Ugaritic running text at every whitespace ratio (keep 100, 75, 50, 25, 0% of
+the spaces) and tasks 25-29 are Gothic lemma text fully segmented: the same 30 rows as before, kept so a job already queued
+still reads its row. Gothic below 100% spacing is not an all-chunk row; that training list is almost entirely words with no
+cognate, and the 100% cell scored at chance. Tasks 30-54 and 55-79 repeat both texts as the gold-chunk versions
+(uga_text_gold, got_text_lemma_gold): the job trains only on chunk types that contain a cognate. Task 20 is Ugaritic with no
+spaces kept, seed 1. The level that also removes line breaks is not a row. Raising the seed count later does not rebuild
+the grid: scripts/segmentation_runs.py --max-seed 5 submits the rows that are already here.
 """
 import argparse
 from pathlib import Path
 
 COLUMNS = ('task', 'version', 'cell', 'ratio', 'level', 'seed', 'text', 'known_vocab', 'max_chunk_chars')
 TEXT = 'data/raw/text'
-VERSIONS = (
-    ('uga_text', 'uga_text.jsonl', 'uga_text.known.txt'),
-    ('got_text_lemma', 'got_text.lemma.jsonl', 'got_text.lemma.known.txt'),
-)
 # Labels stay stable in run names (1.0, not 1). The same string is the cell, the ratio and the level.
 RATIOS = (('1.0', 'seg_ratio_1.0'), ('0.75', 'seg_ratio_0.75'), ('0.5', 'seg_ratio_0.5'), ('0.25', 'seg_ratio_0.25'), ('0.0', 'seg_ratio_0.0'))
 SEEDS = (1, 2, 3, 4, 5)
 
 
-def rows(max_chunk_chars=0):
-    task = 0
+def _block(version, text, known, ratios, max_chunk_chars, task):
     out = []
-    for version, text, known in VERSIONS:
-        for ratio, cell in RATIOS:
-            for seed in SEEDS:
-                out.append({'task': str(task), 'version': version, 'cell': cell, 'ratio': ratio, 'level': ratio, 'seed': str(seed),
-                            'text': f'{TEXT}/{text}', 'known_vocab': f'{TEXT}/{known}', 'max_chunk_chars': str(max_chunk_chars)})
-                task += 1
+    for ratio, cell in ratios:
+        for seed in SEEDS:
+            out.append({'task': str(task), 'version': version, 'cell': cell, 'ratio': ratio, 'level': ratio, 'seed': str(seed),
+                        'text': f'{TEXT}/{text}', 'known_vocab': f'{TEXT}/{known}', 'max_chunk_chars': str(max_chunk_chars)})
+            task += 1
+    return out, task
+
+
+def rows(max_chunk_chars=0):
+    """Tasks 0-29 match the grid that was already submitted. The gold-chunk versions follow."""
+    out, task = _block('uga_text', 'uga_text.jsonl', 'uga_text.known.txt', RATIOS, max_chunk_chars, 0)
+    # Gothic all-chunk is kept only at full segmentation: the reported floor. The lower ratios are not rows.
+    more, task = _block('got_text_lemma', 'got_text.lemma.jsonl', 'got_text.lemma.known.txt', RATIOS[:1], max_chunk_chars, task)
+    out += more
+    for version, text, known in (('uga_text_gold', 'uga_text.jsonl', 'uga_text.known.txt'),
+                                 ('got_text_lemma_gold', 'got_text.lemma.jsonl', 'got_text.lemma.known.txt')):
+        more, task = _block(version, text, known, RATIOS, max_chunk_chars, task)
+        out += more
     return out
 
 

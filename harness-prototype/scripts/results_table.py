@@ -14,7 +14,8 @@ Reads results/<sweep>/<run>/result.json and the evaluation files next to it (scr
     initial_share                                       segmentation only: share of gold tokens that start their chunk (the most the headline can score)
     words_changed                                       share of scored words whose form the corruption changed (erased words count
                                                         as changed): one x-axis shared by sign values and damage, whose own levels
-                                                        count different things (D44)
+                                                        count different things (D44). For segmentation, the share of gold tokens
+                                                        that no longer stand as a chunk of their own
     training_pairs                                      training words with a cognate after corruption: the shared x-axis of size
     seconds, gpu, code_version, code_commit
 
@@ -68,15 +69,18 @@ def rows_of(sweep, run):
     version = result.get('dataset', '')
     language = 'ugaritic' if version.startswith('uga') else 'gothic'
     if result.get('axis') == 'segmentation':
-        noise = 'text'   # running text, not the noisy or noiseless word-list files
+        # text_gold trains only on chunk types that contain a cognate; text trains on every chunk type.
+        noise = 'text_gold' if version.endswith('_gold') else 'text'
+        changed = result.get('words_changed')
     else:
         noise = 'noiseless' if 'noiseless' in version else 'pairs866' if 'pairs866' in version else 'noisy'
+        changed = words_changed(run)
     params = result.get('params', '')
     known = params.split('=', 1)[1] if params.startswith('known=') else KNOWN[language]
     base = {'sweep': sweep, 'run': run.name, 'version': version, 'language': language, 'noise': noise, 'known': known,
             'axis': result.get('axis'), 'cell': result.get('cell'), 'params': params, 'level': result.get('level'), 'seed': result.get('seed'),
             'initial_share': result.get('initial_share', ''),
-            'words_changed': words_changed(run), 'training_pairs': result.get('training_pairs'),
+            'words_changed': changed, 'training_pairs': result.get('training_pairs'),
             'seconds': result.get('seconds'), 'gpu': result.get('gpu'), 'code_version': result.get('code_version', ''),
             'code_commit': result.get('code_commit', '')}
     out = []

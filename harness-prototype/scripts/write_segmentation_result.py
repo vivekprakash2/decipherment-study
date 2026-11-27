@@ -2,15 +2,18 @@
 """Write result.json for one segmentation run and copy its small files into results/segmentation/<name>/ (slurm/segmentation.sbatch).
 
     python3 scripts/write_segmentation_result.py RUN DEST VERSION CELL PARAMS LEVEL SEED SECONDS [--force]
+    python3 scripts/write_segmentation_result.py backfill [--results results/segmentation] [--runs runs/segmentation]
 
 result.json follows the NeuroDecipher results (scripts/write_result_json.py) where it can, so scripts/results_table.py reads both.
 `methods.neurodecipher` and `methods.edit_distance` hold the headline scores, which are A@1, A@10 and MRR over every gold token under
 the chunk-initial rule. Beside those: any_A@1, any_A@10 and any_MRR (the same tokens, credited wherever they sit in the chunk) and
 type_A@1, type_A@10 (the word-list score of the chunk types, from harness.cli evaluate). initial_share is the share of gold tokens
-that start a chunk, which is the most the headline rule can score. segmentation_version is a hash of the three files a segmentation
-run executes (harness/text_wordlist.py, slurm/segmentation.sbatch, slurm/segmentation_grid.tsv), "-edited" when the run used local
-changes; code_version is the NeuroDecipher code version of the same clone. result.json is written last, so a folder without it is
-incomplete. An existing result is not overwritten unless --force.
+that start a chunk, which is the most the headline rule can score. words_changed is the share of gold tokens that no longer stand as a
+chunk of their own, the segmentation entry of the x-axis shared with sign values and damage (D44). `backfill` adds words_changed to
+results written before it existed, from the run folder each came from; nothing else in result.json changes. segmentation_version is
+a hash of the three files a segmentation run executes (harness/text_wordlist.py, slurm/segmentation.sbatch,
+slurm/segmentation_grid.tsv), "-edited" when the run used local changes; code_version is the NeuroDecipher code version of the same
+clone. result.json is written last, so a folder without it is incomplete. An existing result is not overwritten unless --force.
 """
 import argparse
 import gzip
@@ -24,7 +27,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from harness.text_wordlist import token_table  # noqa: E402
+from harness.text_wordlist import run_words_changed, token_table  # noqa: E402
 
 # What a segmentation run executes, and the word-list sweeps do not. Hashed on their own so adding them does not relabel other results.
 SEG_CODE = ('harness/text_wordlist.py', 'slurm/segmentation.sbatch', 'slurm/segmentation_grid.tsv')
@@ -80,13 +83,43 @@ def build(run, version, cell, params, level, seed, seconds, gpu='unknown', commi
         'dataset': version, 'cell': cell, 'axis': 'segmentation', 'params': params, 'level': float(level), 'seed': int(seed),
         'seconds': int(seconds), 'gpu': gpu, 'code_commit': commit, 'code_version': code_version, 'segmentation_version': seg_version,
         'corruption': manifest.get('axes', []), 'training_pairs': manifest.get('items_scored'),
-        'initial_share': manifest.get('initial_share'), 'realized_ratio': manifest.get('realized_ratio'),
+        'initial_share': manifest.get('initial_share'),
+        'words_changed': manifest['words_changed'] if 'words_changed' in manifest else run_words_changed(run),
+        'realized_ratio': manifest.get('realized_ratio'),
         'chunks': manifest.get('chunks'), 'mean_chunk_chars': manifest.get('mean_chunk_chars'),
-        'max_chunk_chars': manifest.get('max_chunk_chars'), 'methods': methods,
+        'max_chunk_chars': manifest.get('max_chunk_chars'), 'gold_chunks_only': manifest.get('gold_chunks_only', False),
+        'items': manifest.get('items'), 'methods': methods,
     }
 
 
+def backfill(argv):
+    """Add words_changed to every result that lacks it, from runs/segmentation/<name>/. Returns 1 if some could not be filled."""
+    ap = argparse.ArgumentParser(prog='write_segmentation_result.py backfill')
+    ap.add_argument('--results', default=str(ROOT / 'results' / 'segmentation'))
+    ap.add_argument('--runs', default=str(ROOT / 'runs' / 'segmentation'))
+    args = ap.parse_args(argv)
+    filled, missing = 0, []
+    for path in sorted(Path(args.results).glob('*/result.json')):
+        result = json.loads(path.read_text(encoding='utf8'))
+        if result.get('words_changed') is not None:
+            continue
+        value = run_words_changed(Path(args.runs) / path.parent.name)
+        if value is None:
+            missing.append(path.parent.name)
+            continue
+        result['words_changed'] = value
+        path.write_text(json.dumps(result, indent=2, ensure_ascii=False) + '\n', encoding='utf8')
+        filled += 1
+    print(f'words_changed added to {filled} results')
+    for name in missing:
+        print(f'  no run folder with chunks.tsv and tokens.tsv for {name}', file=sys.stderr)
+    return 1 if missing else 0
+
+
 def main(argv=None):
+    argv = sys.argv[1:] if argv is None else list(argv)
+    if argv[:1] == ['backfill']:
+        return backfill(argv[1:])
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('run')
     ap.add_argument('dest')

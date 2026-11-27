@@ -3,6 +3,7 @@
 #
 #   bash scripts/push_results.sh                 # commit results/ and push to main
 #   BRANCH=results-vivek bash scripts/push_results.sh   # push to a branch of your own instead (then open a pull request)
+#   BASE=segmentation BRANCH=segmentation bash scripts/push_results.sh   # stay on this branch; do not land it on main
 #
 # Only results/ is committed, whatever else is changed in your clone. Every run has its own folder, so nobody else's push touches your files
 # and the rebase before the push cannot conflict. It is safe to run again: it commits only what is new.
@@ -16,6 +17,6 @@ git add results/
 if git diff --cached --quiet -- results/; then echo "no new results to commit"; exit 0; fi
 n=$(git diff --cached --name-only --diff-filter=AM -- results/ | grep -c '/result.json$' || true)
 git commit -m "Add ${n} run results from ${USER}" -- results/
-git pull --rebase --autostash origin main
+git pull --rebase --autostash origin "${BASE:-main}"
 git push origin "HEAD:${BRANCH:-main}"
 echo "pushed ${n} results to ${BRANCH:-main}"

@@ -4,6 +4,8 @@
     python3 scripts/segmentation_runs.py status                         # seeds 1-3: finished, in the queue, missing
     python3 scripts/segmentation_runs.py submit [--dry-run]             # submit the missing ones, as many as the queue allows
     python3 scripts/segmentation_runs.py submit --gres gpu:v100:1       # when no A40 is free
+    python3 scripts/segmentation_runs.py submit --account coc --gres gpu:1 \\
+        --constraint 'gpu-a40|gpu-a100|gpu-rtx6000|gpu-v100' --time 03:00:00
     python3 scripts/segmentation_runs.py submit --max-seed 5            # add seeds 4 and 5 once 1-3 look right; the grid is unchanged
     python3 scripts/segmentation_runs.py status --tasks 0-2             # one slice of the grid
 
@@ -15,6 +17,7 @@ cap, and a run already in results/ is skipped.
 import argparse
 import importlib.util
 import json
+import shlex
 import subprocess
 import sys
 from pathlib import Path
@@ -76,7 +79,10 @@ def main(argv=None):
     ap.add_argument('--max-seed', type=int, default=3, help='submit seeds 1..N (default 3; 5 is the whole grid)')
     ap.add_argument('--tasks', help='only these grid tasks, as a Slurm array (e.g. 0-2 or 20,45)')
     ap.add_argument('--limit', type=int, default=50, help='jobs allowed in the queue at once (default 50 on PACE-ICE)')
-    ap.add_argument('--gres', help='another GPU type, for example gpu:v100:1 when no A40 is free')
+    ap.add_argument('--account', help='Slurm account, overriding the cse account in the job script (coc on this login)')
+    ap.add_argument('--constraint', help='node features, for example gpu-a40|gpu-a100|gpu-rtx6000|gpu-v100')
+    ap.add_argument('--time', help='time limit, overriding the 4 hours in the job script (for example 03:00:00)')
+    ap.add_argument('--gres', help='GPU request, overriding gpu:a40:1 (gpu:1 with --constraint, or gpu:v100:1)')
     ap.add_argument('--dry-run', action='store_true', help='print the sbatch command without running it')
     args = ap.parse_args(argv)
     if args.max_seed < 1:
@@ -96,10 +102,12 @@ def main(argv=None):
         return 0
     batch = missing[:room]
     cmd = ['sbatch', f"--array={team.compress([int(r['task']) for r in batch])}", f'--export=ALL,MAX_SEED={args.max_seed}']
-    if args.gres:
-        cmd.append(f'--gres={args.gres}')
+    for flag, value in (('--account', args.account), ('--constraint', args.constraint), ('--gres', args.gres), ('--time', args.time)):
+        if value:
+            cmd.append(f'{flag}={value}')
     cmd.append('slurm/segmentation.sbatch')
-    print(f"{'would run' if args.dry_run else 'running'}: {' '.join(cmd)}   ({len(batch)} runs)")
+    shown = ' '.join(shlex.quote(part) for part in cmd)
+    print(f"{'would run' if args.dry_run else 'running'}: {shown}   ({len(batch)} runs)")
     if not args.dry_run:
         (ROOT / 'runs' / 'slurm').mkdir(parents=True, exist_ok=True)
         subprocess.run(cmd, cwd=ROOT, check=True)

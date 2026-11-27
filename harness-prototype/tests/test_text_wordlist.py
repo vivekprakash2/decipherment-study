@@ -12,7 +12,7 @@ sys.path.insert(0, str(ROOT))
 from harness import evaluate, text  # noqa: E402
 from harness.evaluate import chance_floor  # noqa: E402
 from harness.rundir import read_items  # noqa: E402
-from harness.text_wordlist import build_run, chunk_items, read_chunk_map, score_run, token_table  # noqa: E402
+from harness.text_wordlist import build_run, chunk_items, merged_share, read_chunk_map, score_run, token_table  # noqa: E402
 
 
 def _load(name, relative='scripts'):
@@ -54,6 +54,7 @@ def test_initial_and_any_rules_and_the_scaled_floor(tmp_path):
     assert [it.form for it in read_items(out)['kept']] == ['abcdef', 'ghij', 'klmnop']
     manifest = json.loads((out / 'manifest.json').read_text())
     assert manifest['initial_share'] == 2 / 5          # ab and kl start their chunk; the cap is not involved
+    assert manifest['words_changed'] == 1.0            # no gold token is a chunk of its own once every space is gone
     assert manifest['chunks_withheld'] == 0 and manifest['axes'][0]['join_lines'] is False
     pred = out / 'nd_preds.tsv'
     pred.write_text('0\tab\tzz\tcde\n1\tij\n2\top\n')
@@ -73,6 +74,32 @@ def test_initial_and_any_rules_and_the_scaled_floor(tmp_path):
     assert token_table(out)[1].split('\t')[7:9] == ['1', 'ab']   # token ab, the first gold token
 
 
+def test_gold_chunks_only_drops_strings_with_no_gold_and_the_score_stays(tmp_path):
+    ds = make_dataset()
+    every = build_run(ds, 1.0, 0, tmp_path / 'every')
+    gold = build_run(ds, 1.0, 0, tmp_path / 'gold', gold_only=True)
+    assert [it.form for it in read_items(every)['kept']] == ['ab', 'cde', 'f', 'gh', 'ij', 'kl', 'mn', 'op']
+    assert [it.form for it in read_items(gold)['kept']] == ['ab', 'cde', 'ij', 'kl', 'op']
+    manifest = json.loads((gold / 'manifest.json').read_text())
+    assert manifest['gold_chunks_only'] is True and manifest['chunks_no_gold'] == 3 and manifest['items'] == 5
+    assert manifest['initial_share'] == json.loads((every / 'manifest.json').read_text())['initial_share'] == 1.0
+    assert manifest['words_changed'] == 0.0            # fully segmented: every gold token is its own chunk
+    # f, gh and mn have no gold, so leaving them out of the training list does not change a token's score.
+    for run in (every, gold):
+        lines = [f'{it.id}\t{it.form}' for it in read_items(run)['kept']]
+        (run / 'nd_preds.tsv').write_text('\n'.join(lines) + '\n')
+    assert score_run(gold, gold / 'nd_preds.tsv', 'initial')['A@1'] == score_run(every, every / 'nd_preds.tsv', 'initial')['A@1'] == 1.0
+    assert read_chunk_map(gold)[2] is None   # the chunk "f" is not an item
+
+
+def test_words_changed_counts_gold_tokens_merged_with_a_neighbour():
+    tokens = [text.Token(0, 0, 0, 2, 'ab', frozenset({'ab'})), text.Token(1, 1, 0, 2, 'cd', frozenset({'cd'})),
+              text.Token(2, 1, 2, 4, 'ef', frozenset({'ef'}))]
+    assert merged_share(['ab', 'cdef'], tokens) == 2 / 3   # cd and ef now sit in "cdef"; ab still stands alone
+    assert merged_share({0: 'ab', 1: 'cdef'}, tokens) == 2 / 3
+    assert merged_share([], []) == 0.0
+
+
 def test_long_chunks_are_withheld_and_their_tokens_are_misses(tmp_path):
     out = build_run(make_dataset(), 0.0, 0, tmp_path / 'run', max_chunk_chars=5)   # only ghij (4 letters) is kept
     assert [it.form for it in read_items(out)['kept']] == ['ghij']
@@ -87,19 +114,25 @@ def test_long_chunks_are_withheld_and_their_tokens_are_misses(tmp_path):
     assert chunk_items(['ab', 'abcdef'], [], 5)[1] == [(0, 0, 'ab', False), (1, None, 'abcdef', True)]
 
 
-def test_grid_has_fifty_rows_and_seeds_four_and_five_can_be_added_later():
+def test_grid_keeps_the_submitted_rows_and_adds_the_gold_chunk_versions():
     assert (ROOT / 'slurm' / 'segmentation_grid.tsv').read_text(encoding='utf8') == grid.render()
     rows = grid.rows()
     names = [f"{r['version']}_{r['cell']}_seed{r['seed']}" for r in rows]
-    assert len(names) == len(set(names)) == 50
-    assert [int(r['task']) for r in rows] == list(range(50))
+    assert len(names) == len(set(names)) == 80
+    assert [int(r['task']) for r in rows] == list(range(80))
     assert rows[0]['version'] == 'uga_text' and rows[0]['cell'] == 'seg_ratio_1.0' and rows[0]['seed'] == '1'
     assert rows[20]['version'] == 'uga_text' and rows[20]['ratio'] == '0.0' and rows[20]['seed'] == '1'
-    assert rows[25]['version'] == 'got_text_lemma' and rows[25]['seed'] == '1'
+    # Tasks 0-29 are the rows already submitted: all of Ugaritic, then Gothic only at full segmentation.
+    assert [r['version'] for r in rows[:25]] == ['uga_text'] * 25
+    assert [(r['version'], r['ratio'], r['seed']) for r in rows[25:30]] == [
+        ('got_text_lemma', '1.0', seed) for seed in ('1', '2', '3', '4', '5')]
+    assert rows[30]['version'] == 'uga_text_gold' and rows[30]['task'] == '30' and rows[54]['ratio'] == '0.0'
+    assert rows[55]['version'] == 'got_text_lemma_gold' and rows[79]['ratio'] == '0.0' and rows[79]['seed'] == '5'
+    assert not any(r['version'] == 'got_text_lemma' and r['ratio'] != '1.0' for r in rows)
     assert {r['seed'] for r in rows} == {'1', '2', '3', '4', '5'}
-    assert len(runs.select(rows, 3, None)) == 30
+    assert len(runs.select(rows, 3, None)) == 48
     assert {r['seed'] for r in runs.select(rows, 3, None)} == {'1', '2', '3'}
-    assert len(runs.select(rows, 5, None)) == 50
+    assert len(runs.select(rows, 5, None)) == 80
     assert [r['task'] for r in runs.select(rows, 5, '20,45')] == ['20', '45']
 
 
@@ -118,6 +151,7 @@ def test_result_writer_publishes_both_rules_and_does_not_overwrite(tmp_path):
     code = writer.main([str(run), str(dest), 'uga_text', 'seg_ratio_0.0', 'ratio=0.0', '0.0', '1', '12'])
     result = json.loads((dest / 'result.json').read_text())
     assert code == 0 and result['axis'] == 'segmentation' and result['level'] == 0.0 and result['initial_share'] == 2 / 5
+    assert result['gold_chunks_only'] is False and result['items'] == 3 and result['words_changed'] == 1.0
     assert result['methods']['neurodecipher']['A@1'] == 1 / 5
     assert result['methods']['neurodecipher']['any_A@1'] == 3 / 5
     assert result['methods']['neurodecipher']['type_A@1'] == 1.0
@@ -128,9 +162,27 @@ def test_result_writer_publishes_both_rules_and_does_not_overwrite(tmp_path):
     words = list(csv.DictReader(gzip.open(dest / 'words.tsv.gz', 'rt', encoding='utf8'), delimiter='\t'))
     assert words[0]['form'] == 'ab' and words[0]['nd_rank'] == '1' and words[3]['withheld'] == '0'
     rows = table.rows_of('segmentation', dest)
-    assert [(r['method'], r['language'], r['noise'], r['A@1'], r['any_A@1'], r['type_A@1'], r['initial_share']) for r in rows] == [
-        ('neurodecipher', 'ugaritic', 'text', 1 / 5, 3 / 5, 1.0, 2 / 5),
-        ('edit_distance', 'ugaritic', 'text', 2 / 5, 3 / 5, 1.0, 2 / 5)]
+    assert [(r['method'], r['language'], r['noise'], r['A@1'], r['any_A@1'], r['type_A@1'], r['initial_share'], r['words_changed'])
+            for r in rows] == [
+        ('neurodecipher', 'ugaritic', 'text', 1 / 5, 3 / 5, 1.0, 2 / 5, 1.0),
+        ('edit_distance', 'ugaritic', 'text', 2 / 5, 3 / 5, 1.0, 2 / 5, 1.0)]
+    result['dataset'] = 'uga_text_gold'
+    (dest / 'result.json').write_text(json.dumps(result))
+    assert table.rows_of('segmentation', dest)[0]['noise'] == 'text_gold'
+
+
+def test_backfill_adds_words_changed_to_older_results_from_their_run_folders(tmp_path):
+    results, runs = tmp_path / 'results', tmp_path / 'runs'
+    build_run(make_dataset(), 0.0, 0, runs / 'old_ratio_0.0')
+    build_run(make_dataset(), 1.0, 0, runs / 'old_ratio_1.0')
+    for name, extra in (('old_ratio_0.0', {}), ('old_ratio_1.0', {}), ('new', {'words_changed': 0.25}), ('orphan', {})):
+        (results / name).mkdir(parents=True)
+        (results / name / 'result.json').write_text(json.dumps({'axis': 'segmentation', 'seed': 1, **extra}))
+    assert writer.main(['backfill', '--results', str(results), '--runs', str(runs)]) == 1   # orphan has no run folder
+    read = {name: json.loads((results / name / 'result.json').read_text()) for name in ('old_ratio_0.0', 'old_ratio_1.0', 'new', 'orphan')}
+    assert read['old_ratio_0.0'] == {'axis': 'segmentation', 'seed': 1, 'words_changed': 1.0}
+    assert read['old_ratio_1.0']['words_changed'] == 0.0
+    assert read['new']['words_changed'] == 0.25 and 'words_changed' not in read['orphan']
 
 
 def test_figures_keep_each_text_on_its_own_panel(tmp_path):
@@ -157,6 +209,15 @@ def test_figures_keep_each_text_on_its_own_panel(tmp_path):
                 'edit_distance': {'A@1': 0.5, 'A@10': 0.6, 'MRR': 0.55, 'floor_A@10': 0.01, 'any_A@1': 0.55}}}))
     assert plot.segmentation_nd_figure(plt, plot.summ.load([tmp_path / 'results']), tmp_path / 'segmentation_nd')
     assert (tmp_path / 'segmentation.png').exists() and (tmp_path / 'segmentation_nd.pdf').exists()
+
+
+def test_runner_dry_run_passes_the_account_the_constraint_and_the_time(capsys):
+    code = runs.main(['submit', '--dry-run', '--max-seed', '1', '--tasks', '30',
+                      '--account', 'coc', '--constraint', 'gpu-a40|gpu-a100', '--time', '03:00:00'])
+    out = capsys.readouterr().out
+    assert code == 0
+    assert '--account=coc' in out and '--constraint=gpu-a40|gpu-a100' in out and '--time=03:00:00' in out
+    assert 'slurm/segmentation.sbatch' in out
 
 
 def test_segmentation_files_do_not_change_the_team_code_version():

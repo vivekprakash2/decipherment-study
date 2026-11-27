@@ -163,7 +163,7 @@ def sign_figure(plt, cells, methods, metric, out):
 
 def _panels(grouped):
     """Dataset names in a stable order: Ugaritic, then Gothic, then anything else alphabetically."""
-    order = ['ugaritic_text', 'gothic_text_lemma', 'uga_text', 'got_text_lemma']
+    order = ['ugaritic_text', 'gothic_text_lemma', 'uga_text', 'uga_text_gold', 'got_text_lemma', 'got_text_lemma_gold']
     return [name for name in order if name in grouped] + sorted(set(grouped) - set(order))
 
 

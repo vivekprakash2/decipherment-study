@@ -2,6 +2,7 @@
 
     python -m harness.text_wordlist build --text uga_text.jsonl --known-vocab uga_text.known.txt \\
         --lost uga --known heb --ratio 0.5 --seed 1 --out runs/segmentation/uga_text_seg_ratio_0.5_seed1
+    python -m harness.text_wordlist build ... --gold-chunks-only   # train only on chunks that contain a cognate
     python -m harness.text_wordlist score --run-dir runs/segmentation/uga_text_seg_ratio_0.5_seed1 \\
         --pred runs/segmentation/uga_text_seg_ratio_0.5_seed1/nd_preds.tsv --rule initial --json
 
@@ -17,6 +18,9 @@ is as close as a word-list prediction can come to Luo et al. (2021)'s rule that 
 `--rule any` counts a token wherever it sits in the chunk. Both are scored; `initial` is the headline. A
 chunk longer than `--max-chunk-chars` (0 means no cap) is withheld from the method and its tokens are misses
 under both rules. The chance floor is scaled by the share of tokens that can score, as in `harness/evaluate.py`.
+
+`words_changed` in the manifest is the share of gold tokens that no longer stand as a chunk of their own, so the
+method sees them in a different form. It is the segmentation entry of the x-axis the other axes share (D44).
 """
 from __future__ import annotations
 
@@ -34,9 +38,13 @@ from .text import read_text_dataset, read_tokens, segment
 RULES = ('initial', 'any')
 
 
-def chunk_items(chunks: List[str], tokens, max_chunk_chars: int) -> Tuple[List[Item], List[Tuple[int, Optional[int], str, bool]]]:
+def chunk_items(chunks: List[str], tokens, max_chunk_chars: int, gold_only: bool = False) -> Tuple[List[Item], List[Tuple[int, Optional[int], str, bool]]]:
     """One item per distinct chunk string, in order of first appearance. A chunk longer than `max_chunk_chars`
     (when that is positive) is withheld: it gets no item, and every gold token inside it is a miss.
+
+    With `gold_only`, a chunk string whose tokens have no gold between them is left out of the training list the
+    same way (no item). It holds no gold token, so the score and its denominator do not change. A string kept once
+    with gold stays, including later copies of it that happen to carry none.
 
     Returns (items, rows) where each row is (chunk id, item id or None, text, withheld). The gold of an item is
     the union of the gold of the tokens in every kept chunk with that string.
@@ -58,9 +66,11 @@ def chunk_items(chunks: List[str], tokens, max_chunk_chars: int) -> Tuple[List[I
         for token in by_chunk[i]:
             gold[chunk] |= set(token.gold)
         rows.append((i, None, chunk, False))
+    if gold_only:
+        order = [form for form in order if gold[form]]
     index = {form: n for n, form in enumerate(order)}
     items = [Item(n, form, form, frozenset(gold[form])) for n, form in enumerate(order)]
-    rows = [(i, None if withheld else index[text], text, withheld) for i, _, text, withheld in rows]
+    rows = [(i, None if withheld or text not in index else index[text], text, withheld) for i, _, text, withheld in rows]
     return items, rows
 
 
@@ -71,19 +81,45 @@ def initial_share(tokens) -> float:
     return sum(token.start == 0 for token in tokens) / len(tokens)
 
 
-def build_run(ds, ratio: float, seed: int, out_dir, max_chunk_chars: int = 0) -> Path:
-    """Write a word-list run directory for one segmentation level, plus `chunks.tsv` and `tokens.tsv`."""
+def merged_share(chunks, tokens) -> float:
+    """The share of gold tokens whose chunk is more than the token itself: the words whose form the method sees changed.
+    `chunks` maps a chunk id to its text (a list or a dict)."""
+    if not tokens:
+        return 0.0
+    return sum(chunks[token.chunk] != token.form for token in tokens) / len(tokens)
+
+
+def run_words_changed(run_dir) -> Optional[float]:
+    """`merged_share` from a run directory's chunks.tsv and tokens.tsv, or None if they are missing."""
+    run = Path(run_dir)
+    if not (run / 'chunks.tsv').exists() or not (run / 'tokens.tsv').exists():
+        return None
+    texts = {}
+    for line in (run / 'chunks.tsv').read_text(encoding='utf8').splitlines()[1:]:
+        if line:
+            chunk, _item, text = line.split('\t', 2)
+            texts[int(chunk)] = text
+    return merged_share(texts, read_tokens(run))
+
+
+def build_run(ds, ratio: float, seed: int, out_dir, max_chunk_chars: int = 0, gold_only: bool = False) -> Path:
+    """Write a word-list run directory for one segmentation level, plus `chunks.tsv` and `tokens.tsv`.
+
+    `gold_only` trains on chunk types that contain a gold token (the noiseless setting). The default keeps every
+    chunk type, which is the run already queued.
+    """
     chunks, tokens, seg_stats = segment(ds, ratio, False, seed)
-    items, rows = chunk_items(chunks, tokens, max_chunk_chars)
+    items, rows = chunk_items(chunks, tokens, max_chunk_chars, gold_only)
     withheld = sum(is_withheld for *_, is_withheld in rows)
+    no_gold = sum(item is None and not is_withheld for _, item, _, is_withheld in rows)
     stats = {
         'axis': 'segmentation', 'ratio': ratio, 'join_lines': False, 'seed': seed,
-        'max_chunk_chars': max_chunk_chars,
+        'max_chunk_chars': max_chunk_chars, 'gold_chunks_only': gold_only,
         'boundaries': seg_stats['boundaries'], 'boundaries_kept': seg_stats['boundaries_kept'],
         'realized_ratio': seg_stats['realized_ratio'], 'chunks': seg_stats['chunks'],
-        'chunks_withheld': withheld, 'items': len(items),
+        'chunks_withheld': withheld, 'chunks_no_gold': no_gold, 'items': len(items),
         'mean_chunk_chars': seg_stats['mean_chunk_chars'], 'scored_tokens': len(tokens),
-        'initial_share': initial_share(tokens),
+        'initial_share': initial_share(tokens), 'words_changed': merged_share(chunks, tokens),
     }
     wordlist = Dataset(ds.lost_lang, ds.known_lang, items, list(ds.known_vocab), meta=dict(ds.meta))
     out = write_run(wordlist, wordlist, [stats], out_dir)
@@ -96,7 +132,8 @@ def build_run(ds, ratio: float, seed: int, out_dir, max_chunk_chars: int = 0) ->
         for token in tokens:
             f.write(f'{token.id}\t{token.chunk}\t{token.start}\t{token.end}\t{token.form}\t{"|".join(sorted(token.gold))}\n')
     manifest = json.loads((out / 'manifest.json').read_text(encoding='utf8'))
-    for key in ('initial_share', 'realized_ratio', 'chunks', 'mean_chunk_chars', 'max_chunk_chars', 'chunks_withheld', 'items'):
+    for key in ('initial_share', 'words_changed', 'realized_ratio', 'chunks', 'mean_chunk_chars', 'max_chunk_chars',
+                'chunks_withheld', 'chunks_no_gold', 'gold_chunks_only', 'items'):
         manifest[key] = stats[key]
     (out / 'manifest.json').write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + '\n', encoding='utf8')
     return out
@@ -195,6 +232,8 @@ def main(argv=None):
     b.add_argument('--ratio', type=float, required=True, help='fraction of word boundaries kept (1 = fully segmented, 0 = no spaces)')
     b.add_argument('--seed', type=int, default=0)
     b.add_argument('--max-chunk-chars', type=int, default=0, help='withhold chunks longer than this (0 = no cap); their tokens count as misses')
+    b.add_argument('--gold-chunks-only', action='store_true',
+                   help='train only on chunk types that contain a gold token; the score is unchanged')
     b.add_argument('--out', required=True)
 
     s = sub.add_parser('score', help='score a word-list ranking over the gold tokens of a segmentation run')
@@ -206,7 +245,7 @@ def main(argv=None):
 
     if args.cmd == 'build':
         ds = read_text_dataset(args.text, args.known_vocab, args.lost, args.known)
-        out = build_run(ds, args.ratio, args.seed, args.out, args.max_chunk_chars)
+        out = build_run(ds, args.ratio, args.seed, args.out, args.max_chunk_chars, args.gold_chunks_only)
         manifest = json.loads((out / 'manifest.json').read_text(encoding='utf8'))
         print(f"wrote {out}  chunks={manifest['chunks']} items={manifest['items']} scored_tokens={manifest['axes'][0]['scored_tokens']} "
               f"realized_ratio={manifest['realized_ratio']:.3f} mean_chunk_chars={manifest['mean_chunk_chars']:.1f} "

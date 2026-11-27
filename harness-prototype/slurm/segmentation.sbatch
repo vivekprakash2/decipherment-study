@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # Segmentation sweep: remove a fraction of the word boundaries and give the merged chunks to NeuroDecipher as a word list
 # (harness/text_wordlist.py). One run per array task, the rows of slurm/segmentation_grid.tsv (scripts/make_segmentation_grid.py):
-# 50 runs, Ugaritic running text then Gothic lemma text, whitespace ratios 1.0, 0.75, 0.5, 0.25, 0.0, seeds 1 to 5 with the seed
-# changing fastest. Task 0 is Ugaritic fully segmented, seed 1; task 20 is Ugaritic with no spaces, seed 1; tasks 25-49 are Gothic.
+# 80 runs, seed changing fastest. Tasks 0-24 are Ugaritic at every whitespace ratio; tasks 25-29 are Gothic fully segmented
+# (the all-chunk floor). Tasks 30-54 and 55-79 are the gold-chunk versions (uga_text_gold, got_text_lemma_gold): training keeps
+# only chunk types that contain a cognate. Task 0 is Ugaritic fully segmented, seed 1; task 20 is Ugaritic with no spaces, seed 1.
 # The level that also removes line breaks is not run (chunks of thousands of characters); it is reported as a cell the method fails.
 #
 # Each task trains on the chunks and scores the same file (there is no separate full file for running text). NeuroDecipher is told
@@ -51,10 +52,12 @@ IFS=$'\t' read -r _ VERSION CELL RATIO LEVEL SEED TEXT KNOWN_FILE MAX_CHARS <<< 
 if (( SEED > ${MAX_SEED:-5} )); then echo "task $TASK: seed $SEED is above MAX_SEED, skipping"; exit 0; fi
 
 case "$VERSION" in
-  uga_text) LOST=uga; KNOWN_LANG=heb ;;
-  got_text_lemma) LOST=got; KNOWN_LANG=non ;;
+  uga_text|uga_text_gold) LOST=uga; KNOWN_LANG=heb ;;
+  got_text_lemma|got_text_lemma_gold) LOST=got; KNOWN_LANG=non ;;
   *) echo "unknown version $VERSION" >&2; exit 1 ;;
 esac
+GOLD=()
+if [[ "$VERSION" == *_gold ]]; then GOLD=(--gold-chunks-only); fi
 if [[ -n "${TEXT_DIR:-}" ]]; then
   TEXT="${TEXT_DIR}/$(basename "$TEXT")"
   KNOWN_FILE="${TEXT_DIR}/$(basename "$KNOWN_FILE")"
@@ -70,7 +73,7 @@ rm -rf "$RUN"
 echo "task $TASK: $NAME (ratio $RATIO, max_chunk_chars $MAX_CHARS, preset $PRESET), on $(hostname), GPU: $(nvidia-smi --query-gpu=name --format=csv,noheader 2>/dev/null | head -1 || echo none)"
 
 $PY -m harness.text_wordlist build --text "$TEXT" --known-vocab "$KNOWN_FILE" --lost "$LOST" --known "$KNOWN_LANG" \
-  --ratio "$RATIO" --seed "$SEED" --max-chunk-chars "$MAX_CHARS" --out "$RUN"
+  --ratio "$RATIO" --seed "$SEED" --max-chunk-chars "$MAX_CHARS" ${GOLD+"${GOLD[@]}"} --out "$RUN"
 if [[ "${SKIP_NEUROD:-0}" != "1" ]]; then
   $PY adapters/neurodecipher.py --run-dir "$RUN" --pred-out "$RUN/nd_preds.tsv" --preset "$PRESET" --inc auto --gpu 0 --seed "$SEED"
   $PY -m harness.text_wordlist score --run-dir "$RUN" --pred "$RUN/nd_preds.tsv" --rule initial --json > "$RUN/nd_eval.json"
