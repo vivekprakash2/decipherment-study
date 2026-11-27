@@ -1,4 +1,4 @@
-"""One table of every committed run, for analysis and figures: one row per run and method (NeuroDecipher, edit distance).
+"""One table of every committed run, for analysis and figures: one row per run and method (NeuroDecipher, edit distance, BK&K MATCHER).
 
     python3 scripts/results_table.py                              # writes runs/tables/all_runs.csv (not committed; rebuild it any time)
     python3 scripts/results_table.py --out my.csv --sweep d27_sweep --sweep zero_corruption
@@ -14,10 +14,17 @@ Reads results/<sweep>/<run>/result.json and the evaluation files next to it (scr
                                                         count different things (D44)
     training_pairs                                      training words with a cognate after corruption: the shared x-axis of size
     seconds, gpu, code_version, code_commit
+    bkk_version, train_matching_accuracy                BK&K rows only: the adapter's hash, and the paper's own metric (matching on the
+                                                        training file)
 
 The zero-corruption runs are the clean row (level 0) of every curve: filter on version and method, and take axis == "clean" together with the axis
 you plot. results/fullscore holds the clean-cell check of 2026-11-15, the same setting as zero_corruption uga_noisy, so leave it out of curves.
 Per-word results are in results/<sweep>/<run>/words.tsv.gz, for example pandas.read_csv(path, sep='\\t').
+
+BK&K MATCHER runs (results/bkk/<sweep>/<run>/, docs/bkk-matcher.md) come in as method "bkk_matcher" under the sweep and run name of their
+NeuroDecipher twin, so a cell's three methods sit side by side. Only Ugaritic noiseless was run (zero_corruption and d27_sweep). A BK&K run
+corrupts with the same arguments and seed as its twin, so words_changed is read from the twin's words.tsv.gz; gpu is empty (CPU runs), and
+old_* is MATCHER scored on the training file.
 """
 import argparse
 import csv
@@ -33,7 +40,10 @@ KNOWN = {'ugaritic': 'hebrew', 'gothic': 'old_norse'}
 COLUMNS = (['sweep', 'run', 'version', 'language', 'noise', 'known', 'axis', 'cell', 'params', 'level', 'seed', 'method',
             'n_scored', 'n_dropped', 'n_pool', 'A@1', 'A@10', 'MRR', 'floor_A@10']
            + [f'{m}_{s}' for s in SPLITS for m in ('A@1', 'A@10', 'MRR', 'n')]
-           + ['old_A@1', 'old_A@10', 'old_MRR', 'words_changed', 'training_pairs', 'seconds', 'gpu', 'code_version', 'code_commit'])
+           + ['old_A@1', 'old_A@10', 'old_MRR', 'words_changed', 'training_pairs', 'seconds', 'gpu', 'code_version', 'code_commit',
+              'bkk_version', 'train_matching_accuracy'])
+METHODS = (('neurodecipher', 'nd_eval.json', 'nd_eval_train.json'), ('edit_distance', 'edit_eval.json', None))
+BKK = (('bkk_matcher', 'bkk_eval.json', 'bkk_eval_train.json'),)
 
 
 def load(path):
@@ -53,7 +63,8 @@ def words_changed(run):
     return sum(w['kept'] == '0' or w['form'] != w['original'] for w in words) / len(words) if words else None
 
 
-def rows_of(sweep, run):
+def rows_of(sweep, run, methods=METHODS, words=None):
+    """One row per method of the run in folder run; words is the folder whose words.tsv.gz gives words_changed (default: run itself)."""
     result = load(run / 'result.json')
     if not result:
         return []
@@ -64,11 +75,11 @@ def rows_of(sweep, run):
     known = params.split('=', 1)[1] if params.startswith('known=') else KNOWN[language]
     base = {'sweep': sweep, 'run': run.name, 'version': version, 'language': language, 'noise': noise, 'known': known,
             'axis': result.get('axis'), 'cell': result.get('cell'), 'params': params, 'level': result.get('level'), 'seed': result.get('seed'),
-            'words_changed': words_changed(run), 'training_pairs': result.get('training_pairs'),
+            'words_changed': words_changed(words or run), 'training_pairs': result.get('training_pairs'),
             'seconds': result.get('seconds'), 'gpu': result.get('gpu'), 'code_version': result.get('code_version', ''),
-            'code_commit': result.get('code_commit', '')}
+            'code_commit': result.get('code_commit', ''), 'bkk_version': result.get('bkk_version', '')}
     out = []
-    for method, name in (('neurodecipher', 'nd_eval.json'), ('edit_distance', 'edit_eval.json')):
+    for method, name, old_name in methods:
         ev = load(run / name)
         if ev is None:
             continue
@@ -78,7 +89,9 @@ def rows_of(sweep, run):
             for k in ('A@1', 'A@10', 'MRR'):
                 row[f'{k}_{split}'] = s.get(k)
             row[f'n_{split}'] = s.get('n_scored')
-        old = load(run / 'nd_eval_train.json') if method == 'neurodecipher' else None
+        if method == 'bkk_matcher':
+            row['train_matching_accuracy'] = result.get('methods', {}).get(method, {}).get('train_matching_accuracy')
+        old = load(run / old_name) if old_name else None
         if old:
             row.update({'old_A@1': old.get('A@1'), 'old_A@10': old.get('A@10'), 'old_MRR': old.get('MRR')})
         out.append(row)
@@ -90,6 +103,8 @@ def table(results, sweeps):
     for sweep in sweeps:
         for path in sorted((Path(results) / sweep).glob('*/result.json')):
             rows += rows_of(sweep, path.parent)
+        for path in sorted((Path(results) / 'bkk' / sweep).glob('*/result.json')):
+            rows += rows_of(sweep, path.parent, BKK, words=Path(results) / sweep / path.parent.name)
     return rows
 
 

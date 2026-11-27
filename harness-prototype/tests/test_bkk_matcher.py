@@ -104,3 +104,27 @@ def test_result_json_carries_the_scores_and_the_restart_objectives(tmp_path):
     m = r['methods']['bkk_matcher']
     assert m['A@1'] == 0.5 and m['A@1_unseen'] == 0.4 and m['old_protocol_A@1'] == 0.9 and m['objectives'] == [1.5, 2.0]
     assert r['level'] == 0.0 and r['seed'] == 1
+
+
+def test_results_table_puts_bkk_beside_its_neurodecipher_twin(tmp_path):
+    import gzip
+    import json
+    rt = _load_script('results_table')
+    nd, bk = tmp_path / 'd27_sweep' / 'uga_noiseless_size_0.5_seed1', tmp_path / 'bkk' / 'd27_sweep' / 'uga_noiseless_size_0.5_seed1'
+    nd.mkdir(parents=True)
+    bk.mkdir(parents=True)
+    base = {'dataset': 'uga_noiseless', 'cell': 'size_0.5', 'axis': 'size', 'params': 'keep_fraction=0.5', 'level': 0.5, 'seed': 1}
+    ev = {'n_scored': 2, 'n_dropped': 0, 'n_pool': 9, 'A@1': 0.5, 'A@10': 1.0, 'MRR': 0.75, 'floor': {'A@10': 0.1}}
+    (nd / 'result.json').write_text(json.dumps(base))
+    (nd / 'nd_eval.json').write_text(json.dumps(ev))
+    with gzip.open(nd / 'words.tsv.gz', 'wt', encoding='utf8') as f:
+        f.write('kept\tform\toriginal\n1\tab\tab\n0\t\tcd\n')
+    (bk / 'result.json').write_text(json.dumps({**base, 'bkk_version': '988f37a1', 'methods': {'bkk_matcher': {'train_matching_accuracy': 0.8}}}))
+    (bk / 'bkk_eval.json').write_text(json.dumps({**ev, 'A@1': 0.25}))
+    (bk / 'bkk_eval_train.json').write_text(json.dumps({**ev, 'A@1': 0.9}))
+    rows = {r['method']: r for r in rt.table(tmp_path, ['d27_sweep'])}
+    assert set(rows) == {'neurodecipher', 'bkk_matcher'}
+    b = rows['bkk_matcher']
+    assert (b['sweep'], b['run'], b['A@1'], b['old_A@1']) == ('d27_sweep', 'uga_noiseless_size_0.5_seed1', 0.25, 0.9)
+    assert b['words_changed'] == 0.5 and b['bkk_version'] == '988f37a1' and b['train_matching_accuracy'] == 0.8
+    assert rows['neurodecipher'].get('train_matching_accuracy') is None

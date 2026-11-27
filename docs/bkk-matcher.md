@@ -1,6 +1,6 @@
 # The BK&K baseline (MATCHER)
 
-What the non-neural baseline is, how our implementation works, how it was run, what it found, and what it cannot do. Built and run 2026-11-23 (Vivek). This document is meant to be enough to pick the work up without asking anyone.
+What the non-neural baseline is, how our implementation works, how it was run, what it found, and what it cannot do. Built and run 2026-11-23 (Vivek).
 
 **In one paragraph.** Berg-Kirkpatrick and Klein (2011) decipher a lost language by solving two matching problems at once: which lost signs correspond to which known letters (the *alphabet matching*), and which lost words are cognates of which known words (the *lexicon matching*). They alternate between the two until neither improves, and restart from many random alphabets. We implemented it as specified, ran it on the 190 Ugaritic noiseless cells of our sweeps, and found the following:
 
@@ -266,52 +266,50 @@ On PACE CPU nodes (`coc-cpu`, 8 cores per job), a run takes **37 seconds** on av
 
 ## 7. Results
 
-Each figure is the mean over seeds. NeuroDecipher (ND) and Levenshtein are scored on the same words and pool.
-
-> **ND numbers are provisional.** When this was written, only seeds 1, 2 and part of 5 of the NeuroDecipher sweep were on main (the "seeds" column counts them). Seeds 3 and 4 (Colin, Soham) will change the ND column. The BK&K and Levenshtein columns are complete (5 seeds). Regenerate the table before quoting it (section 9.4).
+Each figure is the mean over five seeds, for all three methods; NeuroDecipher (ND) also shows its median in brackets, because a collapsed ND run pulls the mean down (D48). The three methods are scored on the same words and pool. Regenerated 2026-11-27, with every ND seed on main (section 9.4).
 
 ### 7.1 Every cell
 
-| Cell | BK&K A@1 (sd) | BK&K A@10 | BK&K training matching | ND A@1 (seeds) | Levenshtein A@1 | Levenshtein A@10 |
+| Cell | BK&K A@1 (sd) | BK&K A@10 | BK&K training matching | ND A@1 mean (median) | Levenshtein A@1 | Levenshtein A@10 |
 |---|---|---|---|---|---|---|
-| clean | 0.627 (0.021) | 0.864 | 0.956 | 0.683 (5) | 0.564 | 0.731 |
-| sign_bijective_1.0 | 0.627 (0.021) | 0.864 | 0.956 | 0.678 (3) | 0.001 | 0.005 |
-| sign_many_to_one_0.25 | 0.458 (0.154) | 0.734 | 0.839 | 0.628 (2) | 0.001 | 0.005 |
-| sign_many_to_one_0.5 | 0.526 (0.043) | 0.801 | 0.915 | 0.549 (2) | 0.001 | 0.005 |
-| sign_many_to_one_0.75 | 0.359 (0.183) | 0.620 | 0.769 | 0.488 (3) | 0.001 | 0.005 |
-| sign_one_to_many_0.25 | 0.624 (0.038) | 0.860 | 0.947 | 0.678 (3) | 0.001 | 0.005 |
-| sign_one_to_many_0.5 | 0.482 (0.227) | 0.712 | 0.827 | 0.650 (2) | 0.001 | 0.005 |
-| sign_one_to_many_0.75 | 0.504 (0.206) | 0.738 | 0.820 | 0.637 (2) | 0.001 | 0.005 |
-| contiguous_marked_0.05 | 0.506 (0.034) | 0.757 | 0.907 | 0.603 (3) | 0.504 | 0.702 |
-| contiguous_marked_0.1 | 0.344 (0.134) | 0.576 | 0.749 | 0.508 (2) | 0.445 | 0.671 |
-| contiguous_marked_0.15 | 0.156 (0.101) | 0.340 | 0.510 | 0.431 (3) | 0.381 | 0.645 |
-| contiguous_marked_0.2 | 0.048 (0.019) | 0.136 | 0.290 | 0.348 (2) | 0.315 | 0.616 |
-| contiguous_marked_0.3 | 0.013 (0.007) | 0.040 | 0.138 | 0.198 (3) | 0.201 | 0.543 |
-| contiguous_marked_0.5 | 0.001 (0.002) | 0.006 | 0.039 | 0.015 (3) | 0.048 | 0.284 |
-| contiguous_unmarked_0.1 | 0.130 (0.130) | 0.301 | 0.426 | 0.362 (2) | 0.362 | 0.479 |
-| contiguous_unmarked_0.2 | 0.007 (0.007) | 0.034 | 0.079 | 0.132 (2) | 0.150 | 0.220 |
-| contiguous_unmarked_0.3 | 0.001 (0.001) | 0.008 | 0.017 | 0.002 (3) | 0.037 | 0.062 |
-| contiguous_unmarked_0.5 | 0.000 (0.000) | 0.003 | 0.005 | 0.001 (3) | 0.000 | 0.010 |
-| edge_marked_0.1 | 0.343 (0.152) | 0.540 | 0.710 | 0.483 (2) | 0.433 | 0.665 |
-| edge_marked_0.2 | 0.054 (0.064) | 0.129 | 0.298 | 0.334 (2) | 0.295 | 0.607 |
-| edge_marked_0.3 | 0.022 (0.009) | 0.065 | 0.189 | 0.195 (3) | 0.184 | 0.533 |
-| edge_marked_0.5 | 0.001 (0.001) | 0.004 | 0.027 | 0.018 (3) | 0.048 | 0.285 |
-| edge_unmarked_0.1 | 0.215 (0.170) | 0.412 | 0.545 | 0.360 (2) | 0.354 | 0.467 |
-| edge_unmarked_0.2 | 0.003 (0.003) | 0.013 | 0.037 | 0.157 (2) | 0.140 | 0.205 |
-| edge_unmarked_0.3 | 0.000 (0.000) | 0.006 | 0.010 | 0.032 (3) | 0.033 | 0.058 |
-| edge_unmarked_0.5 | 0.000 (0.000) | 0.002 | 0.004 | 0.002 (3) | 0.000 | 0.009 |
-| uniform_marked_0.1 | 0.400 (0.030) | 0.642 | 0.807 | 0.520 (2) | 0.448 | 0.666 |
-| uniform_marked_0.2 | 0.146 (0.112) | 0.283 | 0.440 | 0.377 (2) | 0.345 | 0.590 |
-| uniform_marked_0.3 | 0.030 (0.015) | 0.087 | 0.199 | 0.239 (3) | 0.252 | 0.499 |
-| uniform_marked_0.5 | 0.002 (0.002) | 0.009 | 0.030 | 0.090 (3) | 0.115 | 0.313 |
-| uniform_unmarked_0.1 | 0.254 (0.138) | 0.487 | 0.619 | 0.404 (2) | 0.390 | 0.513 |
-| uniform_unmarked_0.2 | 0.063 (0.053) | 0.169 | 0.300 | 0.238 (2) | 0.254 | 0.341 |
-| uniform_unmarked_0.3 | 0.003 (0.007) | 0.016 | 0.030 | 0.038 (3) | 0.160 | 0.221 |
-| uniform_unmarked_0.5 | 0.001 (0.001) | 0.004 | 0.009 | 0.001 (3) | 0.050 | 0.074 |
-| size_0.05 | 0.013 (0.019) | 0.041 | 0.109 | 0.000 (3) | 0.564 | 0.731 |
-| size_0.1 | 0.036 (0.049) | 0.090 | 0.164 | 0.001 (3) | 0.564 | 0.731 |
-| size_0.25 | 0.233 (0.189) | 0.439 | 0.531 | 0.404 (2) | 0.564 | 0.731 |
-| size_0.5 | 0.520 (0.104) | 0.814 | 0.878 | 0.550 (2) | 0.564 | 0.731 |
+| clean | 0.627 (0.021) | 0.864 | 0.956 | 0.683 (0.688) | 0.564 | 0.731 |
+| sign_bijective_1.0 | 0.627 (0.021) | 0.864 | 0.956 | 0.672 (0.670) | 0.001 | 0.005 |
+| sign_many_to_one_0.25 | 0.458 (0.154) | 0.734 | 0.839 | 0.623 (0.625) | 0.001 | 0.005 |
+| sign_many_to_one_0.5 | 0.526 (0.043) | 0.801 | 0.915 | 0.551 (0.549) | 0.001 | 0.005 |
+| sign_many_to_one_0.75 | 0.359 (0.183) | 0.620 | 0.769 | 0.477 (0.470) | 0.001 | 0.005 |
+| sign_one_to_many_0.25 | 0.624 (0.038) | 0.860 | 0.947 | 0.680 (0.684) | 0.001 | 0.005 |
+| sign_one_to_many_0.5 | 0.482 (0.227) | 0.712 | 0.827 | 0.646 (0.648) | 0.001 | 0.005 |
+| sign_one_to_many_0.75 | 0.504 (0.206) | 0.738 | 0.820 | 0.649 (0.652) | 0.001 | 0.005 |
+| contiguous_marked_0.05 | 0.506 (0.034) | 0.757 | 0.907 | 0.599 (0.599) | 0.502 | 0.702 |
+| contiguous_marked_0.1 | 0.344 (0.134) | 0.576 | 0.749 | 0.408 (0.499) | 0.439 | 0.670 |
+| contiguous_marked_0.15 | 0.156 (0.101) | 0.340 | 0.510 | 0.427 (0.423) | 0.377 | 0.641 |
+| contiguous_marked_0.2 | 0.048 (0.019) | 0.136 | 0.290 | 0.351 (0.349) | 0.315 | 0.615 |
+| contiguous_marked_0.3 | 0.013 (0.007) | 0.040 | 0.138 | 0.201 (0.208) | 0.196 | 0.540 |
+| contiguous_marked_0.5 | 0.001 (0.002) | 0.006 | 0.039 | 0.020 (0.019) | 0.048 | 0.281 |
+| contiguous_unmarked_0.1 | 0.130 (0.130) | 0.301 | 0.426 | 0.356 (0.357) | 0.355 | 0.474 |
+| contiguous_unmarked_0.2 | 0.007 (0.007) | 0.034 | 0.079 | 0.105 (0.125) | 0.146 | 0.213 |
+| contiguous_unmarked_0.3 | 0.001 (0.001) | 0.008 | 0.017 | 0.001 (0.000) | 0.036 | 0.061 |
+| contiguous_unmarked_0.5 | 0.000 (0.000) | 0.003 | 0.005 | 0.002 (0.001) | 0.000 | 0.011 |
+| edge_marked_0.1 | 0.343 (0.152) | 0.540 | 0.710 | 0.478 (0.478) | 0.431 | 0.664 |
+| edge_marked_0.2 | 0.054 (0.064) | 0.129 | 0.298 | 0.332 (0.328) | 0.297 | 0.607 |
+| edge_marked_0.3 | 0.022 (0.009) | 0.065 | 0.189 | 0.193 (0.191) | 0.183 | 0.533 |
+| edge_marked_0.5 | 0.001 (0.001) | 0.004 | 0.027 | 0.016 (0.012) | 0.048 | 0.284 |
+| edge_unmarked_0.1 | 0.215 (0.170) | 0.412 | 0.545 | 0.363 (0.374) | 0.349 | 0.462 |
+| edge_unmarked_0.2 | 0.003 (0.003) | 0.013 | 0.037 | 0.124 (0.151) | 0.137 | 0.201 |
+| edge_unmarked_0.3 | 0.000 (0.000) | 0.006 | 0.010 | 0.035 (0.025) | 0.035 | 0.059 |
+| edge_unmarked_0.5 | 0.000 (0.000) | 0.002 | 0.004 | 0.002 (0.002) | 0.000 | 0.010 |
+| uniform_marked_0.1 | 0.400 (0.030) | 0.642 | 0.807 | 0.499 (0.495) | 0.442 | 0.660 |
+| uniform_marked_0.2 | 0.146 (0.112) | 0.283 | 0.440 | 0.373 (0.372) | 0.337 | 0.582 |
+| uniform_marked_0.3 | 0.030 (0.015) | 0.087 | 0.199 | 0.241 (0.242) | 0.247 | 0.493 |
+| uniform_marked_0.5 | 0.002 (0.002) | 0.009 | 0.030 | 0.086 (0.085) | 0.114 | 0.308 |
+| uniform_unmarked_0.1 | 0.254 (0.138) | 0.487 | 0.619 | 0.400 (0.402) | 0.382 | 0.502 |
+| uniform_unmarked_0.2 | 0.063 (0.053) | 0.169 | 0.300 | 0.233 (0.231) | 0.249 | 0.333 |
+| uniform_unmarked_0.3 | 0.003 (0.007) | 0.016 | 0.030 | 0.024 (0.002) | 0.155 | 0.213 |
+| uniform_unmarked_0.5 | 0.001 (0.001) | 0.004 | 0.009 | 0.001 (0.001) | 0.050 | 0.073 |
+| size_0.05 | 0.013 (0.019) | 0.041 | 0.109 | 0.001 (0.000) | 0.564 | 0.731 |
+| size_0.1 | 0.036 (0.049) | 0.090 | 0.164 | 0.001 (0.001) | 0.564 | 0.731 |
+| size_0.25 | 0.233 (0.189) | 0.439 | 0.531 | 0.346 (0.423) | 0.564 | 0.731 |
+| size_0.5 | 0.520 (0.104) | 0.814 | 0.878 | 0.570 (0.568) | 0.564 | 0.731 |
 
 How to read the damage cells:
 
@@ -327,7 +325,7 @@ Levenshtein does not train, so its size cells all equal the clean score.
 
 - Under full bijective relabelling (every sign renamed consistently), BK&K scores **exactly** its clean result on every seed: the same best restart and the same objective to six decimals. The method only ever compares sign identities, never sign names, so a consistent renaming changes nothing it computes. This doubles as a sanity check of the implementation.
 - Levenshtein falls to 0.001, because the names no longer match.
-- NeuroDecipher also survives (0.678).
+- NeuroDecipher also survives (0.672).
 - With one-to-many and many-to-one relabelling, BK&K loses some accuracy (0.36–0.62 A@1), and the seed-to-seed spread grows (sd up to 0.23). The restart search finds the good optimum less reliably when the alphabets are distorted.
 
 **2. BK&K is the most fragile method under damage, by a wide margin.**
@@ -335,11 +333,12 @@ Levenshtein does not train, so its size cells all equal the clean score.
 | Contiguous marked damage | 0% | 5% | 10% | 15% | 20% | 30% |
 |---|---|---|---|---|---|---|
 | BK&K A@1 | 0.627 | 0.506 | 0.344 | 0.156 | **0.048** | 0.013 |
-| NeuroDecipher A@1 (provisional) | 0.683 | 0.603 | 0.508 | 0.431 | 0.348 | 0.198 |
-| Levenshtein A@1 | 0.564 | 0.504 | 0.445 | 0.381 | 0.315 | 0.201 |
+| NeuroDecipher A@1 | 0.683 | 0.599 | 0.408 (median 0.499) | 0.427 | 0.351 | 0.201 |
+| Levenshtein A@1 | 0.564 | 0.502 | 0.439 | 0.377 | 0.315 | 0.196 |
 
 - From 10% damage on, BK&K is below Levenshtein. By 20% it is near the floor, while the other two still score about 0.3.
-- Unmarked damage hurts it even more: 0.130 at 10% contiguous unmarked, against 0.362 for both others.
+- NeuroDecipher's 10% mean is below its 15% mean because one of its five seeds collapsed there (A@1 0.000); the median follows the curve.
+- Unmarked damage hurts BK&K even more: 0.130 at 10% contiguous unmarked, against about 0.355 for both others.
 
 **3. The damage failure is in the search, not the ranking.** Training matching accuracy (the paper's own metric) falls with damage:
 
@@ -353,9 +352,9 @@ Levenshtein does not train, so its size cells all equal the clean score.
 
 Damaged words give misleading alignments, so the alphabet step learns wrong mappings, and the next lexicon step builds on them. The hard combinatorial search has no notion of "uncertain". NeuroDecipher's soft, learned scores degrade more gracefully. Levenshtein, which learns nothing, cannot be misled.
 
-**4. It needs data.** With half the training file, BK&K holds up well (0.520, against 0.550 for NeuroDecipher). At a quarter it falls to 0.233, and below that it is near the floor. These two smallest cells (5% and 10% of the file) are the only two of 38 where BK&K beats NeuroDecipher. There NeuroDecipher is at the floor (0.000 and 0.001), so the win is not meaningful.
+**4. It needs data.** With half the training file, BK&K holds up well (0.520, against 0.570 for NeuroDecipher). At a quarter it falls to 0.233 (NeuroDecipher 0.346, median 0.423), and below that it is near the floor. These two smallest cells (5% and 10% of the file) are the only two of 38 where BK&K's mean beats NeuroDecipher's. There NeuroDecipher is at the floor (0.001 in both), so the win is not meaningful.
 
-**5. Overall count** (38 cells): BK&K beats NeuroDecipher in 2 (the 5% and 10% size cells, both near the floor) and Levenshtein in 9 (the clean cell, the 7 sign cells, and contiguous marked 5% by only 0.002).
+**5. Overall count** (38 cells, means over five seeds): BK&K beats NeuroDecipher in 2 (the 5% and 10% size cells, both near the floor) and Levenshtein in 9 (the clean cell, the 7 sign cells, and contiguous marked 5% by only 0.004). Two more cells, contiguous and edge unmarked at 50%, have every method at 0.000, so they count for no one.
 
 ### 7.3 What it adds to the study
 
@@ -440,7 +439,7 @@ How the job works:
 
 ### 9.4 Regenerating the tables in section 7
 
-The table comes from `results/bkk/*/*/result.json` together with the NeuroDecipher and edit-distance entries in `results/d27_sweep` and `results/zero_corruption`, filtered to `dataset == 'uga_noiseless'` and averaged by `cell`. Rerun it once seeds 3 and 4 of the NeuroDecipher sweep are on main. `scripts/results_table.py` does not read `results/bkk/` yet (section 11).
+The table comes from `results/bkk/*/*/result.json` together with the NeuroDecipher and edit-distance entries in `results/d27_sweep` and `results/zero_corruption`, filtered to `dataset == 'uga_noiseless'` and averaged by `cell`. `python3 scripts/results_table.py` puts all three methods in `runs/tables/all_runs.csv`: the BK&K rows have method `bkk_matcher`, under the sweep and run name of their NeuroDecipher twin, so filter on `version == 'uga_noiseless'` and group by `cell` and `method`.
 
 ---
 
@@ -449,7 +448,7 @@ The table comes from `results/bkk/*/*/result.json` together with the NeuroDeciph
 | File | What it is |
 |---|---|
 | `harness-prototype/adapters/bkk_matcher.py` | The method: edit distance, linear program, greedy linking, coordinate descent, restarts, ranking |
-| `harness-prototype/tests/test_bkk_matcher.py` | 7 tests: the vectorised edit distance against a plain dynamic program, the linear-program constraints, the cap change, greedy linking, recovery of a toy substitution cipher, the grid twins NeuroDecipher, and the `result.json` layout |
+| `harness-prototype/tests/test_bkk_matcher.py` | 8 tests: the vectorised edit distance against a plain dynamic program, the linear-program constraints, the cap change, greedy linking, recovery of a toy substitution cipher, the grid twins NeuroDecipher, the `result.json` layout, and the BK&K rows of `results_table.py` |
 | `harness-prototype/scripts/make_bkk_grid.py` | Builds `slurm/bkk_grid.tsv` (190 rows), and records why Gothic and noisy are left out |
 | `harness-prototype/slurm/bkk_grid.tsv` | The runs: sweep, name, version, cell, axis, params, level, seed, files, languages, axis to apply, and restarts |
 | `harness-prototype/slurm/bkk_sweep.sbatch` | The CPU job: corrupt, MATCHER, evaluate, write the result |
@@ -463,14 +462,6 @@ The table comes from `results/bkk/*/*/result.json` together with the NeuroDeciph
 
 ## 11. Open items
 
-- **Record the decisions in DECISIONS.md.** Nothing has been recorded yet. The next free number is D49, since D48 is the open collapsed-runs proposal. The entry should cover:
-  - the scope (Ugaritic noiseless only) and the evidence for it;
-  - the 200 fixed restarts;
-  - τ from the oracle count;
-  - ranking by the learned distance;
-  - the cap change;
-  - the rerun for a single `bkk_version`.
-- **Update DECISIONS section 1, item 11** (the methods row), which still says the non-neural baseline is not built.
-- **Let `scripts/results_table.py` read `results/bkk/`,** so BK&K rows appear in `all_runs.csv` beside the other two methods.
+- Done 2026-11-27: the decisions are D49 in `docs/DECISIONS.md` (section 1, row 11 updated), and `scripts/results_table.py` reads `results/bkk/`.
 - **Optional: separate the budget from the model under damage.** Run descent from the identity alphabet on a few damaged cells. If it reaches much better objectives than the 200 restarts did, the damage drop is partly a search budget effect (caveat 2).
 - **Optional: Gothic with a different search.** For example, more restarts with a better starting distribution, or a few identity-informed starts labelled as such. That would no longer be the paper's method and should be reported as a variant.
