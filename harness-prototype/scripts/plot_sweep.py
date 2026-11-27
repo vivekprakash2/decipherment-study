@@ -2,13 +2,16 @@
 
     python3 scripts/plot_sweep.py --out results/figures
     python3 scripts/plot_sweep.py results/damage_pilot/runs.tsv results/pilot_axes --seg results/segmentation_ref/runs.tsv --out results/figures
+    python3 scripts/plot_sweep.py --seg-results results/segmentation --out results/figures
 
 Inputs are the same as for scripts/summarize_sweep.py: folders of <run>/result.json and per-run runs.tsv tables (default: the damage pilot
 table and the committed sweep results). Needs matplotlib. Writes PNG and PDF files (a figure for the report needs the PDF):
 
     damage_a1, damage_a10      one panel per method; one line per damage variant (colour = pattern, solid = lacunae marked, dashed = unmarked)
     sign_values_a1, _a10       NeuroDecipher only: many-to-one and one-to-many against the share of signs changed, bijective control as a line
-    segmentation               the span matcher against the fraction of spaces kept (needs --seg)
+    segmentation               the span matcher against the fraction of spaces kept, one panel per dataset (needs --seg)
+    segmentation_nd            NeuroDecipher and edit distance on merged chunks (needs --seg-results): solid is the
+                               chunk-initial score, dashed is any position, dotted is the share of tokens that start a chunk
 
 The edit-distance reference is left out of the sign-value figures: relabelling the signs removes every letter it could match, so it ranks
 by word length alone and scores the same in every cell (A@10 about 0.036) whatever the mapping.
@@ -158,27 +161,103 @@ def sign_figure(plt, cells, methods, metric, out):
     return _save(fig, out)
 
 
+def _panels(grouped):
+    """Dataset names in a stable order: Ugaritic, then Gothic, then anything else alphabetically."""
+    order = ['ugaritic_text', 'gothic_text_lemma', 'uga_text', 'got_text_lemma']
+    return [name for name in order if name in grouped] + sorted(set(grouped) - set(order))
+
+
 def segmentation_figure(plt, seg_cells, out):
-    """The span matcher against the fraction of spaces kept; the level without line breaks is drawn as separate points."""
-    plain, joined = {}, {}
+    """The span matcher against the fraction of spaces kept; the level without line breaks is drawn as separate points.
+
+    One panel per dataset. A second running text used to be drawn on top of the first, because every dataset shared one dict.
+    """
+    grouped = {}
     for (dataset, axis, cell, level), runs in seg_cells.items():
-        if axis == 'segmentation':
-            (joined if 'joined' in cell else plain)[level] = runs
-    if not plain:
+        if axis != 'segmentation':
+            continue
+        panel = grouped.setdefault(dataset, {'plain': {}, 'joined': {}})
+        (panel['joined'] if 'joined' in cell else panel['plain'])[level] = runs
+    datasets = _panels({name: panel for name, panel in grouped.items() if panel['plain']})
+    if not datasets:
         return None
-    fig, ax = plt.subplots(figsize=(5.2, 3.4))
-    chance = None
-    for metric, color, dash in (('A@1', SERIES[0], '-'), ('A@10', SERIES[1], (0, (4, 2)))):
-        points = series_points(plain, 'edit_span', metric)
-        _draw(ax, points, color, dash, metric, percent=True)
-        chance = points[0][3]
-        for level, mean, half, _ in series_points(joined, 'edit_span', metric):
-            ax.errorbar([level * 100], [mean], yerr=[half], color=color, marker='s', markersize=5, capsize=2.5, linestyle='none')
-    ax.axhline(chance, color=NEUTRAL, linestyle=':', linewidth=1.0, label='chance A@10')
-    _style(ax, 'spaces kept (%); squares: line breaks also removed', 'score')
-    ax.set_title(METHOD_TITLES['edit_span'], color=INK, fontsize=10, loc='left')
-    ax.legend(frameon=False, fontsize=8, labelcolor=INK)
-    fig.tight_layout()
+    fig, axes = plt.subplots(1, len(datasets), figsize=(5.2 * len(datasets), 3.4), squeeze=False)
+    for ax, dataset in zip(axes[0], datasets):
+        plain, joined = grouped[dataset]['plain'], grouped[dataset]['joined']
+        chance = None
+        for metric, color, dash in (('A@1', SERIES[0], '-'), ('A@10', SERIES[1], (0, (4, 2)))):
+            points = series_points(plain, 'edit_span', metric)
+            if not points:
+                continue
+            _draw(ax, points, color, dash, metric, percent=True)
+            chance = points[0][3]
+            for level, mean, half, _ in series_points(joined, 'edit_span', metric):
+                ax.errorbar([level * 100], [mean], yerr=[half], color=color, marker='s', markersize=5, capsize=2.5, linestyle='none')
+        if chance is not None:
+            ax.axhline(chance, color=NEUTRAL, linestyle=':', linewidth=1.0, label='chance A@10')
+        _style(ax, 'spaces kept (%); squares: line breaks also removed', 'score')
+        title = METHOD_TITLES['edit_span']
+        ax.set_title(title if len(datasets) == 1 else f'{title}: {dataset}', color=INK, fontsize=10, loc='left')
+        if len(datasets) == 1:
+            ax.legend(frameon=False, fontsize=8, labelcolor=INK)
+    if len(datasets) > 1:
+        handles, labels = axes[0][-1].get_legend_handles_labels()
+        fig.legend(handles, labels, loc='center right', frameon=False, fontsize=8, labelcolor=INK)
+        fig.tight_layout(rect=(0, 0, 0.82, 1))
+    else:
+        fig.tight_layout()
+    return _save(fig, out)
+
+
+def _metric_points(runs_by_level, method, metric):
+    """series_points, skipping runs that do not carry `metric` (the any-position scores exist only for segmentation)."""
+    kept = {}
+    for level, runs in runs_by_level.items():
+        ok = [r for r in runs if metric in r.get('methods', {}).get(method, {})]
+        if ok:
+            kept[level] = ok
+    return series_points(kept, method, metric) if kept else []
+
+
+def segmentation_nd_figure(plt, cells, out):
+    """NeuroDecipher and the edit-distance reference on merged chunks, one panel per text.
+
+    Solid: a gold token counts only when it starts its chunk (the headline). Dashed: it counts wherever it sits.
+    The dotted line is the share of gold tokens that start a chunk, which is the most the solid lines can score.
+    """
+    grouped = {}
+    for (dataset, axis, cell, level), runs in cells.items():
+        if axis == 'segmentation' and 'joined' not in cell:
+            grouped.setdefault(dataset, {})[level] = runs
+    datasets = _panels(grouped)
+    if not datasets:
+        return None
+    styles = (
+        ('neurodecipher', 'A@1', SERIES[0], '-', 'NeuroDecipher, chunk-initial'),
+        ('neurodecipher', 'any_A@1', SERIES[0], (0, (4, 2)), 'NeuroDecipher, any position'),
+        ('edit_distance', 'A@1', SERIES[1], '-', 'Edit distance, chunk-initial'),
+        ('edit_distance', 'any_A@1', SERIES[1], (0, (4, 2)), 'Edit distance, any position'),
+    )
+    fig, axes = plt.subplots(1, len(datasets), figsize=(5.4 * len(datasets) + 2.2, 3.6), sharey=True, squeeze=False)
+    for ax, dataset in zip(axes[0], datasets):
+        by_level = grouped[dataset]
+        for method, metric, color, dash, label in styles:
+            points = _metric_points(by_level, method, metric)
+            if points:
+                _draw(ax, points, color, dash, label, percent=True)
+        shares = []
+        for level, runs in sorted(by_level.items()):
+            vals = [r['initial_share'] for r in runs if isinstance(r.get('initial_share'), (int, float))]
+            if vals:
+                mean, half = mean_ci(vals)
+                shares.append((level, mean, half, None))
+        if shares:
+            _draw(ax, shares, NEUTRAL, ':', 'initial share (ceiling)', percent=True)
+        _style(ax, 'spaces kept (%)', 'A@1')
+        ax.set_title(dataset, color=INK, fontsize=10, loc='left')
+    handles, labels = axes[0][-1].get_legend_handles_labels()
+    fig.legend(handles, labels, loc='center right', frameon=False, fontsize=8, labelcolor=INK)
+    fig.tight_layout(rect=(0, 0, 0.74, 1))
     return _save(fig, out)
 
 
@@ -194,6 +273,8 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('inputs', nargs='*', default=[str(ROOT / 'results/damage_pilot/runs.tsv'), str(ROOT / 'results/pilot_axes')])
     ap.add_argument('--seg', default=str(ROOT / 'results/segmentation_ref/runs.tsv'), help='segmentation runs.tsv (skipped if missing)')
+    ap.add_argument('--seg-results', default=str(ROOT / 'results/segmentation'),
+                    help='NeuroDecipher segmentation results (skipped if that folder has none)')
     ap.add_argument('--out', default=str(ROOT / 'results/figures'))
     args = ap.parse_args(argv)
     try:
@@ -215,6 +296,11 @@ def main(argv=None):
                 made.append(path)
     if Path(args.seg).exists():
         path = segmentation_figure(plt, summ.load([args.seg]), out / 'segmentation')
+        if path:
+            made.append(path)
+    seg_results = Path(args.seg_results)
+    if seg_results.is_dir() and any(seg_results.glob('*/result.json')):
+        path = segmentation_nd_figure(plt, summ.load([seg_results]), out / 'segmentation_nd')
         if path:
             made.append(path)
     for path in made:

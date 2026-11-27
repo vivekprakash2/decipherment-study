@@ -9,6 +9,9 @@ Reads results/<sweep>/<run>/result.json and the evaluation files next to it (scr
     n_scored, n_dropped, n_pool, A@1, A@10, MRR, floor_A@10,
     A@1_<split>, A@10_<split>, MRR_<split>, n_<split>   for the splits train_cognate, train_other and unseen (full-file runs)
     old_A@1, old_A@10, old_MRR                          NeuroDecipher scored the old way (the training words and pool)
+    any_A@1, any_A@10, any_MRR, type_A@1, type_A@10      segmentation only: token score wherever the token sits, and the chunk-type score.
+                                                        The headline A@1 is the chunk-initial token score. Empty for the other sweeps
+    initial_share                                       segmentation only: share of gold tokens that start their chunk (the most the headline can score)
     words_changed                                       share of scored words whose form the corruption changed (erased words count
                                                         as changed): one x-axis shared by sign values and damage, whose own levels
                                                         count different things (D44)
@@ -27,13 +30,16 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SWEEPS = ('zero_corruption', 'd27_sweep', 'gothic_size', 'relatedness', 'fullscore')
+SWEEPS = ('zero_corruption', 'd27_sweep', 'gothic_size', 'relatedness', 'fullscore', 'segmentation')
 SPLITS = ('train_cognate', 'train_other', 'unseen')
 KNOWN = {'ugaritic': 'hebrew', 'gothic': 'old_norse'}
+ANY_FILE = {'neurodecipher': 'nd_eval_any.json', 'edit_distance': 'edit_eval_any.json'}
+TYPE_FILE = {'neurodecipher': 'nd_eval_types.json', 'edit_distance': 'edit_eval_types.json'}
 COLUMNS = (['sweep', 'run', 'version', 'language', 'noise', 'known', 'axis', 'cell', 'params', 'level', 'seed', 'method',
             'n_scored', 'n_dropped', 'n_pool', 'A@1', 'A@10', 'MRR', 'floor_A@10']
            + [f'{m}_{s}' for s in SPLITS for m in ('A@1', 'A@10', 'MRR', 'n')]
-           + ['old_A@1', 'old_A@10', 'old_MRR', 'words_changed', 'training_pairs', 'seconds', 'gpu', 'code_version', 'code_commit'])
+           + ['old_A@1', 'old_A@10', 'old_MRR', 'any_A@1', 'any_A@10', 'any_MRR', 'type_A@1', 'type_A@10', 'initial_share',
+              'words_changed', 'training_pairs', 'seconds', 'gpu', 'code_version', 'code_commit'])
 
 
 def load(path):
@@ -50,7 +56,9 @@ def words_changed(run):
         return None
     with gzip.open(path, 'rt', encoding='utf8') as f:
         words = list(csv.DictReader(f, delimiter='\t'))
-    return sum(w['kept'] == '0' or w['form'] != w['original'] for w in words) / len(words) if words else None
+    if not words or 'kept' not in words[0]:
+        return None   # the segmentation table is one row per token, not the word-list corruption table
+    return sum(w['kept'] == '0' or w['form'] != w['original'] for w in words) / len(words)
 
 
 def rows_of(sweep, run):
@@ -59,11 +67,15 @@ def rows_of(sweep, run):
         return []
     version = result.get('dataset', '')
     language = 'ugaritic' if version.startswith('uga') else 'gothic'
-    noise = 'noiseless' if 'noiseless' in version else 'pairs866' if 'pairs866' in version else 'noisy'
+    if result.get('axis') == 'segmentation':
+        noise = 'text'   # running text, not the noisy or noiseless word-list files
+    else:
+        noise = 'noiseless' if 'noiseless' in version else 'pairs866' if 'pairs866' in version else 'noisy'
     params = result.get('params', '')
     known = params.split('=', 1)[1] if params.startswith('known=') else KNOWN[language]
     base = {'sweep': sweep, 'run': run.name, 'version': version, 'language': language, 'noise': noise, 'known': known,
             'axis': result.get('axis'), 'cell': result.get('cell'), 'params': params, 'level': result.get('level'), 'seed': result.get('seed'),
+            'initial_share': result.get('initial_share', ''),
             'words_changed': words_changed(run), 'training_pairs': result.get('training_pairs'),
             'seconds': result.get('seconds'), 'gpu': result.get('gpu'), 'code_version': result.get('code_version', ''),
             'code_commit': result.get('code_commit', '')}
@@ -81,6 +93,12 @@ def rows_of(sweep, run):
         old = load(run / 'nd_eval_train.json') if method == 'neurodecipher' else None
         if old:
             row.update({'old_A@1': old.get('A@1'), 'old_A@10': old.get('A@10'), 'old_MRR': old.get('MRR')})
+        other = load(run / ANY_FILE[method])
+        if other:
+            row.update({'any_A@1': other.get('A@1'), 'any_A@10': other.get('A@10'), 'any_MRR': other.get('MRR')})
+        types = load(run / TYPE_FILE[method])
+        if types:
+            row.update({'type_A@1': types.get('A@1'), 'type_A@10': types.get('A@10')})
         out.append(row)
     return out
 

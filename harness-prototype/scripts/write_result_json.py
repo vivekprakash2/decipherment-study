@@ -17,10 +17,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 # What a run's result depends on: the harness, the adapter, the patches, the job scripts and grids, and the pinned third-party commits.
 CODE_PATHS = ('harness', 'adapters', 'patches', 'slurm', 'third_party/MANIFEST.tsv')
-# Files under CODE_PATHS that no run executes. The keeper only submits jobs; leaving it out keeps the version of 2026-11-22 (a562d3c2), which
-# PR 23 had changed to 2a5f0c7c for the same run code. The BK&K matcher (adapters/bkk_matcher.py) is a separate method that the NeuroDecipher and
-# edit-distance runs never call, so adding it (and its job script and grid) does not relabel them either.
-NOT_RUN_CODE = ('slurm/team_keeper.sbatch', 'adapters/bkk_matcher.py', 'slurm/bkk_sweep.sbatch', 'slurm/bkk_grid.tsv')
+# Files under CODE_PATHS that the NeuroDecipher and edit-distance sweeps do not execute. The keeper only submits jobs; leaving it out keeps the
+# version of 2026-11-22 (a562d3c2), which PR 23 had changed to 2a5f0c7c for the same run code. The BK&K matcher is a separate method, and the
+# segmentation front-end (harness/text_wordlist.py and its job script and grid) is a separate sweep, so adding either does not relabel the runs
+# that never call them.
+NOT_RUN_CODE = ('slurm/team_keeper.sbatch', 'adapters/bkk_matcher.py', 'slurm/bkk_sweep.sbatch', 'slurm/bkk_grid.tsv',
+                'harness/text_wordlist.py', 'slurm/segmentation.sbatch', 'slurm/segmentation_grid.tsv')
 
 
 def code_version() -> str:
