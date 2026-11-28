@@ -1,0 +1,38 @@
+{
+  "source": "data/raw/text/uga_text.jsonl",
+  "lost_lang": "uga",
+  "known_lang": "heb",
+  "axes": [
+    {
+      "axis": "segmentation",
+      "ratio": 1.0,
+      "join_lines": false,
+      "seed": 2,
+      "max_chunk_chars": 0,
+      "gold_chunks_only": true,
+      "boundaries": 19595,
+      "boundaries_kept": 19595,
+      "realized_ratio": 1.0,
+      "chunks": 27060,
+      "chunks_withheld": 0,
+      "chunks_no_gold": 15651,
+      "items": 1176,
+      "mean_chunk_chars": 2.8534737620103474,
+      "scored_tokens": 11409,
+      "initial_share": 1.0,
+      "words_changed": 0.0
+    }
+  ],
+  "items_kept": 1176,
+  "items_scored": 1176,
+  "initial_share": 1.0,
+  "words_changed": 0.0,
+  "realized_ratio": 1.0,
+  "chunks": 27060,
+  "mean_chunk_chars": 2.8534737620103474,
+  "max_chunk_chars": 0,
+  "chunks_withheld": 0,
+  "chunks_no_gold": 15651,
+  "gold_chunks_only": true,
+  "items": 1176
+}

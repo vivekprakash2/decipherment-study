@@ -1,0 +1,38 @@
+{
+  "source": "data/raw/text/got_text.lemma.jsonl",
+  "lost_lang": "got",
+  "known_lang": "non",
+  "axes": [
+    {
+      "axis": "segmentation",
+      "ratio": 0.75,
+      "join_lines": false,
+      "seed": 3,
+      "max_chunk_chars": 0,
+      "gold_chunks_only": true,
+      "boundaries": 49935,
+      "boundaries_kept": 37411,
+      "realized_ratio": 0.7491939521377791,
+      "chunks": 42812,
+      "chunks_withheld": 0,
+      "chunks_no_gold": 37864,
+      "items": 2157,
+      "mean_chunk_chars": 6.685345230309259,
+      "scored_tokens": 5099,
+      "initial_share": 0.7605412826044322,
+      "words_changed": 0.415767797607374
+    }
+  ],
+  "items_kept": 2157,
+  "items_scored": 2157,
+  "initial_share": 0.7605412826044322,
+  "words_changed": 0.415767797607374,
+  "realized_ratio": 0.7491939521377791,
+  "chunks": 42812,
+  "mean_chunk_chars": 6.685345230309259,
+  "max_chunk_chars": 0,
+  "chunks_withheld": 0,
+  "chunks_no_gold": 37864,
+  "gold_chunks_only": true,
+  "items": 2157
+}

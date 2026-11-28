@@ -2,6 +2,8 @@
 
     python3 scripts/segmentation_ref_sweep.py --text uga_text.jsonl --known uga_text.known.txt --out results/segmentation_ref \\
         [--seeds 1 2 3] [--ratios 1 0.75 0.5 0.25 0] [--max-groups N]
+    python3 scripts/segmentation_ref_sweep.py --dataset gothic_text_lemma --text got_text.lemma.jsonl \\
+        --known got_text.lemma.known.txt --out results/segmentation_ref
 
 For every level and seed it corrupts the text (harness.text.segment), runs the matcher (harness.text_baselines.run), scores the
 predictions with Luo et al.'s rule (harness.evaluate_text) and appends one row to <out>/runs.tsv, which scripts/summarize_sweep.py reads.
@@ -26,6 +28,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--text', required=True)
     ap.add_argument('--known', required=True)
+    ap.add_argument('--dataset', default='ugaritic_text', help='name recorded in runs.tsv (gothic_text_lemma for the Gothic lemma text)')
     ap.add_argument('--out', required=True)
     ap.add_argument('--seeds', type=int, nargs='+', default=[1, 2, 3])
     ap.add_argument('--ratios', type=float, nargs='+', default=[1.0, 0.75, 0.5, 0.25, 0.0])
@@ -61,7 +64,7 @@ def main(argv=None):
                 text_baselines.run(run, pred)
                 res = evaluate_text.evaluate_text(run, pred)
             seconds = int(time.time() - start)
-            row = ['ugaritic_text', 'segmentation', cell, ratio, seed, 'edit_span', res['n_scored'], 0, res['n_pool'],
+            row = [args.dataset, 'segmentation', cell, ratio, seed, 'edit_span', res['n_scored'], 0, res['n_pool'],
                    f"{res['A@1']:.4f}", f"{res['A@10']:.4f}", f"{res['MRR']:.4f}", f"{res['floor']['A@10']:.5f}", seconds]
             with table.open('a', encoding='utf8') as f:
                 f.write('\t'.join(str(x) for x in row) + '\n')
