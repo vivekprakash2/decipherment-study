@@ -211,7 +211,9 @@ def test_figures_keep_each_text_on_its_own_panel(tmp_path):
     assert (tmp_path / 'segmentation.png').exists() and (tmp_path / 'segmentation_nd.pdf').exists()
 
 
-def test_runner_dry_run_passes_the_account_the_constraint_and_the_time(capsys):
+def test_runner_dry_run_passes_the_account_the_constraint_and_the_time(capsys, monkeypatch):
+    # Task 30 has a result on main now; treat it as missing so there is something to submit.
+    monkeypatch.setattr(runs, 'finished', lambda row: False)
     code = runs.main(['submit', '--dry-run', '--max-seed', '1', '--tasks', '30',
                       '--account', 'coc', '--constraint', 'gpu-a40|gpu-a100', '--time', '03:00:00'])
     out = capsys.readouterr().out

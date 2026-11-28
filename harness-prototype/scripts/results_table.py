@@ -25,7 +25,7 @@ The zero-corruption runs are the clean row (level 0) of every curve: filter on v
 you plot. results/fullscore holds the clean-cell check of 2026-11-15, the same setting as zero_corruption uga_noisy, so leave it out of curves.
 Per-word results are in results/<sweep>/<run>/words.tsv.gz, for example pandas.read_csv(path, sep='\\t').
 
-BK&K MATCHER runs (results/bkk/<sweep>/<run>/, docs/bkk-matcher.md) come in as method "bkk_matcher" under the sweep and run name of their
+BK&K MATCHER runs (results/bkk/<sweep>/<run>/, docs/results-explained.md) come in as method "bkk_matcher" under the sweep and run name of their
 NeuroDecipher twin, so a cell's three methods sit side by side. Only Ugaritic noiseless was run (zero_corruption and d27_sweep). A BK&K run
 corrupts with the same arguments and seed as its twin, so words_changed is read from the twin's words.tsv.gz; gpu is empty (CPU runs), and
 old_* is MATCHER scored on the training file.
