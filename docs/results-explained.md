@@ -78,7 +78,7 @@ Each method gets two word lists:
 
 There are no translations between the two lists. For every lost word, the method must return a **ranked list of known words**, its guesses for the word's cognate.
 
-A **cognate** is a word that descends from the same ancestor word. For example, Ugaritic `kbkb` and Hebrew `kwkb` both mean "star".
+A **cognate** is a word that descends from the same ancestor word. For example, Ugaritic `kbkb` and Hebrew `kwkb` both mean "star". Both come from Proto-Semitic *\*kabkab-* "star", probably a doubled root. Ugaritic kept the two b's. In Hebrew the first b became w, giving *\*kawkab*, and the *aw* later became *ô*: *kôkāḇ*, spelled `kwkb`. Arabic *kawkab* shows the same b → w change, and Akkadian *kakkabu* shows another way of changing the first b. Some sources reconstruct the ancestor directly as *\*kawkab-*.
 
 Training is **unsupervised**: which lost word goes with which known word is never shown to a method. The training file's rows pair them, but both methods read the two columns as separate word lists (MATCHER sorts the lost words; NeuroDecipher loads each side as its own vocabulary), and the pairing is used only to score the output.
 
@@ -155,6 +155,15 @@ We score `mle` everywhere. On the released configuration, the leak is worth 0.03
 
 There are two language pairs, each with and without noise words in the training file. Only the training file differs between noisy and noiseless; both are scored on the same full file.
 
+**What "noise" means here.** A noise word is a word with no partner in the training file. It is not damaged characters: damage is a corruption axis (section 4), applied on top of either version.
+
+- **Noiseless training:** a closed matching puzzle. Ugaritic has 221 lost and 221 known words, and every word pairs with exactly one word on the other side. The method has only to find the pairing. This is an idealisation, because it gives away which words have a cognate.
+- **Noisy training:** the same 221 pairs hidden among unpaired words. On Ugaritic that is 735 lost words and 4,021 known words. The method must find the 221 pairs and also leave the other words unmatched. This is the realistic case: in a real corpus most words have no cognate. The Ugaritic noisy file is Luo et al.'s released file; the noiseless one is ours, made by removing the unpaired words (D35).
+- **Why it matters:**
+  - NeuroDecipher scores 0.683 noiseless against 0.490 noisy on Ugaritic, and 0.329 against 0.075 on Gothic.
+  - Edit distance does not train, so noise in the training file cannot affect it, and it scores the same on both.
+  - Noise also makes damage worse for NeuroDecipher (section 6.3).
+
 | Version | Training file | Lost words | Known words | True pairs | Scoring file | Scored | Pool |
 |---|---|---|---|---|---|---|---|
 | Ugaritic noisy | `uga-heb.small.no_spe.cog` (Luo 2019 release) | 735 | 4,021 (4,103 forms) | 221 | `uga-heb.no_spe.cog` | 2,182 | 39,451 |
@@ -163,6 +172,12 @@ There are two language pairs, each with and without noise words in the training 
 | Gothic noiseless | `got-non.lemma.small_pairs_only.cog` | 250 | 250 | 250 | same | 866 | 4,637 |
 
 How to read this table:
+
+- **The columns, left to right.** The first five describe what the method trains on. The last three describe how it is graded.
+  - **Lost words, Known words and True pairs** count the training file: how many words are on each side, and how many of them really pair.
+  - **Scored** is how many lost-language words get a grade. That is every distinct word in the full file with at least one gold cognate, so 2,182 on Ugaritic and 866 on Gothic. It is the denominator of A@1. Lost words with no cognate anywhere are never scored. Scored can be larger than Lost words because the two columns count different files. Lost words counts the small training file; Scored counts the full file (7,267 Ugaritic words). On Ugaritic noisy, the 2,182 scored words are 221 trained with their cognate, 154 seen as noise words and 1,807 never seen. The model can still rank unseen words because it learns letter correspondences, not individual words.
+  - **Pool** is how many known-language forms each scored word is ranked against. That is the whole known side of the full file, distractors included. For each scored word the method ranks all 39,451 Hebrew forms, and the word is a hit at A@1 if the top one is a gold cognate.
+  - So A@1 = (scored words whose top choice in the pool is a gold cognate) / Scored, and chance A@1 is about 1 / Pool.
 
 - **What a `.cog` file looks like.** It has two tab-separated columns, lost and known. `_` means "no partner" (a noise word), and `|` separates alternative gold forms. For example:
 
@@ -178,7 +193,13 @@ How to read this table:
 - **Ugaritic–Hebrew** comes from the Luo et al. (2019) release, which originally comes from Snyder et al. (2010). The full file has 7,267 Ugaritic words, of which 2,214 pair rows give 2,182 distinct scored words.
 - **Gothic–Old Norse was rebuilt by us**, because Luo et al. (2021) never released theirs.
   - The Gothic lemmas come from UD Gothic-PROIEL.
+    - **UD** is Universal Dependencies, a collection of treebanks in over 100 languages that share one annotation scheme: lemma, part of speech, morphology and syntax for every word.
+    - **PROIEL** (Pragmatic Resources in Old Indo-European Languages, University of Oslo) annotated the New Testament in old languages. Its Gothic part is Wulfila's 4th-century Bible translation, converted to UD: 5,401 sentences, 55,336 words, pinned to commit 0505b6a.
+    - We take its **lemmas** (dictionary forms, e.g. *giban* "to give", not the inflected *gibands*) as the Gothic word list. We also take its sentences as the running text for segmentation.
   - The cognates come from Wiktionary descendant trees, via the kaikki.org extract.
+    - **kaikki.org** hosts machine-readable JSON dumps of Wiktionary, made by the Wiktextract tool (Ylönen, LREC 2022).
+    - A Proto-Germanic entry lists its descendants in each daughter language. For example, *\*dagaz* "day" lists Gothic *dags* and Old Norse *dagr*.
+    - **Our rule: two words in the same Proto-Germanic tree are cognates.** No human picked the pairs. That is why the gold is "automatic" and means "cognates according to Wiktionary".
   - Words have at least three letters.
   - **The gold was checked by hand** (D45, Vivek). A random sample of 50 relatedness words had 3 errors (6%, interval about 2–16%). All 44 pairs that the extract marks as uncertain or derived were checked: 19 were wrong, which is 2.2% of the 866. That is below the 10% rebuild threshold we fixed in advance.
 
@@ -234,7 +255,73 @@ The last row explains a lot of the results. Both files are Latin transliteration
 2. **Training step.** The model is trained to produce the chosen pairs.
 3. **Repeat.** Round 1 treats all pairs as equally likely. The number of pairs it trusts grows by 50 per round, up to the cognate count. The model weights and the optimiser are reset every round.
 
+   Round by round (`nd/train/trainer.py`, Ugaritic, 221 cognates):
+
+   | Round | Pairing step: costs from | Pairs N | Cost | Flow after smoothing | Training step |
+   |---|---|---|---|---|---|
+   | 1 | No model yet: no solve | 0 | none | Uniform: 221 spread evenly over every lost × known cell | 150 epochs from random weights |
+   | 2 | The round-1 model | 50 | −log P(known \| lost) | 0.25 × uniform + 0.75 × the 50 chosen pairs | Reset weights, 150 epochs |
+   | 3 | The round-2 model | 100 | −log P | 0.25 × round 2 + 0.75 × the 100 new pairs | Reset, 150 epochs |
+   | 4, 5 | The previous model | 150, 200 | −log P | Same rule | Same |
+   | 6 | The round-5 model | 221 | **Expected edit distance** | Same rule | Same |
+   | 7–10 | The previous model | 221 | Expected edit distance | Same rule | Same |
+
+   Between two pairing steps, three things change:
+   - **The model that computes the costs.** It was retrained from fresh weights on the last flow, so every pair's cost is recomputed.
+   - **N.** More pairs are trusted each round.
+   - **From round 6, the cost formula.**
+
+   The graph, the capacity of 3 and the top-5 pruning stay the same. A pair chosen once and then dropped keeps 0.25 of its weight in the next round, 0.0625 in the one after, and so on.
+
+   The loss weights each lost word by its total flow, so lost words outside the N chosen pairs carry only that leftover weight and contribute little. Each round's model learns mainly from the pairs trusted so far.
+
 The idea is that related languages share regular correspondences, so even partly right pairs teach the model something, and the next pairing improves. This loop is also why **runs can collapse**: if the early pairs are mostly wrong, the model learns them and reinforces them in the next round (section 6.8).
+
+**Details from the code (`nd/`).**
+
+- **Universal character embeddings** (`nd/model/modules.py`). There are 50 shared "sound slots". Every Ugaritic letter and every Hebrew letter is a learned mix of those slots. Two letters that put weight on the same slots behave alike, and that is the learned alphabet. Sign names never enter the model, which is why a consistent relabelling costs nothing.
+- **Soft feedback.** At each step the decoder is fed the probability-weighted average of the letter embeddings, not the letter it actually picked.
+- **Scoring every known word at once.** A trie over the known vocabulary gives log P(known | lost) for every known word in one pass. Ranking by that probability is the `mle` scoring we report.
+- **The training loss** (`nd/train/trainer.py`). For each lost word it is −log Σ over known words of flow(lost, known) × P(known | lost), plus the monotonic regulariser. Pairs the flow trusts more count more.
+- **Flow smoothing.** The new pairing is mixed with the old: flow = 0.25 × old + 0.75 × new.
+- **Pruning.** The solver only links lost words to known words that are among the 5 closest of some lost word (`n_similar = 5`).
+- **Expected edit distance** (from round 6). The model writes 10 sampled outputs for each lost word, and the cost of a candidate is the probability-weighted edit distance from those samples to it.
+  - The candidate itself counts as an extra "sample" at distance 0, weighted by the model's probability of producing it exactly.
+  - Each distance is divided by the shorter length + 1.
+  - Duplicate samples are dropped (`nd/flow/edit_dist.py`).
+  - Costs are multiplied by 100 and rounded for the solver.
+- **The flow solver** is Google OR-tools `SimpleMinCostFlow` (`nd/flow/min_cost_flow.py`).
+  - **The graph:** source → each lost word (capacity 1, cost 0); lost word → known word (capacity 1, cost = the pair's cost, only for known words in some lost word's top 5); known word → sink (capacity 3, cost 0).
+  - The solver pushes exactly N units, the number of pairs trusted this round, from source to sink at the lowest total cost. Each unit that goes lost → known is one chosen pair.
+
+**Where the gold is used, and where it is not.**
+
+| Place | Uses the gold? |
+|---|---|
+| Training data | The training file's rows pair the words, but `VocabDataset` loads each side as a separate vocabulary, so the pairing is never read |
+| The flow | It uses only the **count** N (up to `num_cognates` = 221), a stated limitation, not which pairs are right |
+| The flow's own accuracy log (`_check_acc`) | Yes, but it only writes a log line and feeds nothing back |
+| NeuroDecipher's built-in evaluator | Restricted to lost words with a cognate (`cognate_only`); its `flow` ranking matches only those words, which leaks the answer key. It only logs and saves the latest checkpoint, with no choice of the best epoch, so training is unaffected; we report neither |
+| Noiseless files and the size axis | The gold built the input: noiseless keeps only words with a partner, and size thins the true pairs. This is data construction, stated as "noiseless" |
+| Our scoring | Yes. It picks the 2,182 scored words, and A@1 checks each top choice against the gold. Under `mle` each word is ranked on its own against the full pool, so choosing which words to score cannot change any word's ranking |
+
+#### A worked example: `kbkb` → `kwkb` ("star")
+
+The numbers here are made up for illustration; they are not a real run.
+
+1. **Encode.** The biLSTM reads k, b, k, b and gives each letter a vector that also knows its neighbours. For example, the first b "knows" it sits between two k's.
+2. **Decode letter by letter.** Each output step attends to the Ugaritic letters and gives a probability for each Hebrew letter.
+
+   | Step | Attends mostly to | Probabilities | Hebrew letter in `kwkb` |
+   |---|---|---|---|
+   | 1 | k₁ | k 0.90 | k |
+   | 2 | b₁ | b 0.55, w 0.35 | w |
+   | 3 | k₂ | k 0.85 | k |
+   | 4 | b₂ | b 0.80 | b |
+   | 5 | end | end 0.95 | end |
+
+3. **Score the whole word.** P(`kwkb` | `kbkb`) is the product of the step probabilities: 0.90 × 0.35 × 0.85 × 0.80 × 0.95 ≈ 0.20. The trie does this for all 39,451 Hebrew forms. If `kwkb` gets the highest probability, `kbkb` is a hit at A@1.
+4. **Training needs no answers.** In round 1 the flow is uniform. The loss is still lowest when many Ugaritic words land on some real Hebrew word, so a consistent mapping (k→k, b→b or w, …) is rewarded. If `kbkb`–`kwkb` is among the cheapest 50 pairs in round 2, the next model trains mostly on such pairs. b→w becomes more likely, and other words with the same change get easier to pair in round 3.
 
 **What we changed.** Nothing in the method:
 
@@ -297,6 +384,123 @@ The paper's toy example (its Figure 1):
 - With a→2, t→3, b→1, c→0 and so on, every matched pair has distance 0 except (`cat`, `23`).
 - Once y pairs `cart`↔`1233` and `cab`↔`120`, the aligned substitutions recur, so c<sub>ij</sub> is large for exactly those, and the linear program maps them.
 
+#### A worked iteration with our words
+
+Every number below was produced by running our code (`bkk_matcher.py`: `random_alphabet`, `edit_counts`, `greedy_link`, `alignment_subs`, `alphabet_update`) on a toy of five cognate pairs:
+
+| Ugaritic | `kbkb` | `nxl` | `mlk` | `ym` | `bt` |
+|---|---|---|---|---|---|
+| Hebrew | `kwkb` | `nHl` | `mlk` | `ym` | `byt` |
+| Meaning | star | wadi | king | sea | house |
+
+The alphabets are 8 Ugaritic signs (b k l m n t x y) and 9 Hebrew letters (H b k l m n t w y). So x has exactly max(8, 9) = **9** mappings, at most 2 per sign, and the lexicon step picks 5 pairs (τ = 1).
+
+**Restart 88 (seed 1): the random start.** A 8 × 9 table of random weights, fed to the linear program, gives:
+
+> x₁ = b→t, b→w, m→m, m→y, t→b, t→m, x→b, x→n, y→w
+
+Only m→m and b→w are right; it does not even map k→k.
+
+##### Iteration 1
+
+**EDITDIST, one pair in full.** `kbkb` against `kwkb` under x₁ is a standard edit-distance table. Each cell is the cheapest of:
+
+- the cell above + 1 (delete);
+- the cell to the left + 1 (insert);
+- the diagonal + 0 if x₁ maps the two letters, else + 1 (substitute).
+
+| | – | k | w | k | b |
+|---|---|---|---|---|---|
+| **–** | 0 | 1 | 2 | 3 | 4 |
+| **k** | 1 | 1 | 2 | 3 | 4 |
+| **b** | 2 | 2 | **1** | 2 | 3 |
+| **k** | 3 | 3 | 2 | 2 | 3 |
+| **b** | 4 | 4 | 3 | 3 | **3** |
+
+Count 3, so the distance is 3 / (4 + 4) = **0.375**. k–k is paid twice, because x₁ lacks k→k, and b–b is paid once. Only b–w is free: the bold 1 is where 1 + 0 was carried down the diagonal.
+
+**A wrong pair that looks cheap.** `bt` against `kwkb`:
+
+| | – | k | w | k | b |
+|---|---|---|---|---|---|
+| **–** | 0 | 1 | 2 | 3 | 4 |
+| **b** | 1 | 1 | 1 | 2 | 3 |
+| **t** | 2 | 2 | 2 | 2 | **2** |
+
+Insert k, then b–w is free (b→w), insert k, then t–b is free (t→b). Count 2, distance 2/6 = **0.333**. The random mappings t→b and b→w happen to suit this wrong pair.
+
+**All distances under x₁** (count / total length):
+
+| | `kwkb` | `nHl` | `mlk` | `ym` | `byt` |
+|---|---|---|---|---|---|
+| `kbkb` | 3/8 = 0.375 | 0.571 | 0.571 | 0.667 | 3/7 = **0.429** |
+| `nxl` | 0.571 | 3/6 = **0.500** | 0.500 | 0.600 | 0.500 |
+| `mlk` | 0.571 | 0.500 | 2/6 = **0.333** | 0.400 | 0.500 |
+| `ym` | 0.500 | 0.600 | 0.600 | 1/4 = **0.250** | 0.400 |
+| `bt` | 2/6 = **0.333** | 0.600 | 0.600 | 0.250 | 0.600 |
+
+**Lexicon step** (greedy competitive linking: go through the cells cheapest first, and take a pair if neither word is taken yet):
+
+1. `ym`–`ym` 0.250.
+2. `bt`–`ym` 0.250 is skipped, because `ym` is taken.
+3. `mlk`–`mlk` 0.333.
+4. `bt`–`kwkb` 0.333 (**wrong**).
+5. `kbkb`–`kwkb` 0.375 is skipped, because `kwkb` is taken. The true pair loses to a wrong one.
+6. The 0.400 cells are skipped, because `ym` and `mlk` are taken.
+7. `kbkb`–`byt` 0.429 (**wrong**: its true partner is gone).
+8. `nxl`–`nHl` 0.500.
+
+The objective is 0.25 + 0.333 + 0.333 + 0.429 + 0.5 = **1.845**.
+
+**Alphabet step.** Each matched pair adds its ε to every letter pair its best alignment lines up:
+
+| Matched pair | ε | Lined up |
+|---|---|---|
+| `ym`–`ym` | 1/4 | m–m, y–y |
+| `mlk`–`mlk` | 1/6 | m–m, l–l, k–k |
+| `bt`–`kwkb` | 1/6 | b–w, t–b |
+| `kbkb`–`byt` | 1/7 | k–y, b–b, b–t |
+| `nxl`–`nHl` | 1/6 | n–n, x–H, l–l |
+
+That gives:
+
+- c<sub>mm</sub> = 0.417 and c<sub>ll</sub> = 0.333;
+- c<sub>yy</sub> = 0.250;
+- c<sub>bw</sub> = c<sub>kk</sub> = c<sub>nn</sub> = c<sub>tb</sub> = c<sub>xH</sub> = 0.167;
+- c<sub>bb</sub> = c<sub>bt</sub> = c<sub>ky</sub> = 0.143.
+
+The linear program keeps the 9 mappings with the largest total, at most 2 per sign. That is the 8 largest, plus one of the three tied at 0.143, which the solver resolves as b→b:
+
+> x₂ = **b→b, b→w, k→k, l→l, m→m, n→n, t→b, x→H, y→y**
+
+The right correspondences supported by the *right* pairs win. Only t→b, supported by the wrong pair, survives.
+
+##### Iteration 2
+
+Under x₂, `kbkb`–`kwkb` falls from 0.375 to **0**, `nxl`–`nHl` and the identical pairs to 0, and `bt`–`byt` from 0.600 to 2/5 = 0.400. It still pays t–t, because x₂ has t→b, not t→t. Greedy linking now picks all five true pairs, and the objective is **0.400**. Alignment `bt`–`byt` lines up b–b and t–t (ε = 1/5), so c<sub>tt</sub> = 0.2 and c<sub>tb</sub> = 0:
+
+> x₃ = b→b, b→w, k→k, l→l, m→m, n→n, **t→t**, x→H, y→y
+
+##### Iteration 3 and stop
+
+`bt`–`byt` table under x₃:
+
+| | – | b | y | t |
+|---|---|---|---|---|
+| **–** | 0 | 1 | 2 | 3 |
+| **b** | 1 | 0 | 1 | 2 |
+| **t** | 2 | 1 | 1 | **1** |
+
+Count 1: insert y, the vowel letter Hebrew writes in *bayit*. Distance 1/5 = **0.2**, and the objective is 0.2. Iteration 4 gives the same pairs and objective, so descent stops and returns x₃.
+
+##### Over all 200 restarts of this toy
+
+Only **9 of 200** reach the best objective, 0.2. The most common endings are 0.325 (25 restarts) and 0.783 (23); many end with every pair wrong. For example, restart 99 starts with 5 wrong pairs and stops after 3 iterations with all 5 still wrong. This is the same 9–13 in 200 we see on real Ugaritic, and it is why the restart budget matters.
+
+**How a bad start goes wrong.** With 23–30 signs, a random alphabet usually gets almost nothing right. The cheapest pairs are then mostly wrong pairs that happen to share mapped letters, and the alphabet step learns the mappings those wrong pairs support. The result is a self-consistent wrong solution, a local optimum that descent cannot leave. On clean Ugaritic only 9–13 of 200 restarts avoid this (section 6.7).
+
+**Scoring.** After training, each scored word is ranked against all 39,451 Hebrew forms by EDITDIST under the final alphabet. An unseen word with the same b→w change benefits, because the mapping, not the word, was learned.
+
 #### An example of what it learns
 
 The best restart for seed 1 at zero corruption made 30 sign mappings.
@@ -311,8 +515,16 @@ The best restart for seed 1 at zero corruption made 30 sign mappings.
 
 - **Edit distance**: insertions, deletions and unmapped substitutions cost 1, mapped substitutions cost 0, and the total is divided by (len u + len v). It is vectorised in numpy over all pairs at once. `alignment_subs` backtracks one best alignment per matched pair to build c<sub>ij</sub>.
 - **Lexicon step**: greedy competitive linking (`greedy_link`) by default. `--matching hungarian` is available when τ = 1.
-- **Alphabet step**: SciPy `linprog` (the HiGHS solver), with row and column sums ≤ 2 and Σx = max(I, J).
-- **Random starts**: each start solves the same linear program with random weights, so every starting alphabet already satisfies the constraints.
+- **Alphabet step**: SciPy `linprog` (the HiGHS solver), with row and column sums ≤ 2 and Σx = max(I, J). In full:
+
+  > maximise Σ<sub>i,j</sub> c<sub>ij</sub> x<sub>ij</sub>, subject to Σ<sub>j</sub> x<sub>ij</sub> ≤ 2 for every lost sign i; Σ<sub>i</sub> x<sub>ij</sub> ≤ 2 for every known letter j; Σ<sub>i,j</sub> x<sub>ij</sub> = max(I, J); and 0 ≤ x<sub>ij</sub> ≤ 1.
+
+  - **Why it lowers the objective.** With the pairs and their alignments held fixed, the cost is the indels plus ε for every lined-up letter pair that x does not map. Mapping (i, j) saves exactly c<sub>ij</sub>, so maximising Σ c<sub>ij</sub> x<sub>ij</sub> minimises the cost. The next distance step re-optimises the alignments, which can only lower it further.
+  - **Why the answer is 0/1 without forcing it.** It is a flow problem. The source sends up to 2 units to each lost sign; each sign sends up to 1 unit to each known letter; each letter sends up to 2 units to the sink; and exactly max(I, J) units flow in all. Flow problems with whole-number capacities have whole-number optimal solutions, so the solver returns 0s and 1s. The code rounds at 0.5 only to clean floating-point noise.
+  - **Size.** The problem has I × J variables: 72 in the toy and about 690 on clean Ugaritic (30 × 23). It solves in milliseconds.
+  - **The same program makes the random start**, with uniform random numbers in place of c.
+- **Random starts**: each start solves the same linear program with random weights, so every starting alphabet already satisfies the constraints. Restart *r* draws an I × J matrix of uniform random numbers and keeps the max(I, J) mappings with the largest total weight, at most 2 per sign. That is the only randomness in MATCHER.
+- **Each alphabet step rebuilds x from scratch** from c<sub>ij</sub> (`descend`). The previous x matters only through the alignments it chose. If fewer than max(I, J) sign pairs have c<sub>ij</sub> > 0, the rest of the mappings are filled with zero-weight pairs, which never help any word.
 - **Stopping**: descent stops when the objective improves by 10<sup>−12</sup> or less. The best restart is the lowest objective, with ties going to the lower restart number.
 
 **Determinism.** Restart *r* draws from `numpy.random.default_rng([seed, r])`, so the result does not depend on the number of workers. The PACE runs reproduced the laptop runs to the last digit.
@@ -432,6 +644,7 @@ Every cell has five seeds, and a seed sets both the corruption draw and the mode
 **Running.**
 
 - Runs used PACE CPU nodes (`coc-cpu`, 8 cores), at a mean of **37 seconds** a run (about 2 hours of 8-core time in all).
+- **Why CPU, not GPU.** MATCHER has no neural network: it is NumPy edit distances, a small linear program in SciPy (HiGHS, CPU only), and greedy linking, which is a sequential loop. The linear program has about 690 variables and solves in milliseconds, so moving data to a GPU would cost more than it saves. The parallel part is the 200 independent restarts, which spread across the 8 cores (`--workers`, with the same result for any number of workers). At 37 seconds a run there was nothing to speed up, and the scarce GPU hours went to NeuroDecipher (121 GPU-hours).
 - All 190 carry `bkk_version` 988f37a1 and `code_version` a562d3c2.
 - Results are in `results/bkk/<sweep>/<the NeuroDecipher run name>/`.
 
@@ -538,6 +751,10 @@ How to explain it:
    - MATCHER compares only *whether* two signs are the same, never what they are called. A consistent renaming therefore changes nothing it computes: same best restart, same objective to six decimals, on every seed. This doubles as a check that the implementation is right.
    - NeuroDecipher learns a separate embedding per sign, so it is unaffected too. On noisy Ugaritic it is bit-for-bit identical (0.490); on noiseless the difference of 0.011 is within seed noise.
    - Edit distance compares spellings, so once the names differ it has nothing to go on.
+     - In **every** sign cell, every Ugaritic sign gets a fresh label from Unicode's private-use area (`corruption.py`, `PUA_START`). The fraction only sets how many signs are also merged or split. So no Ugaritic label ever equals a Hebrew letter.
+     - With no shared characters, every position costs, and Levenshtein(a, b) = max(len a, len b). For example, `kbkb` → `QXQX` is 4 from `kwkb` and 4 from every other Hebrew word of up to 4 letters.
+     - The ranking is therefore decided by the tie-breaks alone: words of the same length first, then alphabetical. That is why A@1 is 0.001: barely above chance, and only because length is still informative.
+     - Its 0.564 on clean data is borrowed: the shared Latin transliteration acts as a free, correct alphabet (k = k, b = b). A real undeciphered script has no such shared labels, so the relabelled cell is the realistic one for it.
 2. **Merging hurts more than splitting.**
    - A merge destroys information: two signs become indistinguishable, and some words collide.
    - A split only adds variants that a learner can map back together.
@@ -776,6 +993,26 @@ It searches every span, so it never needed boundaries; it bounded how little the
 
 Damaged words suggest wrong alignments, so the alphabet step learns wrong mappings, and the next lexicon step builds on them. The hard combinatorial updates have no notion of "uncertain". NeuroDecipher's soft, learned scores degrade more gracefully. Edit distance learns nothing, so it cannot be misled.
 
+**Step by step, how damage breaks it** (contiguous marked 15%, where 57% of words have lost a character):
+
+1. **The margin shrinks.** Under EDITDIST, a lacuna `░` costs ε = 1/(|u|+|v|) unless x maps it to that letter. For short Ugaritic words, one lacuna in `kbkb` adds 1/8, which is as much as a real wrong letter. Right partners now look little better than wrong ones.
+2. **The lexicon step must still commit to exactly 221 pairs, all at full weight.** Greedy linking has no "unsure" option, so it takes some wrong pairs, and each counts as much as a right one.
+3. **The alphabet step counts their substitutions.** With at most 2 mappings per letter, a few wrong counts can win a slot and push out a right mapping. The lacuna is a 31st sign and always takes its 2 slots, usually on frequent Hebrew letters (m, n, w, y), so damaged words drift toward partners rich in those letters.
+4. **Descent locks it in.** Every step can only lower the objective, so a wrong alphabet and the wrong pairs it favours reinforce each other. Descent stops in 3 to 5 iterations, at a local optimum.
+5. **The restarts land in different basins.** At 15%, the five seeds end far apart, and the lower the objective, the more training pairs are right:
+
+   | Seed | Final objective | Training matching |
+   |---|---|---|
+   | 2 | 25.4 | 0.769 |
+   | 3 | 28.4 | 0.620 |
+   | 5 | 33.3 | 0.466 |
+   | 1 | 34.6 | 0.462 |
+   | 4 | 41.5 | 0.235 |
+
+   So the objective still prefers the right answer, and the failure is that 200 random starts often do not reach it. The seeds also differ in which characters were damaged, so this is suggestive, not proof. The test is in section 12: descend from the identity alphabet.
+
+**Not a cliff at exactly 15%.** The decline is steady: 0.627, 0.506, 0.344, 0.156, 0.048 from clean to 20%. MATCHER falls below edit distance at 10%. 15% is where the gap is largest (0.156 against 0.377). **Unmarked damage is worse** (0.130 at 10%): the words also get shorter, so there is no lacuna sign to absorb the loss, and the alignments shift.
+
 **It separates two properties that would otherwise be confounded.** With only NeuroDecipher and edit distance, we could not tell whether NeuroDecipher's robustness to relabelling and its behaviour under damage come from the same thing. MATCHER settles it:
 
 - MATCHER and NeuroDecipher survive relabelling, and edit distance does not. So **relabelling robustness comes from learning an alphabet**.
@@ -876,9 +1113,40 @@ These counts cover the word-list sweeps. Segmentation, at three seeds, adds **4 
 - **"Why is edit distance so good? Isn't it supposed to be a floor?"** On Ugaritic–Hebrew, many cognates are spelled almost alike in transliteration, and edit distance gets shared letters for free. It is a strong baseline for this pair and weak for Gothic (0.156). It also fails completely once the signs are renamed, which is the real decipherment situation.
 - **"Why is NeuroDecipher's 10% damage mean lower than its 15% mean?"** One seed collapsed (0.000). Use the median, 0.499.
 - **"Why is MATCHER only on Ugaritic noiseless?"** Its random-restart search does not find the good optimum elsewhere, even though the optimum exists (descent from the identity alphabet finds it). That is a search failure at a fixed budget, not proof that MATCHER cannot decipher Gothic.
+- **"Is NeuroDecipher a pre-trained model you fine-tuned?"** No.
+  - There are no pre-trained weights. Every one of the 665 runs builds a fresh model with random (Xavier) weights and trains it from scratch, unsupervised, on that run's own corrupted files. It even re-initialises the weights at the start of every round.
+  - What we reuse is the published **code and settings**: the architecture, the schedule and the hyperparameters, unchanged apart from two compatibility patches. We tuned nothing.
+  - So the wording to use is: "We run the published NeuroDecipher implementation, trained from scratch for each run with its published settings."
+  - Contrast Luo et al. (2021), which does ship pre-trained phonological embeddings.
+- **"Is MATCHER an EM algorithm?"** Not strictly. Call it EM-like: block coordinate descent with hard assignments, close to "hard" (Viterbi) EM. The lexicon step plays the E-step, guessing the hidden pairing, and the alphabet step plays the M-step, refitting the parameters. Three things differ from EM:
+  - there is no probability model or likelihood, only a sum of edit distances;
+  - each step makes a hard 0/1 choice under matching constraints, where EM would compute a posterior distribution over the hidden pairing;
+  - each pair contributes one best alignment, not an average over all alignments.
+
+  It is to EM what k-means is to a Gaussian mixture. It shares EM's guarantee that the objective never gets worse, and its weakness of getting stuck in local optima. NeuroDecipher is closer to EM: its code names the stages "E step" and "M step", and smooths the flow between rounds. Its pairing is still a hard flow solution, though, and the model is reset every round.
+- **"What does 'a search failure at a fixed budget' mean?"** The budget is the number of random restarts, set in advance and the same in every cell (200, and 2,000 for the Gothic check). If each restart reaches the good optimum with probability p, then N restarts find it at least once with probability 1 − (1 − p)<sup>N</sup>.
+  - Clean Ugaritic: p ≈ 11/200, so 200 restarts are essentially sure to find it.
+  - Ugaritic noisy: 0 of 200 found it, so p is probably below about 1.5%.
+  - Gothic: 0 of 2,000 found it, so p is probably below about 0.15%. These bounds use the "rule of three": with 0 hits in N tries, p < 3/N at 95%.
+
+  More restarts or a smarter start might still find it, so we cannot claim MATCHER is unable, only that it failed within this budget. The budget is fixed because restart count alone moves results (Berg-Kirkpatrick and Klein 2013), and tuning it per cell would bias the comparison.
 - **"Is MATCHER's damage collapse the model or the restart budget?"** We have not separated them (section 12). Its training matching accuracy falls too, so at minimum the search is being misled.
 - **"Does MATCHER cheat on relabelling, scoring exactly the same?"** No. That is the expected behaviour: it only ever compares sign identities, so a consistent renaming changes nothing it computes. It is a check of the implementation.
-- **"Why train small and score full?"** It is the protocol of the original paper (Section 5 of Luo 2019). It also tests generalisation to unseen words, which is what a decipherer actually needs. Training on the full file would make the flow matrix about 95 times larger.
+- **"Why train small and score full?"** It is the protocol of the original paper (Section 5 of Luo 2019). It also tests generalisation to unseen words, which is what a decipherer actually needs: 1,807 of the 2,182 scored Ugaritic words were never in training. Training on the full file would make the flow matrix about 95 times larger.
+- **"Why not train on the full file and score the small one?"** Every scored word would then be a training word, so it would measure fit, not generalisation; that is the released code's setup, which we used only as a check (D9, D39). Seen words do score higher: 0.583 for words trained with their cognate against 0.502 for unseen ones (D40). It would also score 221 words instead of 2,182, which is noisier, against a pool of 4,103 instead of 39,451, which is easier. And the size axis would break, since thinning the training file would then also change which words are scored.
+- **"Isn't training on everything the realistic setting?"** Yes: with a real script you would train on all the text and read all of it. We did not run that because of the cost. Our protocol is the conservative one: the method has seen 10% of the data, so the cliffs, especially the size cliff, describe a method that has seen a small sample.
+- **"Are NeuroDecipher and MATCHER state of the art?"** No. They are published, reproducible examples of two families, neural and combinatorial; the report never calls them the best. NeuroDecipher (2019) was the best on Ugaritic–Hebrew when published. Its successor, Luo et al. (2021), finds word boundaries and cognates together and adds a phonetic prior. MATCHER (2011) is older. LLM-based attempts are newer still, and we did not build that arm.
+- **"Why didn't you use the state of the art?"** There are two candidates, and neither could be run as a fair, verified arm in our time:
+  - **Luo et al. (2021)** is the strongest general method. Its release repo (`third_party/DecipherUnsegmented`) has only pretrained phonological embeddings, an IPA composer and Iberian data, with no training code. A GitHub issue asking for the code has been open since March 2021. The training code exists only as an uncleaned research snapshot (`xib`, branch `tacl`) that we could not verify runs, and its Gothic data was never released (`harness-prototype/docs/STATUS.md`).
+  - **Tamburini (2025)**, CSA_OptMatcher, is combinatorial optimisation with coupled simulated annealing. It reports 90.4% noiseless and 87.6% noisy on Ugaritic. Its noisy file is built differently from Luo's (about 1,100 unpaired words per side), and it drops the cognate count, so the numbers are not comparable. Its code needs Python 3.7, PyTorch 1.10.2 and the author's EditDistanceWild package. We chose instead to reimplement the classic MATCHER, which the 2025 matcher builds on, and to validate it against its paper (D49).
+
+  The answer to give: our contribution is the controlled benchmark, which does not depend on the method. NeuroDecipher is the method whose published number we could reproduce (0.642 against 0.659). A stronger method can be run on the same 855 cells, and that is the natural next step.
+- **"So are the findings just about these two models?"** It depends on the finding:
+  - **The benchmark and protocol** do not depend on any method, so a newer method can be run on them as they are.
+  - **Sign values:** this follows from how the methods work. Any method that learns a character mapping, Luo 2021 included, should get relabelling for free. The edit-distance collapse comes from the data, not from a model.
+  - **Size and relatedness:** that they are cliffs probably holds generally. Where each cliff sits (55 pairs) is specific to NeuroDecipher, and a phonetic prior could move it. The relatedness ranking agrees with Luo 2021.
+  - **Damage:** this holds only partly. MATCHER's drop may partly be its restart budget, and the collapse with a noisy training file is specific to NeuroDecipher.
+  - **Segmentation** depends most on the model. We fed merged chunks to a method that expects a word list, and Luo 2021 was built for exactly this case. Read it as "word-list methods fall off a cliff without word boundaries", not "decipherment does".
 - **"Why not just rerun collapsed seeds?"** That would be choosing which results to keep. We fixed the rule in advance: keep everything, and show the median.
 - **"Is the GPU behind the collapses?"** No evidence of that (section 6.8).
 - **"I thought NeuroDecipher could not run on unsegmented text?"** It cannot read unbroken text. The front-end (section 3.4) gives it each merged chunk as a "word", so it runs, and the result is how badly it does. The progress report and the first draft of the final report used the span matcher instead, and said NeuroDecipher fails at every level below 100%.
